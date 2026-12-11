@@ -52,39 +52,66 @@
     <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
 
         const STORAGE_KEY = 'belevets_coin_score';
         const scoreEl = document.getElementById('score');
         const btn = document.getElementById('tap-btn');
 
-        function loadScore() {
+        function parseScore(raw) {
+            const num = parseInt(raw, 10);
+            return Number.isFinite(num) && num >= 0 ? num : 0;
+        }
+
+        function loadLocalScore() {
             try {
-                const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-                return Number.isFinite(saved) && saved >= 0 ? saved : 0;
+                return parseScore(localStorage.getItem(STORAGE_KEY));
             } catch (e) {
                 return 0;
             }
         }
 
-        function saveScore(value) {
+        function saveLocalScore(value) {
             try {
                 localStorage.setItem(STORAGE_KEY, String(value));
-            } catch (e) {
-                // Игнорируем ошибку, если хранилище недоступно
-            }
+            } catch (e) {}
         }
 
-        let count = loadScore();
+        let count = loadLocalScore();
         scoreEl.textContent = count;
+
+        const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
+
+        if (hasCloud) {
+            tg.CloudStorage.getItem(STORAGE_KEY, (err, value) => {
+                if (!err && value !== undefined && value !== null && value !== '') {
+                    const cloudScore = parseScore(value);
+                    if (cloudScore > count) {
+                        count = cloudScore;
+                        scoreEl.textContent = count;
+                        saveLocalScore(count);
+                    }
+                }
+            });
+        }
+
+        function persistScore(value) {
+            saveLocalScore(value);
+            if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
+                tg.CloudStorage.setItem(STORAGE_KEY, String(value), () => {});
+            }
+        }
 
         btn.addEventListener('click', () => {
             count++;
             scoreEl.textContent = count;
-            saveScore(count);
+            persistScore(count);
 
-            if (tg.HapticFeedback) {
+            if (tg && tg.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
             }
         });
