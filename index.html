@@ -71,27 +71,27 @@
             margin-bottom: 4px;
         }
         #score {
-            font-size: 52px;
+            font-size: 50px;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             line-height: 1.1;
         }
         .tap-stats {
             font-size: 13px;
             color: #aaaaaa;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
         .coin-wrap {
             position: relative;
-            width: 215px;
-            height: 215px;
+            width: 205px;
+            height: 205px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         #tap-btn {
-            width: 215px;
-            height: 215px;
+            width: 205px;
+            height: 205px;
             border-radius: 50%;
             object-fit: cover;
             border: 6px solid #fff3b0;
@@ -127,19 +127,20 @@
             }
         }
         .energy-box {
-            width: 270px;
-            margin-top: 26px;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 22px;
         }
         .energy-header {
             display: flex;
             justify-content: space-between;
-            font-size: 15px;
+            font-size: 14px;
             color: #dddddd;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
         .energy-bar {
             width: 100%;
-            height: 12px;
+            height: 11px;
             background-color: #262626;
             border-radius: 999px;
             overflow: hidden;
@@ -153,11 +154,104 @@
             transition: width 0.15s ease;
         }
         .energy-hint {
-            margin-top: 8px;
+            margin-top: 6px;
             font-size: 12px;
             color: #888;
             text-align: center;
             min-height: 16px;
+        }
+
+        /* Блок уровня, скина и конвертации монет в XP */
+        .level-card {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #2e2e2e;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .level-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .skin-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            background: #252525;
+            flex-shrink: 0;
+        }
+        .level-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .level-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .level-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffd700;
+        }
+        .xp-text {
+            font-size: 12px;
+            color: #cccccc;
+            font-weight: 600;
+        }
+        .level-sub {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 2px;
+        }
+        .xp-bar {
+            width: 100%;
+            height: 8px;
+            background: #262626;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        #xp-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38b000, #ffd700);
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+        .convert-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .convert-btn {
+            background: #242424;
+            color: #ffd700;
+            border: 1px solid #3c3417;
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.08s ease, background 0.15s ease;
+        }
+        .convert-btn:active:not(:disabled) {
+            transform: scale(0.96);
+            background: #2f2a16;
+        }
+        .convert-btn:disabled {
+            opacity: 0.42;
+            color: #888888;
+            border-color: #2b2b2b;
+            cursor: not-allowed;
         }
 
         .list-screen {
@@ -380,6 +474,26 @@
             </div>
             <div id="energy-hint" class="energy-hint"></div>
         </div>
+
+        <div class="level-card">
+            <div class="level-top">
+                <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин уровня">
+                <div class="level-info">
+                    <div class="level-badge-row">
+                        <span id="level-title" class="level-title">Уровень 1 / 4</span>
+                        <span id="xp-text" class="xp-text">0 / 250 XP</span>
+                    </div>
+                    <div id="level-sub" class="level-sub">Курс: 10 монет = 1 XP • До 2 ур.: 2 500 монет</div>
+                    <div class="xp-bar">
+                        <div id="xp-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="convert-row">
+                <button id="convert-pack-btn" class="convert-btn" type="button">100 монет → +10 XP</button>
+                <button id="convert-all-btn" class="convert-btn" type="button">Обменять всё (×10)</button>
+            </div>
+        </div>
     </div>
 
     <div id="boosts-screen" class="screen list-screen">
@@ -455,13 +569,38 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v6';
-        const LEGACY_KEYS = ['belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v7';
+        const LEGACY_KEYS = ['belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
         const ENERGY_COST = 2;
         const REGEN_INTERVAL_MS = 1000;
         const MAX_BOOST_LEVEL = 7;
+        const COINS_PER_XP = 10;
+
+        // 4 уровня с порогами XP и скинами
+        const PLAYER_LEVELS = [
+            {
+                level: 1,
+                minXp: 0,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true'
+            },
+            {
+                level: 2,
+                minXp: 250,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level2.png?raw=true'
+            },
+            {
+                level: 3,
+                minXp: 2500,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level3.png?raw=true'
+            },
+            {
+                level: 4,
+                minXp: 10000,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level4.png?raw=true'
+            }
+        ];
 
         const TAP_LEVELS = [
             { power: 1,   cost: 100 },
@@ -507,6 +646,14 @@
         const energyTextEl = document.getElementById('energy-text');
         const energyFillEl = document.getElementById('energy-fill');
         const energyHintEl = document.getElementById('energy-hint');
+
+        const skinImgEl = document.getElementById('skin-img');
+        const levelTitleEl = document.getElementById('level-title');
+        const xpTextEl = document.getElementById('xp-text');
+        const levelSubEl = document.getElementById('level-sub');
+        const xpFillEl = document.getElementById('xp-fill');
+        const convertPackBtn = document.getElementById('convert-pack-btn');
+        const convertAllBtn = document.getElementById('convert-all-btn');
 
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
@@ -607,6 +754,7 @@
         function createDefaultState() {
             return {
                 score: 0,
+                xp: 0,
                 energy: ENERGY_CAP_LEVELS[0].cap,
                 tapLvl: 0,
                 capLvl: 0,
@@ -622,6 +770,26 @@
         }
 
         let gameState = createDefaultState();
+
+        function getPlayerLevelInfo(xp) {
+            let current = PLAYER_LEVELS[0];
+            let next = null;
+
+            for (let i = 0; i < PLAYER_LEVELS.length; i++) {
+                if (xp >= PLAYER_LEVELS[i].minXp) {
+                    current = PLAYER_LEVELS[i];
+                    next = PLAYER_LEVELS[i + 1] || null;
+                }
+            }
+
+            let progressPct = 100;
+            if (next) {
+                const span = next.minXp - current.minXp;
+                progressPct = Math.max(0, Math.min(100, Math.round(((xp - current.minXp) / span) * 100)));
+            }
+
+            return { current, next, progressPct };
+        }
 
         function getMaxEnergy(state) {
             return ENERGY_CAP_LEVELS[clampLevel(state.capLvl)].cap;
@@ -648,6 +816,7 @@
 
                 return {
                     score: parseNonNegInt(parsed.score, 0),
+                    xp: parseNonNegInt(parsed.xp, 0),
                     energy: Math.min(maxCap, parseNonNegInt(parsed.energy, maxCap)),
                     tapLvl,
                     capLvl,
@@ -655,440 +824,3 @@
                     totalClicks: parseNonNegInt(parsed.totalClicks, 0),
                     totalEnergySpent: parseNonNegInt(parsed.totalEnergySpent, 0),
                     bestClicksPerMin: parseNonNegInt(parsed.bestClicksPerMin, 0),
-                    dailyStreak: parseNonNegInt(parsed.dailyStreak, 0),
-                    lastDailyClaimDate: typeof parsed.lastDailyClaimDate === 'string' ? parsed.lastDailyClaimDate : '',
-                    claimedMissions: parsed.claimedMissions && typeof parsed.claimedMissions === 'object' ? parsed.claimedMissions : {},
-                    lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
-                };
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function loadLocalState() {
-            try {
-                for (const key of [STORAGE_KEY, ...LEGACY_KEYS]) {
-                    const parsed = parseState(localStorage.getItem(key));
-                    if (parsed) return parsed;
-                }
-                const legacyScore = localStorage.getItem(LEGACY_SCORE_KEY);
-                if (legacyScore !== null) {
-                    return {
-                        ...createDefaultState(),
-                        score: parseNonNegInt(legacyScore, 0)
-                    };
-                }
-            } catch (e) {}
-            return createDefaultState();
-        }
-
-        function saveLocalState(state) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {}
-        }
-
-        const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
-
-        function saveState(state) {
-            state.lastUpdated = Date.now();
-            saveLocalState(state);
-
-            if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
-                try {
-                    tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state), () => {});
-                } catch (e) {}
-            }
-        }
-
-        function applyOfflineRegen(state) {
-            const maxCap = getMaxEnergy(state);
-            const rate = getRegenRate(state);
-            const now = Date.now();
-            const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
-            const ticks = Math.floor(elapsedMs / REGEN_INTERVAL_MS);
-
-            if (ticks > 0 && state.energy < maxCap) {
-                state.energy = Math.min(maxCap, state.energy + ticks * rate);
-                state.lastUpdated += ticks * REGEN_INTERVAL_MS;
-            } else if (state.energy >= maxCap) {
-                state.energy = maxCap;
-                state.lastUpdated = now;
-            }
-        }
-
-        function getDailyStatus(state) {
-            const today = getLocalDateKey(0);
-            const yesterday = getLocalDateKey(-1);
-
-            if (state.lastDailyClaimDate === today) {
-                const activeStreak = Math.max(1, state.dailyStreak);
-                return {
-                    canClaim: false,
-                    effectiveStreak: activeStreak,
-                    nextDayIndex: activeStreak % 7
-                };
-            }
-
-            const continued = state.lastDailyClaimDate === yesterday;
-            const currentStreak = continued ? state.dailyStreak : 0;
-            const dayIndex = currentStreak % 7;
-
-            return {
-                canClaim: true,
-                effectiveStreak: currentStreak,
-                nextDayIndex: dayIndex,
-                reward: DAILY_REWARDS[dayIndex]
-            };
-        }
-
-        function updateBadgeOnly() {
-            const daily = getDailyStatus(gameState);
-            topStreakEl.textContent = daily.effectiveStreak;
-
-            let ready = daily.canClaim;
-            if (!ready) {
-                for (const mission of MISSIONS_CONFIG) {
-                    if (!gameState.claimedMissions[mission.id] && mission.getProgress(gameState) >= mission.target) {
-                        ready = true;
-                        break;
-                    }
-                }
-            }
-            missionsBadgeEl.classList.toggle('visible', ready);
-        }
-
-        function renderGameHUD() {
-            const maxCap = getMaxEnergy(gameState);
-            const tapPower = getTapPower(gameState);
-            const regenRate = getRegenRate(gameState);
-
-            scoreEl.textContent = gameState.score.toLocaleString('ru-RU');
-            topScoreEl.textContent = gameState.score.toLocaleString('ru-RU');
-            tapStatsEl.textContent = `+${tapPower} за клик • -${ENERGY_COST} энергии • +${regenRate}/сек`;
-            energyTextEl.textContent = `${gameState.energy} / ${maxCap}`;
-
-            const percent = maxCap > 0
-                ? Math.max(0, Math.min(100, (gameState.energy / maxCap) * 100))
-                : 0;
-            energyFillEl.style.width = `${percent}%`;
-
-            if (gameState.energy < ENERGY_COST) {
-                btn.classList.add('no-energy');
-                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
-            } else {
-                btn.classList.remove('no-energy');
-                energyHintEl.textContent = `-${ENERGY_COST} энергии за клик`;
-            }
-
-            updateBadgeOnly();
-        }
-
-        function renderBoosts() {
-            const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
-            tapBoostLvlEl.textContent = `Уровень ${gameState.tapLvl} / ${MAX_BOOST_LEVEL}`;
-            if (tapNext) {
-                tapBoostDescEl.textContent = `Сейчас: +${TAP_LEVELS[gameState.tapLvl].power} → след.: +${tapNext.power}`;
-                buyTapBoostBtn.textContent = tapNext.cost.toLocaleString('ru-RU');
-                buyTapBoostBtn.disabled = gameState.score < tapNext.cost;
-            } else {
-                tapBoostDescEl.textContent = `Максимум: +${TAP_LEVELS[gameState.tapLvl].power} за клик`;
-                buyTapBoostBtn.textContent = 'МАКС';
-                buyTapBoostBtn.disabled = true;
-            }
-
-            const capNext = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
-            capBoostLvlEl.textContent = `Уровень ${gameState.capLvl} / ${MAX_BOOST_LEVEL}`;
-            if (capNext) {
-                capBoostDescEl.textContent = `Макс.: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap} → ${capNext.cap}`;
-                buyCapBoostBtn.textContent = capNext.cost.toLocaleString('ru-RU');
-                buyCapBoostBtn.disabled = gameState.score < capNext.cost;
-            } else {
-                capBoostDescEl.textContent = `Максимум: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap}`;
-                buyCapBoostBtn.textContent = 'МАКС';
-                buyCapBoostBtn.disabled = true;
-            }
-
-            const regenNext = REGEN_LEVELS[gameState.regenLvl + 1];
-            regenBoostLvlEl.textContent = `Уровень ${gameState.regenLvl} / ${MAX_BOOST_LEVEL}`;
-            if (regenNext) {
-                regenBoostDescEl.textContent = `Сейчас: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек → +${regenNext.rate}/сек`;
-                buyRegenBoostBtn.textContent = regenNext.cost.toLocaleString('ru-RU');
-                buyRegenBoostBtn.disabled = gameState.score < regenNext.cost;
-            } else {
-                regenBoostDescEl.textContent = `Максимум: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек`;
-                buyRegenBoostBtn.textContent = 'МАКС';
-                buyRegenBoostBtn.disabled = true;
-            }
-        }
-
-        function renderMissions() {
-            const daily = getDailyStatus(gameState);
-            topStreakEl.textContent = daily.effectiveStreak;
-
-            if (daily.canClaim) {
-                dailyDescEl.textContent = `День ${daily.nextDayIndex + 1} из 7 • Награда: +${daily.reward.toLocaleString('ru-RU')} 🪙`;
-                claimDailyBtn.textContent = `+${daily.reward.toLocaleString('ru-RU')}`;
-                claimDailyBtn.disabled = false;
-                claimDailyBtn.classList.remove('claimed');
-            } else {
-                dailyDescEl.textContent = `Сегодня награда получена! Серия: ${daily.effectiveStreak} дн.`;
-                claimDailyBtn.textContent = 'Получено';
-                claimDailyBtn.disabled = true;
-                claimDailyBtn.classList.add('claimed');
-            }
-
-            const completedInCycle = daily.canClaim
-                ? (daily.effectiveStreak % 7)
-                : (((daily.effectiveStreak - 1) % 7) + 1);
-
-            dailyDaysEl.innerHTML = DAILY_REWARDS.map((reward, idx) => {
-                let cls = 'day-cell';
-                if (idx < completedInCycle) {
-                    cls += ' done';
-                } else if (daily.canClaim && idx === daily.nextDayIndex) {
-                    cls += ' current';
-                }
-                const shortReward = reward >= 1000 ? `${reward / 1000}K` : reward;
-                return `<div class="${cls}">День ${idx + 1}<strong>+${shortReward}</strong></div>`;
-            }).join('');
-
-            missionsListEl.innerHTML = '';
-            for (const mission of MISSIONS_CONFIG) {
-                const claimed = !!gameState.claimedMissions[mission.id];
-                const rawProgress = mission.getProgress(gameState);
-                const clampedProgress = Math.min(mission.target, rawProgress);
-                const ready = !claimed && rawProgress >= mission.target;
-                const pct = Math.min(100, Math.round((clampedProgress / mission.target) * 100));
-
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                const info = document.createElement('div');
-                info.className = 'card-info';
-                info.innerHTML = `
-                    <div class="card-name">${mission.title}</div>
-                    <div class="card-desc">${mission.desc}</div>
-                    <div class="card-meta">Прогресс: ${clampedProgress.toLocaleString('ru-RU')} / ${mission.target.toLocaleString('ru-RU')} • Награда: +${mission.reward.toLocaleString('ru-RU')}</div>
-                    <div class="mini-progress"><div class="mini-progress-fill" style="width: ${pct}%"></div></div>
-                `;
-
-                const actionBtn = document.createElement('button');
-                actionBtn.type = 'button';
-                actionBtn.className = 'action-btn';
-
-                if (claimed) {
-                    actionBtn.textContent = 'Выполнено';
-                    actionBtn.disabled = true;
-                    actionBtn.classList.add('claimed');
-                } else if (ready) {
-                    actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
-                    actionBtn.addEventListener('click', () => {
-                        if (gameState.claimedMissions[mission.id]) return;
-                        gameState.claimedMissions[mission.id] = true;
-                        gameState.score += mission.reward;
-                        saveState(gameState);
-                        renderGameHUD();
-                        renderBoosts();
-                        renderMissions();
-                        if (tg && tg.HapticFeedback) {
-                            try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-                        }
-                    });
-                } else {
-                    actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
-                    actionBtn.disabled = true;
-                }
-
-                card.appendChild(info);
-                card.appendChild(actionBtn);
-                missionsListEl.appendChild(card);
-            }
-
-            updateBadgeOnly();
-        }
-
-        function spawnPlus(amount, clientX, clientY) {
-            const el = document.createElement('div');
-            el.className = 'floating-plus';
-            el.textContent = `+${amount}`;
-
-            const rect = coinWrapEl.getBoundingClientRect();
-            const x = typeof clientX === 'number' && clientX > 0
-                ? clientX - rect.left
-                : rect.width / 2 + (Math.random() * 40 - 20);
-            const y = typeof clientY === 'number' && clientY > 0
-                ? clientY - rect.top
-                : rect.height / 2;
-
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            coinWrapEl.appendChild(el);
-
-            setTimeout(() => {
-                if (el.parentNode) el.parentNode.removeChild(el);
-            }, 660);
-        }
-
-        function switchTab(tabName) {
-            navGameBtn.classList.toggle('active', tabName === 'game');
-            navBoostsBtn.classList.toggle('active', tabName === 'boosts');
-            navMissionsBtn.classList.toggle('active', tabName === 'missions');
-
-            gameScreenEl.classList.toggle('active', tabName === 'game');
-            boostsScreenEl.classList.toggle('active', tabName === 'boosts');
-            missionsScreenEl.classList.toggle('active', tabName === 'missions');
-
-            if (tabName === 'boosts') {
-                renderBoosts();
-            } else if (tabName === 'missions') {
-                renderMissions();
-            } else {
-                renderGameHUD();
-            }
-        }
-
-        // Вешаем обработчики сразу, чтобы ни один сбой загрузки их не заблокировал
-        navGameBtn.addEventListener('click', () => switchTab('game'));
-        navBoostsBtn.addEventListener('click', () => switchTab('boosts'));
-        navMissionsBtn.addEventListener('click', () => switchTab('missions'));
-
-        btn.addEventListener('click', (e) => {
-            if (gameState.energy < ENERGY_COST) {
-                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
-                if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
-                    try { tg.HapticFeedback.notificationOccurred('warning'); } catch (err) {}
-                }
-                return;
-            }
-
-            const power = getTapPower(gameState);
-            gameState.energy = Math.max(0, gameState.energy - ENERGY_COST);
-            gameState.score += power;
-            gameState.totalClicks += 1;
-            gameState.totalEnergySpent += ENERGY_COST;
-
-            recentClickTimestamps.push(Date.now());
-            const currentCpm = getRecentClicksCount();
-            if (currentCpm > gameState.bestClicksPerMin) {
-                gameState.bestClicksPerMin = currentCpm;
-            }
-
-            btn.classList.add('tapped');
-            setTimeout(() => btn.classList.remove('tapped'), 90);
-
-            spawnPlus(power, e.clientX, e.clientY);
-            saveState(gameState);
-            renderGameHUD();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('light'); } catch (err) {}
-            }
-        });
-
-        claimDailyBtn.addEventListener('click', () => {
-            const daily = getDailyStatus(gameState);
-            if (!daily.canClaim) return;
-
-            gameState.dailyStreak = daily.effectiveStreak + 1;
-            gameState.lastDailyClaimDate = getLocalDateKey(0);
-            gameState.score += daily.reward;
-
-            saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-            renderMissions();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
-        });
-
-        buyTapBoostBtn.addEventListener('click', () => {
-            const next = TAP_LEVELS[gameState.tapLvl + 1];
-            if (!next || gameState.score < next.cost) return;
-
-            gameState.score -= next.cost;
-            gameState.tapLvl += 1;
-            saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
-        });
-
-        buyCapBoostBtn.addEventListener('click', () => {
-            const next = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
-            if (!next || gameState.score < next.cost) return;
-
-            const oldCap = ENERGY_CAP_LEVELS[gameState.capLvl].cap;
-            const gainedCap = next.cap - oldCap;
-
-            gameState.score -= next.cost;
-            gameState.capLvl += 1;
-            gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
-            saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
-        });
-
-        buyRegenBoostBtn.addEventListener('click', () => {
-            const next = REGEN_LEVELS[gameState.regenLvl + 1];
-            if (!next || gameState.score < next.cost) return;
-
-            gameState.score -= next.cost;
-            gameState.regenLvl += 1;
-            saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
-        });
-
-        gameState = loadLocalState();
-        applyOfflineRegen(gameState);
-        saveState(gameState);
-        renderGameHUD();
-        renderBoosts();
-        renderMissions();
-
-        if (hasCloud) {
-            try {
-                tg.CloudStorage.getItem(STORAGE_KEY, (err, rawValue) => {
-                    if (err || !rawValue) return;
-                    const cloudState = parseState(rawValue);
-                    if (!cloudState) return;
-
-                    applyOfflineRegen(cloudState);
-                    if (cloudState.score > gameState.score || cloudState.totalClicks > gameState.totalClicks) {
-                        gameState = cloudState;
-                        saveLocalState(gameState);
-                        renderGameHUD();
-                        renderBoosts();
-                        renderMissions();
-                    }
-                });
-            } catch (e) {}
-        }
-
-        setInterval(() => {
-            const maxCap = getMaxEnergy(gameState);
-            const regenRate = getRegenRate(gameState);
-            if (gameState.energy < maxCap) {
-                gameState.energy = Math.min(maxCap, gameState.energy + regenRate);
-                saveState(gameState);
-                renderGameHUD();
-            }
-        }, REGEN_INTERVAL_MS);
-    </script>
-
-</body>
-</html>
