@@ -33,14 +33,12 @@
             width: 220px;
             height: 220px;
             border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #ffd700, #d48800);
+            object-fit: cover;
             border: 6px solid #fff3b0;
             box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
-            font-size: 28px;
-            font-weight: 900;
-            color: #3d2600;
             cursor: pointer;
             transition: transform 0.08s ease;
+            -webkit-user-drag: none;
         }
         #tap-btn:active {
             transform: scale(0.93);
@@ -51,11 +49,11 @@
 
     <div class="score-label">Твой баланс</div>
     <div id="score">0</div>
-    <button id="tap-btn">TAP</button>
+    <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
 
     <script>
         const tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачивает окно на весь экран в Telegram
+        tg.expand();
 
         let count = 0;
         const scoreEl = document.getElementById('score');
@@ -64,7 +62,6 @@
         btn.addEventListener('click', () => {
             count++;
             scoreEl.textContent = count;
-            // Лёгкая вибрация при нажатии в приложении Telegram
             if (tg.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
             }
