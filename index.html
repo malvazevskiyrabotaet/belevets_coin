@@ -708,3 +708,904 @@
                     <div id="daily-desc" class="card-desc">Забирай награду каждый день без пропусков</div>
                 </div>
                 <button id="claim-daily-btn" class="action-btn" type="button">Забрать</button>
+            </div>
+            <div id="daily-days" class="daily-days"></div>
+        </div>
+
+        <div id="missions-list" style="width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <!-- Модальное окно просмотра скина -->
+    <div id="skin-modal-backdrop" class="skin-modal-backdrop" aria-hidden="true">
+        <div id="skin-modal" class="skin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-skin-level">
+            <div class="modal-header">
+                <div class="modal-title">Скин персонажа</div>
+                <button id="close-skin-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <div class="modal-showcase">
+                <img id="modal-skin-preview" class="modal-skin-preview" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин уровня">
+                <div id="modal-skin-level" class="modal-skin-level">Уровень 1 / 4</div>
+                <div id="modal-skin-xp" class="modal-skin-xp">0 / 250 XP</div>
+            </div>
+            <div class="skins-grid-title">Все скины уровней</div>
+            <div id="skins-grid" class="skins-grid"></div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button id="nav-game" class="nav-btn active" type="button">
+            <span class="nav-icon">🪙</span>
+            <span>Тап</span>
+        </button>
+        <button id="nav-boosts" class="nav-btn" type="button">
+            <span class="nav-icon">🚀</span>
+            <span>Бусты</span>
+        </button>
+        <button id="nav-missions" class="nav-btn" type="button">
+            <span id="missions-badge" class="nav-badge"></span>
+            <span class="nav-icon">🎯</span>
+            <span>Миссии</span>
+        </button>
+    </nav>
+
+    <script>
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+            try {
+                tg.ready();
+                tg.expand();
+            } catch (e) {}
+        }
+
+        const STORAGE_KEY = 'belevets_coin_state_v7';
+        const LEGACY_KEYS = ['belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const LEGACY_SCORE_KEY = 'belevets_coin_score';
+
+        const ENERGY_COST = 2;
+        const REGEN_INTERVAL_MS = 1000;
+        const MAX_BOOST_LEVEL = 7;
+        const COINS_PER_XP = 10;
+
+        const PLAYER_LEVELS = [
+            {
+                level: 1,
+                minXp: 0,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true'
+            },
+            {
+                level: 2,
+                minXp: 250,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level2.png?raw=true'
+            },
+            {
+                level: 3,
+                minXp: 2500,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level3.png?raw=true'
+            },
+            {
+                level: 4,
+                minXp: 10000,
+                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level4.png?raw=true'
+            }
+        ];
+
+        const TAP_LEVELS = [
+            { power: 1,   cost: 100 },
+            { power: 2,   cost: 1000 },
+            { power: 5,   cost: 5000 },
+            { power: 12,  cost: 20000 },
+            { power: 25,  cost: 75000 },
+            { power: 60,  cost: 250000 },
+            { power: 150, cost: 1000000 },
+            { power: 350, cost: null }
+        ];
+
+        const ENERGY_CAP_LEVELS = [
+            { cap: 1500,  cost: 150 },
+            { cap: 2000,  cost: 800 },
+            { cap: 3000,  cost: 3500 },
+            { cap: 4500,  cost: 14000 },
+            { cap: 6500,  cost: 50000 },
+            { cap: 9000,  cost: 180000 },
+            { cap: 12500, cost: 650000 },
+            { cap: 17000, cost: null }
+        ];
+
+        const REGEN_LEVELS = [
+            { rate: 1,   cost: 200 },
+            { rate: 2,   cost: 1200 },
+            { rate: 4,   cost: 5000 },
+            { rate: 8,   cost: 18000 },
+            { rate: 16,  cost: 60000 },
+            { rate: 30,  cost: 210000 },
+            { rate: 55,  cost: 750000 },
+            { rate: 100, cost: null }
+        ];
+
+        const DAILY_REWARDS = [150, 350, 700, 1500, 3000, 6000, 15000];
+
+        const scoreEl = document.getElementById('score');
+        const topScoreEl = document.getElementById('top-score');
+        const topStreakEl = document.getElementById('top-streak');
+        const tapStatsEl = document.getElementById('tap-stats');
+        const coinWrapEl = document.getElementById('coin-wrap');
+        const btn = document.getElementById('tap-btn');
+        const energyTextEl = document.getElementById('energy-text');
+        const energyFillEl = document.getElementById('energy-fill');
+        const energyHintEl = document.getElementById('energy-hint');
+
+        const skinTriggerBtn = document.getElementById('skin-trigger');
+        const skinImgEl = document.getElementById('skin-img');
+        const levelTitleEl = document.getElementById('level-title');
+        const xpTextEl = document.getElementById('xp-text');
+        const levelSubEl = document.getElementById('level-sub');
+        const xpFillEl = document.getElementById('xp-fill');
+        const convertPackBtn = document.getElementById('convert-pack-btn');
+        const convertAllBtn = document.getElementById('convert-all-btn');
+
+        const skinModalBackdropEl = document.getElementById('skin-modal-backdrop');
+        const closeSkinModalBtn = document.getElementById('close-skin-modal');
+        const modalSkinPreviewEl = document.getElementById('modal-skin-preview');
+        const modalSkinLevelEl = document.getElementById('modal-skin-level');
+        const modalSkinXpEl = document.getElementById('modal-skin-xp');
+        const skinsGridEl = document.getElementById('skins-grid');
+
+        const navGameBtn = document.getElementById('nav-game');
+        const navBoostsBtn = document.getElementById('nav-boosts');
+        const navMissionsBtn = document.getElementById('nav-missions');
+        const missionsBadgeEl = document.getElementById('missions-badge');
+
+        const gameScreenEl = document.getElementById('game-screen');
+        const boostsScreenEl = document.getElementById('boosts-screen');
+        const missionsScreenEl = document.getElementById('missions-screen');
+
+        const tapBoostDescEl = document.getElementById('tap-boost-desc');
+        const tapBoostLvlEl = document.getElementById('tap-boost-lvl');
+        const buyTapBoostBtn = document.getElementById('buy-tap-boost');
+
+        const capBoostDescEl = document.getElementById('cap-boost-desc');
+        const capBoostLvlEl = document.getElementById('cap-boost-lvl');
+        const buyCapBoostBtn = document.getElementById('buy-cap-boost');
+
+        const regenBoostDescEl = document.getElementById('regen-boost-desc');
+        const regenBoostLvlEl = document.getElementById('regen-boost-lvl');
+        const buyRegenBoostBtn = document.getElementById('buy-regen-boost');
+
+        const dailyDescEl = document.getElementById('daily-desc');
+        const claimDailyBtn = document.getElementById('claim-daily-btn');
+        const dailyDaysEl = document.getElementById('daily-days');
+        const missionsListEl = document.getElementById('missions-list');
+
+        let recentClickTimestamps = [];
+        let modalCloseTimeout = null;
+
+        function getRecentClicksCount() {
+            const cutoff = Date.now() - 60000;
+            while (recentClickTimestamps.length > 0 && recentClickTimestamps[0] < cutoff) {
+                recentClickTimestamps.shift();
+            }
+            return recentClickTimestamps.length;
+        }
+
+        const MISSIONS_CONFIG = [
+            {
+                id: 'clicks_300_min',
+                title: '⚡ Спринтер: 300 кликов за минуту',
+                desc: 'Сделай 300 тапов за 60 секунд',
+                target: 300,
+                reward: 2500,
+                getProgress: (state) => Math.max(state.bestClicksPerMin || 0, getRecentClicksCount())
+            },
+            {
+                id: 'total_clicks_500',
+                title: '👆 Уверенный старт',
+                desc: 'Сделай 500 кликов за всё время',
+                target: 500,
+                reward: 1000,
+                getProgress: (state) => state.totalClicks || 0
+            },
+            {
+                id: 'energy_spent_1500',
+                title: '🔋 Полный разряд',
+                desc: 'Потрать 1 500 энергии на клики',
+                target: 1500,
+                reward: 2000,
+                getProgress: (state) => state.totalEnergySpent || 0
+            },
+            {
+                id: 'upgrades_3',
+                title: '🛠️ Инвестор',
+                desc: 'Купи 3 любых улучшения в разделе «Бусты»',
+                target: 3,
+                reward: 3000,
+                getProgress: (state) => (state.tapLvl || 0) + (state.capLvl || 0) + (state.regenLvl || 0)
+            },
+            {
+                id: 'balance_10k',
+                title: '💰 Магнат',
+                desc: 'Накопи 10 000 монет на балансе',
+                target: 10000,
+                reward: 4000,
+                getProgress: (state) => state.score || 0
+            }
+        ];
+
+        function getLocalDateKey(offsetDays = 0) {
+            const d = new Date(Date.now() + offsetDays * 86400000);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function parseNonNegInt(raw, fallback) {
+            const num = parseInt(raw, 10);
+            return Number.isFinite(num) && num >= 0 ? num : fallback;
+        }
+
+        function clampLevel(lvl) {
+            return Math.max(0, Math.min(MAX_BOOST_LEVEL, parseNonNegInt(lvl, 0)));
+        }
+
+        function createDefaultState() {
+            return {
+                score: 0,
+                xp: 0,
+                energy: ENERGY_CAP_LEVELS[0].cap,
+                tapLvl: 0,
+                capLvl: 0,
+                regenLvl: 0,
+                totalClicks: 0,
+                totalEnergySpent: 0,
+                bestClicksPerMin: 0,
+                dailyStreak: 0,
+                lastDailyClaimDate: '',
+                claimedMissions: {},
+                lastUpdated: Date.now()
+            };
+        }
+
+        let gameState = createDefaultState();
+
+        function getPlayerLevelInfo(xp) {
+            let current = PLAYER_LEVELS[0];
+            let next = null;
+
+            for (let i = 0; i < PLAYER_LEVELS.length; i++) {
+                if (xp >= PLAYER_LEVELS[i].minXp) {
+                    current = PLAYER_LEVELS[i];
+                    next = PLAYER_LEVELS[i + 1] || null;
+                }
+            }
+
+            let progressPct = 100;
+            if (next) {
+                const span = next.minXp - current.minXp;
+                progressPct = Math.max(0, Math.min(100, Math.round(((xp - current.minXp) / span) * 100)));
+            }
+
+            return { current, next, progressPct };
+        }
+
+        function getMaxEnergy(state) {
+            return ENERGY_CAP_LEVELS[clampLevel(state.capLvl)].cap;
+        }
+
+        function getTapPower(state) {
+            return TAP_LEVELS[clampLevel(state.tapLvl)].power;
+        }
+
+        function getRegenRate(state) {
+            return REGEN_LEVELS[clampLevel(state.regenLvl)].rate;
+        }
+
+        function parseState(raw) {
+            if (!raw) return null;
+            try {
+                const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                if (!parsed || typeof parsed !== 'object') return null;
+
+                const tapLvl = clampLevel(parsed.tapLvl);
+                const capLvl = clampLevel(parsed.capLvl);
+                const regenLvl = clampLevel(parsed.regenLvl);
+                const maxCap = ENERGY_CAP_LEVELS[capLvl].cap;
+
+                return {
+                    score: parseNonNegInt(parsed.score, 0),
+                    xp: parseNonNegInt(parsed.xp, 0),
+                    energy: Math.min(maxCap, parseNonNegInt(parsed.energy, maxCap)),
+                    tapLvl,
+                    capLvl,
+                    regenLvl,
+                    totalClicks: parseNonNegInt(parsed.totalClicks, 0),
+                    totalEnergySpent: parseNonNegInt(parsed.totalEnergySpent, 0),
+                    bestClicksPerMin: parseNonNegInt(parsed.bestClicksPerMin, 0),
+                    dailyStreak: parseNonNegInt(parsed.dailyStreak, 0),
+                    lastDailyClaimDate: typeof parsed.lastDailyClaimDate === 'string' ? parsed.lastDailyClaimDate : '',
+                    claimedMissions: parsed.claimedMissions && typeof parsed.claimedMissions === 'object' ? parsed.claimedMissions : {},
+                    lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function loadLocalState() {
+            try {
+                for (const key of [STORAGE_KEY, ...LEGACY_KEYS]) {
+                    const parsed = parseState(localStorage.getItem(key));
+                    if (parsed) return parsed;
+                }
+                const legacyScore = localStorage.getItem(LEGACY_SCORE_KEY);
+                if (legacyScore !== null) {
+                    return {
+                        ...createDefaultState(),
+                        score: parseNonNegInt(legacyScore, 0)
+                    };
+                }
+            } catch (e) {}
+            return createDefaultState();
+        }
+
+        function saveLocalState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
+
+        function saveState(state) {
+            state.lastUpdated = Date.now();
+            saveLocalState(state);
+
+            if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
+                try {
+                    tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state), () => {});
+                } catch (e) {}
+            }
+        }
+
+        function applyOfflineRegen(state) {
+            const maxCap = getMaxEnergy(state);
+            const rate = getRegenRate(state);
+            const now = Date.now();
+            const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
+            const ticks = Math.floor(elapsedMs / REGEN_INTERVAL_MS);
+
+            if (ticks > 0 && state.energy < maxCap) {
+                state.energy = Math.min(maxCap, state.energy + ticks * rate);
+                state.lastUpdated += ticks * REGEN_INTERVAL_MS;
+            } else if (state.energy >= maxCap) {
+                state.energy = maxCap;
+                state.lastUpdated = now;
+            }
+        }
+
+        function getDailyStatus(state) {
+            const today = getLocalDateKey(0);
+            const yesterday = getLocalDateKey(-1);
+
+            if (state.lastDailyClaimDate === today) {
+                const activeStreak = Math.max(1, state.dailyStreak);
+                return {
+                    canClaim: false,
+                    effectiveStreak: activeStreak,
+                    nextDayIndex: activeStreak % 7
+                };
+            }
+
+            const continued = state.lastDailyClaimDate === yesterday;
+            const currentStreak = continued ? state.dailyStreak : 0;
+            const dayIndex = currentStreak % 7;
+
+            return {
+                canClaim: true,
+                effectiveStreak: currentStreak,
+                nextDayIndex: dayIndex,
+                reward: DAILY_REWARDS[dayIndex]
+            };
+        }
+
+        function updateBadgeOnly() {
+            const daily = getDailyStatus(gameState);
+            topStreakEl.textContent = daily.effectiveStreak;
+
+            let ready = daily.canClaim;
+            if (!ready) {
+                for (const mission of MISSIONS_CONFIG) {
+                    if (!gameState.claimedMissions[mission.id] && mission.getProgress(gameState) >= mission.target) {
+                        ready = true;
+                        break;
+                    }
+                }
+            }
+            missionsBadgeEl.classList.toggle('visible', ready);
+        }
+
+        function getBestPackCoins(score) {
+            for (const pack of [2500, 500, 100]) {
+                if (score >= pack) return pack;
+            }
+            return 100;
+        }
+
+        function renderSkinModal() {
+            const info = getPlayerLevelInfo(gameState.xp);
+            if (modalSkinPreviewEl.getAttribute('src') !== info.current.skin) {
+                modalSkinPreviewEl.src = info.current.skin;
+            }
+            modalSkinLevelEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length}`;
+
+            if (info.next) {
+                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP до ${info.next.level} уровня`;
+            } else {
+                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Максимальный уровень`;
+            }
+
+            skinsGridEl.innerHTML = PLAYER_LEVELS.map((lvlItem) => {
+                const unlocked = gameState.xp >= lvlItem.minXp;
+                const isCurrent = info.current.level === lvlItem.level;
+                let cls = 'skin-slot';
+                if (isCurrent) cls += ' current';
+                if (unlocked) cls += ' unlocked';
+                else cls += ' locked';
+
+                const xpLabel = lvlItem.minXp === 0
+                    ? '0 XP'
+                    : lvlItem.minXp >= 1000
+                        ? `${lvlItem.minXp / 1000}K XP`
+                        : `${lvlItem.minXp} XP`;
+
+                return `
+                    <div class="${cls}">
+                        <img src="${lvlItem.skin}" alt="Уровень ${lvlItem.level}">
+                        <span>Ур. ${lvlItem.level}</span>
+                        <small>${unlocked ? xpLabel : `🔒 ${xpLabel}`}</small>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openSkinModal() {
+            if (modalCloseTimeout) {
+                clearTimeout(modalCloseTimeout);
+                modalCloseTimeout = null;
+            }
+            renderSkinModal();
+            skinModalBackdropEl.style.display = 'flex';
+            skinModalBackdropEl.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => {
+                skinModalBackdropEl.classList.add('open');
+            });
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
+            }
+        }
+
+        function closeSkinModal() {
+            skinModalBackdropEl.classList.remove('open');
+            skinModalBackdropEl.setAttribute('aria-hidden', 'true');
+            modalCloseTimeout = setTimeout(() => {
+                if (!skinModalBackdropEl.classList.contains('open')) {
+                    skinModalBackdropEl.style.display = 'none';
+                }
+            }, 220);
+        }
+
+        function renderLevelAndConversion() {
+            const info = getPlayerLevelInfo(gameState.xp);
+            levelTitleEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length}`;
+
+            if (skinImgEl.getAttribute('src') !== info.current.skin) {
+                skinImgEl.src = info.current.skin;
+            }
+
+            if (info.next) {
+                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP`;
+                const coinsNeeded = Math.max(0, (info.next.minXp - gameState.xp) * COINS_PER_XP);
+                levelSubEl.textContent = `10 монет = 1 XP • До ${info.next.level} ур.: ${coinsNeeded.toLocaleString('ru-RU')} монет`;
+            } else {
+                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP (МАКС)`;
+                levelSubEl.textContent = `10 монет = 1 XP • Открыт максимальный 4 уровень`;
+            }
+
+            xpFillEl.style.width = `${info.progressPct}%`;
+
+            const packCoins = getBestPackCoins(gameState.score);
+            const packXp = packCoins / COINS_PER_XP;
+            convertPackBtn.textContent = `${packCoins.toLocaleString('ru-RU')} 🪙 → +${packXp} XP`;
+            convertPackBtn.disabled = gameState.score < packCoins;
+
+            const maxConvertibleXp = Math.floor(gameState.score / COINS_PER_XP);
+            const maxConvertibleCoins = maxConvertibleXp * COINS_PER_XP;
+            if (maxConvertibleXp > 0) {
+                convertAllBtn.textContent = `Всё (${maxConvertibleCoins.toLocaleString('ru-RU')} → +${maxConvertibleXp} XP)`;
+                convertAllBtn.disabled = false;
+            } else {
+                convertAllBtn.textContent = `Нужно от ${COINS_PER_XP} 🪙`;
+                convertAllBtn.disabled = true;
+            }
+
+            if (skinModalBackdropEl.classList.contains('open')) {
+                renderSkinModal();
+            }
+        }
+
+        function renderGameHUD() {
+            const maxCap = getMaxEnergy(gameState);
+            const tapPower = getTapPower(gameState);
+            const regenRate = getRegenRate(gameState);
+
+            scoreEl.textContent = gameState.score.toLocaleString('ru-RU');
+            topScoreEl.textContent = gameState.score.toLocaleString('ru-RU');
+            tapStatsEl.textContent = `+${tapPower} за клик • -${ENERGY_COST} энергии • +${regenRate}/сек`;
+            energyTextEl.textContent = `${gameState.energy} / ${maxCap}`;
+
+            const percent = maxCap > 0
+                ? Math.max(0, Math.min(100, (gameState.energy / maxCap) * 100))
+                : 0;
+            energyFillEl.style.width = `${percent}%`;
+
+            if (gameState.energy < ENERGY_COST) {
+                btn.classList.add('no-energy');
+                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
+            } else {
+                btn.classList.remove('no-energy');
+                energyHintEl.textContent = `-${ENERGY_COST} энергии за клик`;
+            }
+
+            renderLevelAndConversion();
+            updateBadgeOnly();
+        }
+
+        function renderBoosts() {
+            const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
+            tapBoostLvlEl.textContent = `Уровень ${gameState.tapLvl} / ${MAX_BOOST_LEVEL}`;
+            if (tapNext) {
+                tapBoostDescEl.textContent = `Сейчас: +${TAP_LEVELS[gameState.tapLvl].power} → след.: +${tapNext.power}`;
+                buyTapBoostBtn.textContent = tapNext.cost.toLocaleString('ru-RU');
+                buyTapBoostBtn.disabled = gameState.score < tapNext.cost;
+            } else {
+                tapBoostDescEl.textContent = `Максимум: +${TAP_LEVELS[gameState.tapLvl].power} за клик`;
+                buyTapBoostBtn.textContent = 'МАКС';
+                buyTapBoostBtn.disabled = true;
+            }
+
+            const capNext = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
+            capBoostLvlEl.textContent = `Уровень ${gameState.capLvl} / ${MAX_BOOST_LEVEL}`;
+            if (capNext) {
+                capBoostDescEl.textContent = `Макс.: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap} → ${capNext.cap}`;
+                buyCapBoostBtn.textContent = capNext.cost.toLocaleString('ru-RU');
+                buyCapBoostBtn.disabled = gameState.score < capNext.cost;
+            } else {
+                capBoostDescEl.textContent = `Максимум: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap}`;
+                buyCapBoostBtn.textContent = 'МАКС';
+                buyCapBoostBtn.disabled = true;
+            }
+
+            const regenNext = REGEN_LEVELS[gameState.regenLvl + 1];
+            regenBoostLvlEl.textContent = `Уровень ${gameState.regenLvl} / ${MAX_BOOST_LEVEL}`;
+            if (regenNext) {
+                regenBoostDescEl.textContent = `Сейчас: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек → +${regenNext.rate}/сек`;
+                buyRegenBoostBtn.textContent = regenNext.cost.toLocaleString('ru-RU');
+                buyRegenBoostBtn.disabled = gameState.score < regenNext.cost;
+            } else {
+                regenBoostDescEl.textContent = `Максимум: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек`;
+                buyRegenBoostBtn.textContent = 'МАКС';
+                buyRegenBoostBtn.disabled = true;
+            }
+        }
+
+        function renderMissions() {
+            const daily = getDailyStatus(gameState);
+            topStreakEl.textContent = daily.effectiveStreak;
+
+            if (daily.canClaim) {
+                dailyDescEl.textContent = `День ${daily.nextDayIndex + 1} из 7 • Награда: +${daily.reward.toLocaleString('ru-RU')} 🪙`;
+                claimDailyBtn.textContent = `+${daily.reward.toLocaleString('ru-RU')}`;
+                claimDailyBtn.disabled = false;
+                claimDailyBtn.classList.remove('claimed');
+            } else {
+                dailyDescEl.textContent = `Сегодня награда получена! Серия: ${daily.effectiveStreak} дн.`;
+                claimDailyBtn.textContent = 'Получено';
+                claimDailyBtn.disabled = true;
+                claimDailyBtn.classList.add('claimed');
+            }
+
+            const completedInCycle = daily.canClaim
+                ? (daily.effectiveStreak % 7)
+                : (((daily.effectiveStreak - 1) % 7) + 1);
+
+            dailyDaysEl.innerHTML = DAILY_REWARDS.map((reward, idx) => {
+                let cls = 'day-cell';
+                if (idx < completedInCycle) {
+                    cls += ' done';
+                } else if (daily.canClaim && idx === daily.nextDayIndex) {
+                    cls += ' current';
+                }
+                const shortReward = reward >= 1000 ? `${reward / 1000}K` : reward;
+                return `<div class="${cls}">День ${idx + 1}<strong>+${shortReward}</strong></div>`;
+            }).join('');
+
+            missionsListEl.innerHTML = '';
+            for (const mission of MISSIONS_CONFIG) {
+                const claimed = !!gameState.claimedMissions[mission.id];
+                const rawProgress = mission.getProgress(gameState);
+                const clampedProgress = Math.min(mission.target, rawProgress);
+                const ready = !claimed && rawProgress >= mission.target;
+                const pct = Math.min(100, Math.round((clampedProgress / mission.target) * 100));
+
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const info = document.createElement('div');
+                info.className = 'card-info';
+                info.innerHTML = `
+                    <div class="card-name">${mission.title}</div>
+                    <div class="card-desc">${mission.desc}</div>
+                    <div class="card-meta">Прогресс: ${clampedProgress.toLocaleString('ru-RU')} / ${mission.target.toLocaleString('ru-RU')} • Награда: +${mission.reward.toLocaleString('ru-RU')}</div>
+                    <div class="mini-progress"><div class="mini-progress-fill" style="width: ${pct}%"></div></div>
+                `;
+
+                const actionBtn = document.createElement('button');
+                actionBtn.type = 'button';
+                actionBtn.className = 'action-btn';
+
+                if (claimed) {
+                    actionBtn.textContent = 'Выполнено';
+                    actionBtn.disabled = true;
+                    actionBtn.classList.add('claimed');
+                } else if (ready) {
+                    actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
+                    actionBtn.addEventListener('click', () => {
+                        if (gameState.claimedMissions[mission.id]) return;
+                        gameState.claimedMissions[mission.id] = true;
+                        gameState.score += mission.reward;
+                        saveState(gameState);
+                        renderGameHUD();
+                        renderBoosts();
+                        renderMissions();
+                        if (tg && tg.HapticFeedback) {
+                            try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+                        }
+                    });
+                } else {
+                    actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
+                    actionBtn.disabled = true;
+                }
+
+                card.appendChild(info);
+                card.appendChild(actionBtn);
+                missionsListEl.appendChild(card);
+            }
+
+            updateBadgeOnly();
+        }
+
+        function spawnPlus(amount, clientX, clientY) {
+            const el = document.createElement('div');
+            el.className = 'floating-plus';
+            el.textContent = `+${amount}`;
+
+            const rect = coinWrapEl.getBoundingClientRect();
+            const x = typeof clientX === 'number' && clientX > 0
+                ? clientX - rect.left
+                : rect.width / 2 + (Math.random() * 40 - 20);
+            const y = typeof clientY === 'number' && clientY > 0
+                ? clientY - rect.top
+                : rect.height / 2;
+
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            coinWrapEl.appendChild(el);
+
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 660);
+        }
+
+        function convertCoinsToXp(coinsToSpend) {
+            const xpGain = Math.floor(coinsToSpend / COINS_PER_XP);
+            const actualCoins = xpGain * COINS_PER_XP;
+            if (xpGain <= 0 || gameState.score < actualCoins) return;
+
+            const prevLevel = getPlayerLevelInfo(gameState.xp).current.level;
+            gameState.score -= actualCoins;
+            gameState.xp += xpGain;
+            const newLevel = getPlayerLevelInfo(gameState.xp).current.level;
+
+            saveState(gameState);
+            renderGameHUD();
+            renderBoosts();
+            renderMissions();
+
+            if (tg && tg.HapticFeedback) {
+                try {
+                    tg.HapticFeedback.impactOccurred(newLevel > prevLevel ? 'heavy' : 'medium');
+                } catch (e) {}
+            }
+        }
+
+        function switchTab(tabName) {
+            navGameBtn.classList.toggle('active', tabName === 'game');
+            navBoostsBtn.classList.toggle('active', tabName === 'boosts');
+            navMissionsBtn.classList.toggle('active', tabName === 'missions');
+
+            gameScreenEl.classList.toggle('active', tabName === 'game');
+            boostsScreenEl.classList.toggle('active', tabName === 'boosts');
+            missionsScreenEl.classList.toggle('active', tabName === 'missions');
+
+            if (tabName === 'boosts') {
+                renderBoosts();
+            } else if (tabName === 'missions') {
+                renderMissions();
+            } else {
+                renderGameHUD();
+            }
+        }
+
+        skinTriggerBtn.addEventListener('click', openSkinModal);
+        closeSkinModalBtn.addEventListener('click', closeSkinModal);
+        skinModalBackdropEl.addEventListener('click', (e) => {
+            if (e.target === skinModalBackdropEl) {
+                closeSkinModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && skinModalBackdropEl.classList.contains('open')) {
+                closeSkinModal();
+            }
+        });
+
+        navGameBtn.addEventListener('click', () => switchTab('game'));
+        navBoostsBtn.addEventListener('click', () => switchTab('boosts'));
+        navMissionsBtn.addEventListener('click', () => switchTab('missions'));
+
+        convertPackBtn.addEventListener('click', () => {
+            convertCoinsToXp(getBestPackCoins(gameState.score));
+        });
+
+        convertAllBtn.addEventListener('click', () => {
+            convertCoinsToXp(gameState.score);
+        });
+
+        btn.addEventListener('click', (e) => {
+            if (gameState.energy < ENERGY_COST) {
+                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
+                if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
+                    try { tg.HapticFeedback.notificationOccurred('warning'); } catch (err) {}
+                }
+                return;
+            }
+
+            const power = getTapPower(gameState);
+            gameState.energy = Math.max(0, gameState.energy - ENERGY_COST);
+            gameState.score += power;
+            gameState.totalClicks += 1;
+            gameState.totalEnergySpent += ENERGY_COST;
+
+            recentClickTimestamps.push(Date.now());
+            const currentCpm = getRecentClicksCount();
+            if (currentCpm > gameState.bestClicksPerMin) {
+                gameState.bestClicksPerMin = currentCpm;
+            }
+
+            btn.classList.add('tapped');
+            setTimeout(() => btn.classList.remove('tapped'), 90);
+
+            spawnPlus(power, e.clientX, e.clientY);
+            saveState(gameState);
+            renderGameHUD();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('light'); } catch (err) {}
+            }
+        });
+
+        claimDailyBtn.addEventListener('click', () => {
+            const daily = getDailyStatus(gameState);
+            if (!daily.canClaim) return;
+
+            gameState.dailyStreak = daily.effectiveStreak + 1;
+            gameState.lastDailyClaimDate = getLocalDateKey(0);
+            gameState.score += daily.reward;
+
+            saveState(gameState);
+            renderGameHUD();
+            renderBoosts();
+            renderMissions();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        buyTapBoostBtn.addEventListener('click', () => {
+            const next = TAP_LEVELS[gameState.tapLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.tapLvl += 1;
+            saveState(gameState);
+            renderGameHUD();
+            renderBoosts();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        buyCapBoostBtn.addEventListener('click', () => {
+            const next = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            const oldCap = ENERGY_CAP_LEVELS[gameState.capLvl].cap;
+            const gainedCap = next.cap - oldCap;
+
+            gameState.score -= next.cost;
+            gameState.capLvl += 1;
+            gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
+            saveState(gameState);
+            renderGameHUD();
+            renderBoosts();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        buyRegenBoostBtn.addEventListener('click', () => {
+            const next = REGEN_LEVELS[gameState.regenLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.regenLvl += 1;
+            saveState(gameState);
+            renderGameHUD();
+            renderBoosts();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        gameState = loadLocalState();
+        applyOfflineRegen(gameState);
+        saveState(gameState);
+        renderGameHUD();
+        renderBoosts();
+        renderMissions();
+
+        if (hasCloud) {
+            try {
+                tg.CloudStorage.getItem(STORAGE_KEY, (err, rawValue) => {
+                    if (err || !rawValue) return;
+                    const cloudState = parseState(rawValue);
+                    if (!cloudState) return;
+
+                    applyOfflineRegen(cloudState);
+                    if (cloudState.score > gameState.score || cloudState.totalClicks > gameState.totalClicks || cloudState.xp > gameState.xp) {
+                        gameState = cloudState;
+                        saveLocalState(gameState);
+                        renderGameHUD();
+                        renderBoosts();
+                        renderMissions();
+                    }
+                });
+            } catch (e) {}
+        }
+
+        setInterval(() => {
+            const maxCap = getMaxEnergy(gameState);
+            const regenRate = getRegenRate(gameState);
+            if (gameState.energy < maxCap) {
+                gameState.energy = Math.min(maxCap, gameState.energy + regenRate);
+                saveState(gameState);
+                renderGameHUD();
+            }
+        }, REGEN_INTERVAL_MS);
+    </script>
+
+</body>
+</html>
