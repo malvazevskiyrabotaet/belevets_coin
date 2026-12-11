@@ -27,7 +27,7 @@
         #score {
             font-size: 54px;
             font-weight: 800;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
         #tap-btn {
             width: 220px;
@@ -37,11 +37,47 @@
             border: 6px solid #fff3b0;
             box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
             cursor: pointer;
-            transition: transform 0.08s ease;
+            transition: transform 0.08s ease, opacity 0.15s ease;
             -webkit-user-drag: none;
         }
         #tap-btn:active {
             transform: scale(0.93);
+        }
+        #tap-btn.no-energy {
+            opacity: 0.55;
+        }
+        .energy-box {
+            width: 260px;
+            margin-top: 32px;
+        }
+        .energy-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            color: #cccccc;
+            margin-bottom: 8px;
+        }
+        .energy-bar {
+            width: 100%;
+            height: 12px;
+            background-color: #262626;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #383838;
+        }
+        #energy-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ffb703, #ffd700);
+            border-radius: 999px;
+            transition: width 0.15s ease;
+        }
+        .energy-hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            min-height: 16px;
         }
     </style>
 </head>
@@ -51,6 +87,17 @@
     <div id="score">0</div>
     <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
 
+    <div class="energy-box">
+        <div class="energy-header">
+            <span>Энергия</span>
+            <span id="energy-text">1500 / 1500</span>
+        </div>
+        <div class="energy-bar">
+            <div id="energy-fill"></div>
+        </div>
+        <div id="energy-hint" class="energy-hint"></div>
+    </div>
+
     <script>
         const tg = window.Telegram && window.Telegram.WebApp;
         if (tg) {
@@ -58,58 +105,180 @@
             tg.expand();
         }
 
-        const STORAGE_KEY = 'belevets_coin_score';
+        const STORAGE_KEY = 'belevets_coin_state_v1';
+        const LEGACY_SCORE_KEY = 'belevets_coin_score';
+
+        // Параметры механики (удобно менять при добавлении бустов)
+        const BASE_MAX_ENERGY = 1500;
+        const BASE_ENERGY_COST = 2;
+        const BASE_TAP_POWER = 1;
+        const BASE_REGEN_AMOUNT = 1;
+        const BASE_REGEN_INTERVAL_MS = 1000;
+
+        let upgrades = {
+            tapPower: BASE_TAP_POWER,
+            energyCost: BASE_ENERGY_COST,
+            maxEnergy: BASE_MAX_ENERGY,
+            regenAmount: BASE_REGEN_AMOUNT,
+            regenIntervalMs: BASE_REGEN_INTERVAL_MS
+        };
+
         const scoreEl = document.getElementById('score');
         const btn = document.getElementById('tap-btn');
+        const energyTextEl = document.getElementById('energy-text');
+        const energyFillEl = document.getElementById('energy-fill');
+        const energyHintEl = document.getElementById('energy-hint');
 
-        function parseScore(raw) {
+        function parseNonNegInt(raw, fallback) {
             const num = parseInt(raw, 10);
-            return Number.isFinite(num) && num >= 0 ? num : 0;
+            return Number.isFinite(num) && num >= 0 ? num : fallback;
         }
 
-        function loadLocalScore() {
+        function createDefaultState() {
+            return {
+                score: 0,
+                energy: upgrades.maxEnergy,
+                lastUpdated: Date.now()
+            };
+        }
+
+        function parseState(raw) {
+            if (!raw) return null;
             try {
-                return parseScore(localStorage.getItem(STORAGE_KEY));
+                const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                if (!parsed || typeof parsed !== 'object') return null;
+
+                const maxEnergy = parseNonNegInt(parsed.maxEnergy, upgrades.maxEnergy) || upgrades.maxEnergy;
+                upgrades.maxEnergy = maxEnergy;
+
+                return {
+                    score: parseNonNegInt(parsed.score, 0),
+                    energy: Math.min(maxEnergy, parseNonNegInt(parsed.energy, maxEnergy)),
+                    lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
+                };
             } catch (e) {
-                return 0;
+                return null;
             }
         }
 
-        function saveLocalScore(value) {
+        function loadLocalState() {
             try {
-                localStorage.setItem(STORAGE_KEY, String(value));
+                const state = parseState(localStorage.getItem(STORAGE_KEY));
+                if (state) return state;
+
+                const legacy = localStorage.getItem(LEGACY_SCORE_KEY);
+                if (legacy !== null) {
+                    return {
+                        score: parseNonNegInt(legacy, 0),
+                        energy: upgrades.maxEnergy,
+                        lastUpdated: Date.now()
+                    };
+                }
+            } catch (e) {}
+            return createDefaultState();
+        }
+
+        function saveLocalState(state) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    ...state,
+                    maxEnergy: upgrades.maxEnergy
+                }));
             } catch (e) {}
         }
 
-        let count = loadLocalScore();
-        scoreEl.textContent = count;
-
         const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
 
+        function saveState(state) {
+            const payload = {
+                ...state,
+                maxEnergy: upgrades.maxEnergy,
+                lastUpdated: Date.now()
+            };
+            state.lastUpdated = payload.lastUpdated;
+            saveLocalState(payload);
+
+            if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
+                tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(payload), () => {});
+            }
+        }
+
+        function applyOfflineRegen(state) {
+            const now = Date.now();
+            const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
+            const ticks = Math.floor(elapsedMs / upgrades.regenIntervalMs);
+
+            if (ticks > 0 && state.energy < upgrades.maxEnergy) {
+                const restored = ticks * upgrades.regenAmount;
+                state.energy = Math.min(upgrades.maxEnergy, state.energy + restored);
+                state.lastUpdated += ticks * upgrades.regenIntervalMs;
+            } else if (state.energy >= upgrades.maxEnergy) {
+                state.energy = upgrades.maxEnergy;
+                state.lastUpdated = now;
+            }
+        }
+
+        function renderUI() {
+            scoreEl.textContent = gameState.score;
+            energyTextEl.textContent = `${gameState.energy} / ${upgrades.maxEnergy}`;
+
+            const percent = upgrades.maxEnergy > 0
+                ? Math.max(0, Math.min(100, (gameState.energy / upgrades.maxEnergy) * 100))
+                : 0;
+            energyFillEl.style.width = `${percent}%`;
+
+            if (gameState.energy < upgrades.energyCost) {
+                btn.classList.add('no-energy');
+                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
+            } else {
+                btn.classList.remove('no-energy');
+                energyHintEl.textContent = `-${upgrades.energyCost} энергии за клик`;
+            }
+        }
+
+        let gameState = loadLocalState();
+        applyOfflineRegen(gameState);
+        saveState(gameState);
+        renderUI();
+
         if (hasCloud) {
-            tg.CloudStorage.getItem(STORAGE_KEY, (err, value) => {
-                if (!err && value !== undefined && value !== null && value !== '') {
-                    const cloudScore = parseScore(value);
-                    if (cloudScore > count) {
-                        count = cloudScore;
-                        scoreEl.textContent = count;
-                        saveLocalScore(count);
-                    }
+            tg.CloudStorage.getItem(STORAGE_KEY, (err, rawValue) => {
+                if (err || !rawValue) return;
+                const cloudState = parseState(rawValue);
+                if (!cloudState) return;
+
+                applyOfflineRegen(cloudState);
+                if (cloudState.score > gameState.score || (cloudState.score === gameState.score && cloudState.energy > gameState.energy)) {
+                    gameState = cloudState;
+                    saveLocalState(gameState);
+                    renderUI();
                 }
             });
         }
 
-        function persistScore(value) {
-            saveLocalScore(value);
-            if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
-                tg.CloudStorage.setItem(STORAGE_KEY, String(value), () => {});
+        setInterval(() => {
+            if (gameState.energy < upgrades.maxEnergy) {
+                gameState.energy = Math.min(upgrades.maxEnergy, gameState.energy + upgrades.regenAmount);
+                gameState.lastUpdated = Date.now();
+                saveState(gameState);
+                renderUI();
             }
-        }
+        }, upgrades.regenIntervalMs);
 
         btn.addEventListener('click', () => {
-            count++;
-            scoreEl.textContent = count;
-            persistScore(count);
+            if (gameState.energy < upgrades.energyCost) {
+                energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
+                if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
+                    tg.HapticFeedback.notificationOccurred('warning');
+                }
+                return;
+            }
+
+            gameState.energy -= upgrades.energyCost;
+            gameState.score += upgrades.tapPower;
+            gameState.lastUpdated = Date.now();
+            saveState(gameState);
+            renderUI();
 
             if (tg && tg.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
