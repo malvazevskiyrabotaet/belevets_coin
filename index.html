@@ -30,7 +30,6 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 10px;
-            flex-shrink: 0;
         }
         .balance-pill {
             background: #1d1d1d;
@@ -78,6 +77,14 @@
             color: #aaaaaa;
             margin-bottom: 24px;
         }
+        .coin-wrap {
+            position: relative;
+            width: 215px;
+            height: 215px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         #tap-btn {
             width: 215px;
             height: 215px;
@@ -86,15 +93,34 @@
             border: 6px solid #fff3b0;
             box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
             cursor: pointer;
-            touch-action: manipulation;
             transition: transform 0.08s ease, opacity 0.15s ease;
             -webkit-user-drag: none;
         }
-        #tap-btn:active {
+        #tap-btn:active,
+        #tap-btn.tapped {
             transform: scale(0.93);
         }
         #tap-btn.no-energy {
             opacity: 0.55;
+        }
+        .floating-plus {
+            position: absolute;
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+            animation: floatUp 0.65s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -65px) scale(1.15);
+            }
         }
         .energy-box {
             width: 270px;
@@ -182,7 +208,6 @@
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
-            touch-action: manipulation;
             white-space: nowrap;
             transition: transform 0.08s ease, opacity 0.15s ease;
         }
@@ -295,7 +320,6 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            touch-action: manipulation;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -337,7 +361,10 @@
         <div class="score-label">Твой баланс</div>
         <div id="score">0</div>
         <div id="tap-stats" class="tap-stats">+1 за клик • -2 энергии</div>
-        <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
+
+        <div id="coin-wrap" class="coin-wrap">
+            <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
+        </div>
 
         <div class="energy-box">
             <div class="energy-header">
@@ -375,4 +402,108 @@
         <div class="card">
             <div class="card-info">
                 <div class="card-name">⏱️ Скорость пополнения</div>
-                <div id="regen-boost
+                <div id="regen-boost-desc" class="card-desc">Сейчас: +1/сек → +2/сек</div>
+                <div id="regen-boost-lvl" class="card-meta">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-regen-boost" class="action-btn" type="button">200</button>
+        </div>
+    </div>
+
+    <div id="missions-screen" class="screen list-screen">
+        <div class="section-title">Миссии и награды</div>
+
+        <div class="daily-card">
+            <div class="daily-top">
+                <div class="card-info">
+                    <div class="card-name">📅 Ежедневный вход</div>
+                    <div id="daily-desc" class="card-desc">Забирай награду каждый день без пропусков</div>
+                </div>
+                <button id="claim-daily-btn" class="action-btn" type="button">Забрать</button>
+            </div>
+            <div id="daily-days" class="daily-days"></div>
+        </div>
+
+        <div id="missions-list" style="width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button id="nav-game" class="nav-btn active" type="button">
+            <span class="nav-icon">🪙</span>
+            <span>Тап</span>
+        </button>
+        <button id="nav-boosts" class="nav-btn" type="button">
+            <span class="nav-icon">🚀</span>
+            <span>Бусты</span>
+        </button>
+        <button id="nav-missions" class="nav-btn" type="button">
+            <span id="missions-badge" class="nav-badge"></span>
+            <span class="nav-icon">🎯</span>
+            <span>Миссии</span>
+        </button>
+    </nav>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const tg = window.Telegram && window.Telegram.WebApp;
+            if (tg) {
+                try {
+                    tg.ready();
+                    tg.expand();
+                } catch (e) {}
+            }
+
+            const STORAGE_KEY = 'belevets_coin_state_v5';
+            const LEGACY_KEYS = ['belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+            const LEGACY_SCORE_KEY = 'belevets_coin_score';
+
+            const ENERGY_COST = 2;
+            const REGEN_INTERVAL_MS = 1000;
+            const MAX_BOOST_LEVEL = 7;
+
+            const TAP_LEVELS = [
+                { power: 1,   cost: 100 },
+                { power: 2,   cost: 1000 },
+                { power: 5,   cost: 5000 },
+                { power: 12,  cost: 20000 },
+                { power: 25,  cost: 75000 },
+                { power: 60,  cost: 250000 },
+                { power: 150, cost: 1000000 },
+                { power: 350, cost: null }
+            ];
+
+            const ENERGY_CAP_LEVELS = [
+                { cap: 1500,  cost: 150 },
+                { cap: 2000,  cost: 800 },
+                { cap: 3000,  cost: 3500 },
+                { cap: 4500,  cost: 14000 },
+                { cap: 6500,  cost: 50000 },
+                { cap: 9000,  cost: 180000 },
+                { cap: 12500, cost: 650000 },
+                { cap: 17000, cost: null }
+            ];
+
+            const REGEN_LEVELS = [
+                { rate: 1,   cost: 200 },
+                { rate: 2,   cost: 1200 },
+                { rate: 4,   cost: 5000 },
+                { rate: 8,   cost: 18000 },
+                { rate: 16,  cost: 60000 },
+                { rate: 30,  cost: 210000 },
+                { rate: 55,  cost: 750000 },
+                { rate: 100, cost: null }
+            ];
+
+            const DAILY_REWARDS = [150, 350, 700, 1500, 3000, 6000, 15000];
+
+            const scoreEl = document.getElementById('score');
+            const topScoreEl = document.getElementById('top-score');
+            const topStreakEl = document.getElementById('top-streak');
+            const tapStatsEl = document.getElementById('tap-stats');
+            const coinWrapEl = document.getElementById('coin-wrap');
+            const btn = document.getElementById('tap-btn');
+            const energyTextEl = document.getElementById('energy-text');
+            const energyFillEl = document.getElementById('energy-fill');
+            const energyHintEl = document.getElementById('energy-hint');
+
+            const navGameBtn = document.getElementById('nav-game');
+            const nav
