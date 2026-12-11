@@ -6,6 +6,9 @@
     <title>BELEVETS COIN</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             background-color: #121212;
             color: #ffffff;
@@ -13,21 +16,77 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            height: 100vh;
+            justify-content: space-between;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px 16px 24px;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+        .top-bar {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .balance-pill {
+            background: #1d1d1d;
+            border: 1px solid #2e2e2e;
+            border-radius: 14px;
+            padding: 8px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+        }
+        .tab-btn {
+            background: #1d1d1d;
+            color: #bbbbbb;
+            border: 1px solid #2e2e2e;
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tab-btn.active {
+            background: #ffd700;
+            color: #1c1400;
+            border-color: #ffd700;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 420px;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .screen.active {
+            display: flex;
+        }
         .score-label {
-            font-size: 16px;
+            font-size: 15px;
             color: #888;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         #score {
-            font-size: 54px;
+            font-size: 52px;
             font-weight: 800;
-            margin-bottom: 32px;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+        .tap-stats {
+            font-size: 13px;
+            color: #aaaaaa;
+            margin-bottom: 28px;
         }
         #tap-btn {
             width: 220px;
@@ -47,14 +106,14 @@
             opacity: 0.55;
         }
         .energy-box {
-            width: 260px;
-            margin-top: 32px;
+            width: 270px;
+            margin-top: 30px;
         }
         .energy-header {
             display: flex;
             justify-content: space-between;
             font-size: 15px;
-            color: #cccccc;
+            color: #dddddd;
             margin-bottom: 8px;
         }
         .energy-bar {
@@ -79,23 +138,128 @@
             text-align: center;
             min-height: 16px;
         }
+
+        /* Экран бустов */
+        #boosts-screen {
+            justify-content: flex-start;
+            padding-top: 18px;
+            gap: 12px;
+        }
+        .boosts-title {
+            width: 100%;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .boost-card {
+            width: 100%;
+            background: #1c1c1c;
+            border: 1px solid #2e2e2e;
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .boost-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .boost-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .boost-desc {
+            font-size: 13px;
+            color: #a0a0a0;
+        }
+        .boost-lvl {
+            font-size: 12px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+        .buy-btn {
+            background: linear-gradient(135deg, #ffd700, #e59a00);
+            color: #1a1200;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.08s ease, opacity 0.15s ease;
+        }
+        .buy-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+        .buy-btn:disabled {
+            background: #2b2b2b;
+            color: #777777;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
 
-    <div class="score-label">Твой баланс</div>
-    <div id="score">0</div>
-    <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
+    <div class="top-bar">
+        <div class="balance-pill">🪙 <span id="top-score">0</span></div>
+        <div class="nav-tabs">
+            <button id="tab-game" class="tab-btn active" type="button">Тап</button>
+            <button id="tab-boosts" class="tab-btn" type="button">Бусты</button>
+        </div>
+    </div>
 
-    <div class="energy-box">
-        <div class="energy-header">
-            <span>Энергия</span>
-            <span id="energy-text">1500 / 1500</span>
+    <div id="game-screen" class="screen active">
+        <div class="score-label">Твой баланс</div>
+        <div id="score">0</div>
+        <div id="tap-stats" class="tap-stats">+1 за клик • -2 энергии</div>
+        <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
+
+        <div class="energy-box">
+            <div class="energy-header">
+                <span>Энергия</span>
+                <span id="energy-text">1500 / 1500</span>
+            </div>
+            <div class="energy-bar">
+                <div id="energy-fill"></div>
+            </div>
+            <div id="energy-hint" class="energy-hint"></div>
         </div>
-        <div class="energy-bar">
-            <div id="energy-fill"></div>
+    </div>
+
+    <div id="boosts-screen" class="screen">
+        <div class="boosts-title">Прокачка (до 7 уровня)</div>
+
+        <div class="boost-card">
+            <div class="boost-info">
+                <div class="boost-name">⚡ Сила клика</div>
+                <div id="tap-boost-desc" class="boost-desc">Сейчас: +1 → след.: +2</div>
+                <div id="tap-boost-lvl" class="boost-lvl">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-tap-boost" class="buy-btn" type="button">100</button>
         </div>
-        <div id="energy-hint" class="energy-hint"></div>
+
+        <div class="boost-card">
+            <div class="boost-info">
+                <div class="boost-name">🔋 Запас энергии</div>
+                <div id="cap-boost-desc" class="boost-desc">Макс.: 1500 → 2000</div>
+                <div id="cap-boost-lvl" class="boost-lvl">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-cap-boost" class="buy-btn" type="button">150</button>
+        </div>
+
+        <div class="boost-card">
+            <div class="boost-info">
+                <div class="boost-name">⏱️ Скорость пополнения</div>
+                <div id="regen-boost-desc" class="boost-desc">Сейчас: +1/сек → +2/сек</div>
+                <div id="regen-boost-lvl" class="boost-lvl">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-regen-boost" class="buy-btn" type="button">200</button>
+        </div>
     </div>
 
     <script>
@@ -105,39 +269,101 @@
             tg.expand();
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v1';
+        const STORAGE_KEY = 'belevets_coin_state_v2';
+        const LEGACY_V1_KEY = 'belevets_coin_state_v1';
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
-        // Параметры механики (удобно менять при добавлении бустов)
-        const BASE_MAX_ENERGY = 1500;
-        const BASE_ENERGY_COST = 2;
-        const BASE_TAP_POWER = 1;
-        const BASE_REGEN_AMOUNT = 1;
-        const BASE_REGEN_INTERVAL_MS = 1000;
+        const ENERGY_COST = 2;
+        const REGEN_INTERVAL_MS = 1000;
+        const MAX_BOOST_LEVEL = 7;
 
-        let upgrades = {
-            tapPower: BASE_TAP_POWER,
-            energyCost: BASE_ENERGY_COST,
-            maxEnergy: BASE_MAX_ENERGY,
-            regenAmount: BASE_REGEN_AMOUNT,
-            regenIntervalMs: BASE_REGEN_INTERVAL_MS
-        };
+        // 8 значений (уровни 0..7): значение характеристики и цена перехода на следующий уровень (null на 7 уровне)
+        const TAP_LEVELS = [
+            { power: 1,   cost: 100 },
+            { power: 2,   cost: 1000 },
+            { power: 5,   cost: 5000 },
+            { power: 12,  cost: 20000 },
+            { power: 25,  cost: 75000 },
+            { power: 60,  cost: 250000 },
+            { power: 150, cost: 1000000 },
+            { power: 350, cost: null }
+        ];
+
+        const ENERGY_CAP_LEVELS = [
+            { cap: 1500,  cost: 150 },
+            { cap: 2000,  cost: 800 },
+            { cap: 3000,  cost: 3500 },
+            { cap: 4500,  cost: 14000 },
+            { cap: 6500,  cost: 50000 },
+            { cap: 9000,  cost: 180000 },
+            { cap: 12500, cost: 650000 },
+            { cap: 17000, cost: null }
+        ];
+
+        const REGEN_LEVELS = [
+            { rate: 1,   cost: 200 },
+            { rate: 2,   cost: 1200 },
+            { rate: 4,   cost: 5000 },
+            { rate: 8,   cost: 18000 },
+            { rate: 16,  cost: 60000 },
+            { rate: 30,  cost: 210000 },
+            { rate: 55,  cost: 750000 },
+            { rate: 100, cost: null }
+        ];
 
         const scoreEl = document.getElementById('score');
+        const topScoreEl = document.getElementById('top-score');
+        const tapStatsEl = document.getElementById('tap-stats');
         const btn = document.getElementById('tap-btn');
         const energyTextEl = document.getElementById('energy-text');
         const energyFillEl = document.getElementById('energy-fill');
         const energyHintEl = document.getElementById('energy-hint');
+
+        const tabGameBtn = document.getElementById('tab-game');
+        const tabBoostsBtn = document.getElementById('tab-boosts');
+        const gameScreenEl = document.getElementById('game-screen');
+        const boostsScreenEl = document.getElementById('boosts-screen');
+
+        const tapBoostDescEl = document.getElementById('tap-boost-desc');
+        const tapBoostLvlEl = document.getElementById('tap-boost-lvl');
+        const buyTapBoostBtn = document.getElementById('buy-tap-boost');
+
+        const capBoostDescEl = document.getElementById('cap-boost-desc');
+        const capBoostLvlEl = document.getElementById('cap-boost-lvl');
+        const buyCapBoostBtn = document.getElementById('buy-cap-boost');
+
+        const regenBoostDescEl = document.getElementById('regen-boost-desc');
+        const regenBoostLvlEl = document.getElementById('regen-boost-lvl');
+        const buyRegenBoostBtn = document.getElementById('buy-regen-boost');
 
         function parseNonNegInt(raw, fallback) {
             const num = parseInt(raw, 10);
             return Number.isFinite(num) && num >= 0 ? num : fallback;
         }
 
+        function clampLevel(lvl) {
+            return Math.max(0, Math.min(MAX_BOOST_LEVEL, parseNonNegInt(lvl, 0)));
+        }
+
+        function getMaxEnergy(state) {
+            return ENERGY_CAP_LEVELS[clampLevel(state.capLvl)].cap;
+        }
+
+        function getTapPower(state) {
+            return TAP_LEVELS[clampLevel(state.tapLvl)].power;
+        }
+
+        function getRegenRate(state) {
+            return REGEN_LEVELS[clampLevel(state.regenLvl)].rate;
+        }
+
         function createDefaultState() {
             return {
                 score: 0,
-                energy: upgrades.maxEnergy,
+                energy: ENERGY_CAP_LEVELS[0].cap,
+                tapLvl: 0,
+                capLvl: 0,
+                regenLvl: 0,
                 lastUpdated: Date.now()
             };
         }
@@ -148,12 +374,17 @@
                 const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
                 if (!parsed || typeof parsed !== 'object') return null;
 
-                const maxEnergy = parseNonNegInt(parsed.maxEnergy, upgrades.maxEnergy) || upgrades.maxEnergy;
-                upgrades.maxEnergy = maxEnergy;
+                const tapLvl = clampLevel(parsed.tapLvl);
+                const capLvl = clampLevel(parsed.capLvl);
+                const regenLvl = clampLevel(parsed.regenLvl);
+                const maxCap = ENERGY_CAP_LEVELS[capLvl].cap;
 
                 return {
                     score: parseNonNegInt(parsed.score, 0),
-                    energy: Math.min(maxEnergy, parseNonNegInt(parsed.energy, maxEnergy)),
+                    energy: Math.min(maxCap, parseNonNegInt(parsed.energy, maxCap)),
+                    tapLvl,
+                    capLvl,
+                    regenLvl,
                     lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
                 };
             } catch (e) {
@@ -163,15 +394,17 @@
 
         function loadLocalState() {
             try {
-                const state = parseState(localStorage.getItem(STORAGE_KEY));
-                if (state) return state;
+                const v2 = parseState(localStorage.getItem(STORAGE_KEY));
+                if (v2) return v2;
 
-                const legacy = localStorage.getItem(LEGACY_SCORE_KEY);
-                if (legacy !== null) {
+                const v1 = parseState(localStorage.getItem(LEGACY_V1_KEY));
+                if (v1) return v1;
+
+                const legacyScore = localStorage.getItem(LEGACY_SCORE_KEY);
+                if (legacyScore !== null) {
                     return {
-                        score: parseNonNegInt(legacy, 0),
-                        energy: upgrades.maxEnergy,
-                        lastUpdated: Date.now()
+                        ...createDefaultState(),
+                        score: parseNonNegInt(legacyScore, 0)
                     };
                 }
             } catch (e) {}
@@ -180,61 +413,114 @@
 
         function saveLocalState(state) {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    ...state,
-                    maxEnergy: upgrades.maxEnergy
-                }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             } catch (e) {}
         }
 
         const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
 
         function saveState(state) {
-            const payload = {
-                ...state,
-                maxEnergy: upgrades.maxEnergy,
-                lastUpdated: Date.now()
-            };
-            state.lastUpdated = payload.lastUpdated;
-            saveLocalState(payload);
+            state.lastUpdated = Date.now();
+            saveLocalState(state);
 
             if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
-                tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(payload), () => {});
+                tg.CloudStorage.setItem(STORAGE_KEY, JSON.stringify(state), () => {});
             }
         }
 
         function applyOfflineRegen(state) {
+            const maxCap = getMaxEnergy(state);
+            const rate = getRegenRate(state);
             const now = Date.now();
             const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
-            const ticks = Math.floor(elapsedMs / upgrades.regenIntervalMs);
+            const ticks = Math.floor(elapsedMs / REGEN_INTERVAL_MS);
 
-            if (ticks > 0 && state.energy < upgrades.maxEnergy) {
-                const restored = ticks * upgrades.regenAmount;
-                state.energy = Math.min(upgrades.maxEnergy, state.energy + restored);
-                state.lastUpdated += ticks * upgrades.regenIntervalMs;
-            } else if (state.energy >= upgrades.maxEnergy) {
-                state.energy = upgrades.maxEnergy;
+            if (ticks > 0 && state.energy < maxCap) {
+                state.energy = Math.min(maxCap, state.energy + ticks * rate);
+                state.lastUpdated += ticks * REGEN_INTERVAL_MS;
+            } else if (state.energy >= maxCap) {
+                state.energy = maxCap;
                 state.lastUpdated = now;
             }
         }
 
-        function renderUI() {
-            scoreEl.textContent = gameState.score;
-            energyTextEl.textContent = `${gameState.energy} / ${upgrades.maxEnergy}`;
+        function renderBoosts() {
+            // 1. Сила клика
+            const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
+            tapBoostLvlEl.textContent = `Уровень ${gameState.tapLvl} / ${MAX_BOOST_LEVEL}`;
+            if (tapNext) {
+                tapBoostDescEl.textContent = `Сейчас: +${TAP_LEVELS[gameState.tapLvl].power} → след.: +${tapNext.power}`;
+                buyTapBoostBtn.textContent = `${tapNext.cost.toLocaleString('ru-RU')}`;
+                buyTapBoostBtn.disabled = gameState.score < tapNext.cost;
+            } else {
+                tapBoostDescEl.textContent = `Максимум: +${TAP_LEVELS[gameState.tapLvl].power} за клик`;
+                buyTapBoostBtn.textContent = 'МАКС';
+                buyTapBoostBtn.disabled = true;
+            }
 
-            const percent = upgrades.maxEnergy > 0
-                ? Math.max(0, Math.min(100, (gameState.energy / upgrades.maxEnergy) * 100))
+            // 2. Запас энергии
+            const capNext = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
+            capBoostLvlEl.textContent = `Уровень ${gameState.capLvl} / ${MAX_BOOST_LEVEL}`;
+            if (capNext) {
+                capBoostDescEl.textContent = `Макс.: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap} → ${capNext.cap}`;
+                buyCapBoostBtn.textContent = `${capNext.cost.toLocaleString('ru-RU')}`;
+                buyCapBoostBtn.disabled = gameState.score < capNext.cost;
+            } else {
+                capBoostDescEl.textContent = `Максимум: ${ENERGY_CAP_LEVELS[gameState.capLvl].cap}`;
+                buyCapBoostBtn.textContent = 'МАКС';
+                buyCapBoostBtn.disabled = true;
+            }
+
+            // 3. Скорость восстановления
+            const regenNext = REGEN_LEVELS[gameState.regenLvl + 1];
+            regenBoostLvlEl.textContent = `Уровень ${gameState.regenLvl} / ${MAX_BOOST_LEVEL}`;
+            if (regenNext) {
+                regenBoostDescEl.textContent = `Сейчас: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек → +${regenNext.rate}/сек`;
+                buyRegenBoostBtn.textContent = `${regenNext.cost.toLocaleString('ru-RU')}`;
+                buyRegenBoostBtn.disabled = gameState.score < regenNext.cost;
+            } else {
+                regenBoostDescEl.textContent = `Максимум: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек`;
+                buyRegenBoostBtn.textContent = 'МАКС';
+                buyRegenBoostBtn.disabled = true;
+            }
+        }
+
+        function renderUI() {
+            const maxCap = getMaxEnergy(gameState);
+            const tapPower = getTapPower(gameState);
+            const regenRate = getRegenRate(gameState);
+
+            scoreEl.textContent = gameState.score;
+            topScoreEl.textContent = gameState.score;
+            tapStatsEl.textContent = `+${tapPower} за клик • -${ENERGY_COST} энергии • +${regenRate}/сек`;
+            energyTextEl.textContent = `${gameState.energy} / ${maxCap}`;
+
+            const percent = maxCap > 0
+                ? Math.max(0, Math.min(100, (gameState.energy / maxCap) * 100))
                 : 0;
             energyFillEl.style.width = `${percent}%`;
 
-            if (gameState.energy < upgrades.energyCost) {
+            if (gameState.energy < ENERGY_COST) {
                 btn.classList.add('no-energy');
                 energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
             } else {
                 btn.classList.remove('no-energy');
-                energyHintEl.textContent = `-${upgrades.energyCost} энергии за клик`;
+                energyHintEl.textContent = `-${ENERGY_COST} энергии за клик`;
             }
+
+            renderBoosts();
         }
+
+        function switchTab(tabName) {
+            const isBoosts = tabName === 'boosts';
+            tabGameBtn.classList.toggle('active', !isBoosts);
+            tabBoostsBtn.classList.toggle('active', isBoosts);
+            gameScreenEl.classList.toggle('active', !isBoosts);
+            boostsScreenEl.classList.toggle('active', isBoosts);
+        }
+
+        tabGameBtn.addEventListener('click', () => switchTab('game'));
+        tabBoostsBtn.addEventListener('click', () => switchTab('boosts'));
 
         let gameState = loadLocalState();
         applyOfflineRegen(gameState);
@@ -257,16 +543,17 @@
         }
 
         setInterval(() => {
-            if (gameState.energy < upgrades.maxEnergy) {
-                gameState.energy = Math.min(upgrades.maxEnergy, gameState.energy + upgrades.regenAmount);
-                gameState.lastUpdated = Date.now();
+            const maxCap = getMaxEnergy(gameState);
+            const regenRate = getRegenRate(gameState);
+            if (gameState.energy < maxCap) {
+                gameState.energy = Math.min(maxCap, gameState.energy + regenRate);
                 saveState(gameState);
                 renderUI();
             }
-        }, upgrades.regenIntervalMs);
+        }, REGEN_INTERVAL_MS);
 
         btn.addEventListener('click', () => {
-            if (gameState.energy < upgrades.energyCost) {
+            if (gameState.energy < ENERGY_COST) {
                 energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
                 if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
                     tg.HapticFeedback.notificationOccurred('warning');
@@ -274,14 +561,59 @@
                 return;
             }
 
-            gameState.energy -= upgrades.energyCost;
-            gameState.score += upgrades.tapPower;
-            gameState.lastUpdated = Date.now();
+            gameState.energy -= ENERGY_COST;
+            gameState.score += getTapPower(gameState);
             saveState(gameState);
             renderUI();
 
             if (tg && tg.HapticFeedback) {
                 tg.HapticFeedback.impactOccurred('light');
+            }
+        });
+
+        buyTapBoostBtn.addEventListener('click', () => {
+            const next = TAP_LEVELS[gameState.tapLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.tapLvl += 1;
+            saveState(gameState);
+            renderUI();
+
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+        });
+
+        buyCapBoostBtn.addEventListener('click', () => {
+            const next = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            const oldCap = ENERGY_CAP_LEVELS[gameState.capLvl].cap;
+            const gainedCap = next.cap - oldCap;
+
+            gameState.score -= next.cost;
+            gameState.capLvl += 1;
+            gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
+            saveState(gameState);
+            renderUI();
+
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+        });
+
+        buyRegenBoostBtn.addEventListener('click', () => {
+            const next = REGEN_LEVELS[gameState.regenLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.regenLvl += 1;
+            saveState(gameState);
+            renderUI();
+
+            if (tg && tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
             }
         });
     </script>
