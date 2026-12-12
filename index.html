@@ -33,14 +33,20 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+        }
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .balance-pill {
             background: #1d1d1d;
             border: 1px solid #2e2e2e;
             border-radius: 14px;
-            padding: 8px 14px;
-            font-size: 15px;
+            padding: 8px 13px;
+            font-size: 14px;
             font-weight: 700;
             color: #ffd700;
         }
@@ -48,11 +54,28 @@
             background: #1d1d1d;
             border: 1px solid #2e2e2e;
             border-radius: 14px;
-            padding: 8px 12px;
-            font-size: 13px;
+            padding: 8px 11px;
+            font-size: 12px;
             font-weight: 700;
             color: #ff9f1c;
         }
+        .sound-btn {
+            background: #1d1d1d;
+            border: 1px solid #2e2e2e;
+            border-radius: 14px;
+            padding: 8px 11px;
+            font-size: 14px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.08s ease, border-color 0.15s ease;
+        }
+        .sound-btn:active {
+            transform: scale(0.94);
+        }
+        .sound-btn.muted {
+            opacity: 0.5;
+        }
+
         .screen {
             display: none;
             width: 100%;
@@ -75,29 +98,34 @@
             font-weight: 800;
             margin-bottom: 6px;
             line-height: 1.1;
+            transition: transform 0.12s ease;
+        }
+        #score.pop {
+            transform: scale(1.06);
         }
         .tap-stats {
-            font-size: 13px;
+            font-size: 12px;
             color: #aaaaaa;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            text-align: center;
         }
         .coin-wrap {
             position: relative;
-            width: 205px;
-            height: 205px;
+            width: 200px;
+            height: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         #tap-btn {
-            width: 205px;
-            height: 205px;
+            width: 200px;
+            height: 200px;
             border-radius: 50%;
             object-fit: cover;
             border: 6px solid #fff3b0;
             box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
             cursor: pointer;
-            transition: transform 0.08s ease, opacity 0.15s ease;
+            transition: transform 0.08s ease, opacity 0.15s ease, box-shadow 0.25s ease;
             -webkit-user-drag: none;
         }
         #tap-btn:active,
@@ -106,6 +134,9 @@
         }
         #tap-btn.no-energy {
             opacity: 0.55;
+        }
+        #tap-btn.level-glow {
+            box-shadow: 0 0 55px rgba(56, 176, 0, 0.8), 0 0 28px rgba(255, 215, 0, 0.85);
         }
         .floating-plus {
             position: absolute;
@@ -129,7 +160,7 @@
         .energy-box {
             width: 100%;
             max-width: 300px;
-            margin-top: 22px;
+            margin-top: 20px;
         }
         .energy-header {
             display: flex;
@@ -168,10 +199,15 @@
             border: 1px solid #2e2e2e;
             border-radius: 18px;
             padding: 12px 14px;
-            margin-top: 14px;
+            margin-top: 12px;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .level-card.level-up-flash {
+            border-color: #ffd700;
+            box-shadow: 0 0 24px rgba(255, 215, 0, 0.35);
         }
         .level-top {
             display: flex;
@@ -200,8 +236,8 @@
             transform: scale(0.95);
         }
         .skin-avatar {
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             border-radius: 11px;
             object-fit: cover;
             border: 2px solid #ffd700;
@@ -425,7 +461,7 @@
         .list-screen {
             justify-content: flex-start;
             padding-top: 6px;
-            gap: 12px;
+            gap: 11px;
         }
         .section-title {
             width: 100%;
@@ -438,7 +474,7 @@
             background: #1c1c1c;
             border: 1px solid #2e2e2e;
             border-radius: 16px;
-            padding: 14px 16px;
+            padding: 13px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -447,7 +483,7 @@
         .card-info {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             flex: 1;
             min-width: 0;
         }
@@ -489,6 +525,36 @@
             background: #1f3324;
             color: #5cd67a;
             border: 1px solid #2f5438;
+        }
+        .action-btn.danger {
+            background: #381b1b;
+            color: #ff7b7b;
+            border: 1px solid #692b2b;
+        }
+
+        .stats-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat-box {
+            background: #1c1c1c;
+            border: 1px solid #2e2e2e;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #999999;
+        }
+        .stat-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
         }
 
         .daily-card {
@@ -571,8 +637,8 @@
             border-radius: 18px;
             padding: 6px;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
             z-index: 100;
         }
@@ -582,8 +648,8 @@
             color: #9e9e9e;
             border: none;
             border-radius: 13px;
-            padding: 9px 6px;
-            font-size: 13px;
+            padding: 8px 4px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
@@ -593,7 +659,7 @@
             transition: all 0.15s ease;
         }
         .nav-btn .nav-icon {
-            font-size: 17px;
+            font-size: 16px;
             line-height: 1;
         }
         .nav-btn.active {
@@ -603,8 +669,8 @@
         .nav-badge {
             display: none;
             position: absolute;
-            top: 6px;
-            right: 18px;
+            top: 5px;
+            right: 12px;
             width: 8px;
             height: 8px;
             border-radius: 50%;
@@ -619,14 +685,18 @@
 <body>
 
     <div class="top-bar">
-        <div class="balance-pill">🪙 <span id="top-score">0</span></div>
-        <div class="streak-pill">🔥 Серия: <span id="top-streak">0</span> дн.</div>
+        <div class="top-left">
+            <div class="balance-pill">🪙 <span id="top-score">0</span></div>
+            <div class="streak-pill">🔥 <span id="top-streak">0</span> дн.</div>
+        </div>
+        <button id="sound-toggle-btn" class="sound-btn" type="button" title="Звук">🔊</button>
     </div>
 
+    <!-- Экран 1: Тап -->
     <div id="game-screen" class="screen active">
         <div class="score-label">Твой баланс</div>
         <div id="score">0</div>
-        <div id="tap-stats" class="tap-stats">+1 за клик • -2 энергии</div>
+        <div id="tap-stats" class="tap-stats">+1 за клик • -2 энергии • +0/сек</div>
 
         <div id="coin-wrap" class="coin-wrap">
             <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
@@ -643,7 +713,7 @@
             <div id="energy-hint" class="energy-hint"></div>
         </div>
 
-        <div class="level-card">
+        <div id="level-card" class="level-card">
             <div class="level-top">
                 <button id="skin-trigger" class="skin-trigger" type="button" title="Открыть скин уровня">
                     <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин уровня">
@@ -667,6 +737,7 @@
         </div>
     </div>
 
+    <!-- Экран 2: Бусты -->
     <div id="boosts-screen" class="screen list-screen">
         <div class="section-title">Прокачка (до 7 уровня)</div>
 
@@ -696,8 +767,18 @@
             </div>
             <button id="buy-regen-boost" class="action-btn" type="button">200</button>
         </div>
+
+        <div class="card">
+            <div class="card-info">
+                <div class="card-name">🏭 Авто-ферма (пассив)</div>
+                <div id="passive-boost-desc" class="card-desc">Сейчас: +0/сек → +2/сек</div>
+                <div id="passive-boost-lvl" class="card-meta">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-passive-boost" class="action-btn" type="button">300</button>
+        </div>
     </div>
 
+    <!-- Экран 3: Миссии -->
     <div id="missions-screen" class="screen list-screen">
         <div class="section-title">Миссии и награды</div>
 
@@ -713,6 +794,47 @@
         </div>
 
         <div id="missions-list" style="width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+
+    <!-- Экран 4: Профиль -->
+    <div id="profile-screen" class="screen list-screen">
+        <div class="section-title">Профиль игрока</div>
+
+        <div class="card">
+            <div class="card-info">
+                <div id="profile-name" class="card-name">Игрок BELEVETS COIN</div>
+                <div id="profile-level-info" class="card-desc">Уровень 1 / 4 • 0 XP</div>
+                <div id="profile-passive-info" class="card-meta">Пассивный доход: +0 монет/сек</div>
+            </div>
+            <button id="profile-open-skin-btn" class="action-btn" type="button">Скины</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">Всего кликов</span>
+                <span id="stat-total-clicks" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Рекорд за 60 сек</span>
+                <span id="stat-best-cpm" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Потрачено энергии</span>
+                <span id="stat-energy-spent" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Серия входов</span>
+                <span id="stat-streak" class="stat-val">0 дн.</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <div class="card-name">🧹 Сброс прогресса</div>
+                <div class="card-desc">Обнулит монеты, XP, бусты и статистику</div>
+            </div>
+            <button id="reset-progress-btn" class="action-btn danger" type="button">Сбросить</button>
+        </div>
     </div>
 
     <!-- Модальное окно просмотра скина -->
@@ -732,6 +854,7 @@
         </div>
     </div>
 
+    <!-- Нижняя навигация -->
     <nav class="bottom-nav">
         <button id="nav-game" class="nav-btn active" type="button">
             <span class="nav-icon">🪙</span>
@@ -746,6 +869,10 @@
             <span class="nav-icon">🎯</span>
             <span>Миссии</span>
         </button>
+        <button id="nav-profile" class="nav-btn" type="button">
+            <span class="nav-icon">👤</span>
+            <span>Профиль</span>
+        </button>
     </nav>
 
     <script>
@@ -757,14 +884,15 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v7';
-        const LEGACY_KEYS = ['belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v8';
+        const LEGACY_KEYS = ['belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
         const ENERGY_COST = 2;
-        const REGEN_INTERVAL_MS = 1000;
+        const TICK_INTERVAL_MS = 1000;
         const MAX_BOOST_LEVEL = 7;
         const COINS_PER_XP = 10;
+        const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
 
         const PLAYER_LEVELS = [
             {
@@ -822,11 +950,24 @@
             { rate: 100, cost: null }
         ];
 
+        const PASSIVE_LEVELS = [
+            { rate: 0,   cost: 300 },
+            { rate: 2,   cost: 1500 },
+            { rate: 6,   cost: 6500 },
+            { rate: 15,  cost: 25000 },
+            { rate: 35,  cost: 90000 },
+            { rate: 80,  cost: 300000 },
+            { rate: 180, cost: 1200000 },
+            { rate: 400, cost: null }
+        ];
+
         const DAILY_REWARDS = [150, 350, 700, 1500, 3000, 6000, 15000];
 
+        // Элементы DOM
         const scoreEl = document.getElementById('score');
         const topScoreEl = document.getElementById('top-score');
         const topStreakEl = document.getElementById('top-streak');
+        const soundToggleBtn = document.getElementById('sound-toggle-btn');
         const tapStatsEl = document.getElementById('tap-stats');
         const coinWrapEl = document.getElementById('coin-wrap');
         const btn = document.getElementById('tap-btn');
@@ -834,6 +975,7 @@
         const energyFillEl = document.getElementById('energy-fill');
         const energyHintEl = document.getElementById('energy-hint');
 
+        const levelCardEl = document.getElementById('level-card');
         const skinTriggerBtn = document.getElementById('skin-trigger');
         const skinImgEl = document.getElementById('skin-img');
         const levelTitleEl = document.getElementById('level-title');
@@ -853,11 +995,13 @@
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
         const navMissionsBtn = document.getElementById('nav-missions');
+        const navProfileBtn = document.getElementById('nav-profile');
         const missionsBadgeEl = document.getElementById('missions-badge');
 
         const gameScreenEl = document.getElementById('game-screen');
         const boostsScreenEl = document.getElementById('boosts-screen');
         const missionsScreenEl = document.getElementById('missions-screen');
+        const profileScreenEl = document.getElementById('profile-screen');
 
         const tapBoostDescEl = document.getElementById('tap-boost-desc');
         const tapBoostLvlEl = document.getElementById('tap-boost-lvl');
@@ -871,10 +1015,74 @@
         const regenBoostLvlEl = document.getElementById('regen-boost-lvl');
         const buyRegenBoostBtn = document.getElementById('buy-regen-boost');
 
+        const passiveBoostDescEl = document.getElementById('passive-boost-desc');
+        const passiveBoostLvlEl = document.getElementById('passive-boost-lvl');
+        const buyPassiveBoostBtn = document.getElementById('buy-passive-boost');
+
         const dailyDescEl = document.getElementById('daily-desc');
         const claimDailyBtn = document.getElementById('claim-daily-btn');
         const dailyDaysEl = document.getElementById('daily-days');
         const missionsListEl = document.getElementById('missions-list');
+
+        const profileNameEl = document.getElementById('profile-name');
+        const profileLevelInfoEl = document.getElementById('profile-level-info');
+        const profilePassiveInfoEl = document.getElementById('profile-passive-info');
+        const profileOpenSkinBtn = document.getElementById('profile-open-skin-btn');
+        const statTotalClicksEl = document.getElementById('stat-total-clicks');
+        const statBestCpmEl = document.getElementById('stat-best-cpm');
+        const statEnergySpentEl = document.getElementById('stat-energy-spent');
+        const statStreakEl = document.getElementById('stat-streak');
+        const resetProgressBtn = document.getElementById('reset-progress-btn');
+
+        // Лёгкий синтезатор звуков без внешних аудиофайлов
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'tap') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                } else if (type === 'upgrade') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(660, now + 0.07);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.19);
+                } else if (type === 'levelup') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.24);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc.start(now);
+                    osc.stop(now + 0.44);
+                }
+            } catch (e) {}
+        }
 
         let recentClickTimestamps = [];
         let modalCloseTimeout = null;
@@ -918,7 +1126,7 @@
                 desc: 'Купи 3 любых улучшения в разделе «Бусты»',
                 target: 3,
                 reward: 3000,
-                getProgress: (state) => (state.tapLvl || 0) + (state.capLvl || 0) + (state.regenLvl || 0)
+                getProgress: (state) => (state.tapLvl || 0) + (state.capLvl || 0) + (state.regenLvl || 0) + (state.passiveLvl || 0)
             },
             {
                 id: 'balance_10k',
@@ -955,12 +1163,14 @@
                 tapLvl: 0,
                 capLvl: 0,
                 regenLvl: 0,
+                passiveLvl: 0,
                 totalClicks: 0,
                 totalEnergySpent: 0,
                 bestClicksPerMin: 0,
                 dailyStreak: 0,
                 lastDailyClaimDate: '',
                 claimedMissions: {},
+                soundEnabled: true,
                 lastUpdated: Date.now()
             };
         }
@@ -999,6 +1209,10 @@
             return REGEN_LEVELS[clampLevel(state.regenLvl)].rate;
         }
 
+        function getPassiveRate(state) {
+            return PASSIVE_LEVELS[clampLevel(state.passiveLvl)].rate;
+        }
+
         function parseState(raw) {
             if (!raw) return null;
             try {
@@ -1008,6 +1222,7 @@
                 const tapLvl = clampLevel(parsed.tapLvl);
                 const capLvl = clampLevel(parsed.capLvl);
                 const regenLvl = clampLevel(parsed.regenLvl);
+                const passiveLvl = clampLevel(parsed.passiveLvl);
                 const maxCap = ENERGY_CAP_LEVELS[capLvl].cap;
 
                 return {
@@ -1017,12 +1232,14 @@
                     tapLvl,
                     capLvl,
                     regenLvl,
+                    passiveLvl,
                     totalClicks: parseNonNegInt(parsed.totalClicks, 0),
                     totalEnergySpent: parseNonNegInt(parsed.totalEnergySpent, 0),
                     bestClicksPerMin: parseNonNegInt(parsed.bestClicksPerMin, 0),
                     dailyStreak: parseNonNegInt(parsed.dailyStreak, 0),
                     lastDailyClaimDate: typeof parsed.lastDailyClaimDate === 'string' ? parsed.lastDailyClaimDate : '',
                     claimedMissions: parsed.claimedMissions && typeof parsed.claimedMissions === 'object' ? parsed.claimedMissions : {},
+                    soundEnabled: parsed.soundEnabled !== false,
                     lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
                 };
             } catch (e) {
@@ -1057,6 +1274,7 @@
 
         function saveState(state) {
             state.lastUpdated = Date.now();
+            state.soundEnabled = soundEnabled;
             saveLocalState(state);
 
             if (hasCloud && typeof tg.CloudStorage.setItem === 'function') {
@@ -1066,16 +1284,23 @@
             }
         }
 
-        function applyOfflineRegen(state) {
+        function applyOfflineProgress(state) {
             const maxCap = getMaxEnergy(state);
-            const rate = getRegenRate(state);
+            const regenRate = getRegenRate(state);
+            const passiveRate = getPassiveRate(state);
             const now = Date.now();
             const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
-            const ticks = Math.floor(elapsedMs / REGEN_INTERVAL_MS);
+            const ticks = Math.floor(elapsedMs / TICK_INTERVAL_MS);
 
-            if (ticks > 0 && state.energy < maxCap) {
-                state.energy = Math.min(maxCap, state.energy + ticks * rate);
-                state.lastUpdated += ticks * REGEN_INTERVAL_MS;
+            if (ticks > 0) {
+                if (state.energy < maxCap) {
+                    state.energy = Math.min(maxCap, state.energy + ticks * regenRate);
+                }
+                if (passiveRate > 0) {
+                    const passiveTicks = Math.min(ticks, MAX_OFFLINE_PASSIVE_SECONDS);
+                    state.score += passiveTicks * passiveRate;
+                }
+                state.lastUpdated += ticks * TICK_INTERVAL_MS;
             } else if (state.energy >= maxCap) {
                 state.energy = maxCap;
                 state.lastUpdated = now;
@@ -1105,6 +1330,19 @@
                 nextDayIndex: dayIndex,
                 reward: DAILY_REWARDS[dayIndex]
             };
+        }
+
+        function triggerLevelUpVisual() {
+            levelCardEl.classList.remove('level-up-flash');
+            btn.classList.remove('level-glow');
+            void levelCardEl.offsetWidth;
+            levelCardEl.classList.add('level-up-flash');
+            btn.classList.add('level-glow');
+            playTone('levelup');
+            setTimeout(() => {
+                levelCardEl.classList.remove('level-up-flash');
+                btn.classList.remove('level-glow');
+            }, 900);
         }
 
         function updateBadgeOnly() {
@@ -1236,10 +1474,11 @@
             const maxCap = getMaxEnergy(gameState);
             const tapPower = getTapPower(gameState);
             const regenRate = getRegenRate(gameState);
+            const passiveRate = getPassiveRate(gameState);
 
             scoreEl.textContent = gameState.score.toLocaleString('ru-RU');
             topScoreEl.textContent = gameState.score.toLocaleString('ru-RU');
-            tapStatsEl.textContent = `+${tapPower} за клик • -${ENERGY_COST} энергии • +${regenRate}/сек`;
+            tapStatsEl.textContent = `+${tapPower} тап • -${ENERGY_COST}⚡ • +${regenRate}⚡/с • +${passiveRate}🪙/с`;
             energyTextEl.textContent = `${gameState.energy} / ${maxCap}`;
 
             const percent = maxCap > 0
@@ -1294,6 +1533,18 @@
                 regenBoostDescEl.textContent = `Максимум: +${REGEN_LEVELS[gameState.regenLvl].rate}/сек`;
                 buyRegenBoostBtn.textContent = 'МАКС';
                 buyRegenBoostBtn.disabled = true;
+            }
+
+            const passiveNext = PASSIVE_LEVELS[gameState.passiveLvl + 1];
+            passiveBoostLvlEl.textContent = `Уровень ${gameState.passiveLvl} / ${MAX_BOOST_LEVEL}`;
+            if (passiveNext) {
+                passiveBoostDescEl.textContent = `Сейчас: +${PASSIVE_LEVELS[gameState.passiveLvl].rate}/сек → +${passiveNext.rate}/сек`;
+                buyPassiveBoostBtn.textContent = passiveNext.cost.toLocaleString('ru-RU');
+                buyPassiveBoostBtn.disabled = gameState.score < passiveNext.cost;
+            } else {
+                passiveBoostDescEl.textContent = `Максимум: +${PASSIVE_LEVELS[gameState.passiveLvl].rate}/сек`;
+                buyPassiveBoostBtn.textContent = 'МАКС';
+                buyPassiveBoostBtn.disabled = true;
             }
         }
 
@@ -1362,10 +1613,9 @@
                         if (gameState.claimedMissions[mission.id]) return;
                         gameState.claimedMissions[mission.id] = true;
                         gameState.score += mission.reward;
+                        playTone('upgrade');
                         saveState(gameState);
-                        renderGameHUD();
-                        renderBoosts();
-                        renderMissions();
+                        renderAll();
                         if (tg && tg.HapticFeedback) {
                             try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
                         }
@@ -1381,6 +1631,40 @@
             }
 
             updateBadgeOnly();
+        }
+
+        function renderProfile() {
+            const info = getPlayerLevelInfo(gameState.xp);
+            const daily = getDailyStatus(gameState);
+            const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+            if (tgUser && tgUser.first_name) {
+                profileNameEl.textContent = tgUser.username
+                    ? `${tgUser.first_name} (@${tgUser.username})`
+                    : tgUser.first_name;
+            } else {
+                profileNameEl.textContent = 'Игрок BELEVETS COIN';
+            }
+
+            profileLevelInfoEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length} • ${gameState.xp.toLocaleString('ru-RU')} XP`;
+            profilePassiveInfoEl.textContent = `Пассивный доход: +${getPassiveRate(gameState)} монет/сек`;
+            statTotalClicksEl.textContent = gameState.totalClicks.toLocaleString('ru-RU');
+            statBestCpmEl.textContent = gameState.bestClicksPerMin.toLocaleString('ru-RU');
+            statEnergySpentEl.textContent = gameState.totalEnergySpent.toLocaleString('ru-RU');
+            statStreakEl.textContent = `${daily.effectiveStreak} дн.`;
+        }
+
+        function renderSoundBtn() {
+            soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+            soundToggleBtn.classList.toggle('muted', !soundEnabled);
+        }
+
+        function renderAll() {
+            renderSoundBtn();
+            renderGameHUD();
+            renderBoosts();
+            renderMissions();
+            renderProfile();
         }
 
         function spawnPlus(amount, clientX, clientY) {
@@ -1416,14 +1700,18 @@
             const newLevel = getPlayerLevelInfo(gameState.xp).current.level;
 
             saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-            renderMissions();
+            renderAll();
 
-            if (tg && tg.HapticFeedback) {
-                try {
-                    tg.HapticFeedback.impactOccurred(newLevel > prevLevel ? 'heavy' : 'medium');
-                } catch (e) {}
+            if (newLevel > prevLevel) {
+                triggerLevelUpVisual();
+                if (tg && tg.HapticFeedback) {
+                    try { tg.HapticFeedback.impactOccurred('heavy'); } catch (e) {}
+                }
+            } else {
+                playTone('upgrade');
+                if (tg && tg.HapticFeedback) {
+                    try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+                }
             }
         }
 
@@ -1431,21 +1719,33 @@
             navGameBtn.classList.toggle('active', tabName === 'game');
             navBoostsBtn.classList.toggle('active', tabName === 'boosts');
             navMissionsBtn.classList.toggle('active', tabName === 'missions');
+            navProfileBtn.classList.toggle('active', tabName === 'profile');
 
             gameScreenEl.classList.toggle('active', tabName === 'game');
             boostsScreenEl.classList.toggle('active', tabName === 'boosts');
             missionsScreenEl.classList.toggle('active', tabName === 'missions');
+            profileScreenEl.classList.toggle('active', tabName === 'profile');
 
             if (tabName === 'boosts') {
                 renderBoosts();
             } else if (tabName === 'missions') {
                 renderMissions();
+            } else if (tabName === 'profile') {
+                renderProfile();
             } else {
                 renderGameHUD();
             }
         }
 
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            renderSoundBtn();
+            saveState(gameState);
+            if (soundEnabled) playTone('tap');
+        });
+
         skinTriggerBtn.addEventListener('click', openSkinModal);
+        profileOpenSkinBtn.addEventListener('click', openSkinModal);
         closeSkinModalBtn.addEventListener('click', closeSkinModal);
         skinModalBackdropEl.addEventListener('click', (e) => {
             if (e.target === skinModalBackdropEl) {
@@ -1461,6 +1761,7 @@
         navGameBtn.addEventListener('click', () => switchTab('game'));
         navBoostsBtn.addEventListener('click', () => switchTab('boosts'));
         navMissionsBtn.addEventListener('click', () => switchTab('missions'));
+        navProfileBtn.addEventListener('click', () => switchTab('profile'));
 
         convertPackBtn.addEventListener('click', () => {
             convertCoinsToXp(getBestPackCoins(gameState.score));
@@ -1492,8 +1793,13 @@
             }
 
             btn.classList.add('tapped');
-            setTimeout(() => btn.classList.remove('tapped'), 90);
+            scoreEl.classList.add('pop');
+            setTimeout(() => {
+                btn.classList.remove('tapped');
+                scoreEl.classList.remove('pop');
+            }, 90);
 
+            playTone('tap');
             spawnPlus(power, e.clientX, e.clientY);
             saveState(gameState);
             renderGameHUD();
@@ -1511,10 +1817,9 @@
             gameState.lastDailyClaimDate = getLocalDateKey(0);
             gameState.score += daily.reward;
 
+            playTone('upgrade');
             saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
-            renderMissions();
+            renderAll();
 
             if (tg && tg.HapticFeedback) {
                 try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
@@ -1527,9 +1832,9 @@
 
             gameState.score -= next.cost;
             gameState.tapLvl += 1;
+            playTone('upgrade');
             saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
+            renderAll();
 
             if (tg && tg.HapticFeedback) {
                 try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
@@ -1546,9 +1851,9 @@
             gameState.score -= next.cost;
             gameState.capLvl += 1;
             gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
+            playTone('upgrade');
             saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
+            renderAll();
 
             if (tg && tg.HapticFeedback) {
                 try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
@@ -1561,21 +1866,44 @@
 
             gameState.score -= next.cost;
             gameState.regenLvl += 1;
+            playTone('upgrade');
             saveState(gameState);
-            renderGameHUD();
-            renderBoosts();
+            renderAll();
 
             if (tg && tg.HapticFeedback) {
                 try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
             }
         });
 
+        buyPassiveBoostBtn.addEventListener('click', () => {
+            const next = PASSIVE_LEVELS[gameState.passiveLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.passiveLvl += 1;
+            playTone('upgrade');
+            saveState(gameState);
+            renderAll();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        resetProgressBtn.addEventListener('click', () => {
+            gameState = createDefaultState();
+            soundEnabled = true;
+            recentClickTimestamps = [];
+            saveState(gameState);
+            renderAll();
+            switchTab('game');
+        });
+
         gameState = loadLocalState();
-        applyOfflineRegen(gameState);
+        soundEnabled = gameState.soundEnabled !== false;
+        applyOfflineProgress(gameState);
         saveState(gameState);
-        renderGameHUD();
-        renderBoosts();
-        renderMissions();
+        renderAll();
 
         if (hasCloud) {
             try {
@@ -1584,13 +1912,12 @@
                     const cloudState = parseState(rawValue);
                     if (!cloudState) return;
 
-                    applyOfflineRegen(cloudState);
+                    applyOfflineProgress(cloudState);
                     if (cloudState.score > gameState.score || cloudState.totalClicks > gameState.totalClicks || cloudState.xp > gameState.xp) {
                         gameState = cloudState;
+                        soundEnabled = gameState.soundEnabled !== false;
                         saveLocalState(gameState);
-                        renderGameHUD();
-                        renderBoosts();
-                        renderMissions();
+                        renderAll();
                     }
                 });
             } catch (e) {}
@@ -1599,12 +1926,28 @@
         setInterval(() => {
             const maxCap = getMaxEnergy(gameState);
             const regenRate = getRegenRate(gameState);
+            const passiveRate = getPassiveRate(gameState);
+            let changed = false;
+
             if (gameState.energy < maxCap) {
                 gameState.energy = Math.min(maxCap, gameState.energy + regenRate);
+                changed = true;
+            }
+            if (passiveRate > 0) {
+                gameState.score += passiveRate;
+                changed = true;
+            }
+
+            if (changed) {
                 saveState(gameState);
                 renderGameHUD();
+                if (boostsScreenEl.classList.contains('active')) {
+                    renderBoosts();
+                } else if (profileScreenEl.classList.contains('active')) {
+                    renderProfile();
+                }
             }
-        }, REGEN_INTERVAL_MS);
+        }, TICK_INTERVAL_MS);
     </script>
 
 </body>
