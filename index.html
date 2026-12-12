@@ -38,15 +38,21 @@
         .top-left {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             flex-wrap: wrap;
+        }
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
         .balance-pill {
             background: #1b1b20;
             border: 1px solid #2e2e38;
             border-radius: 14px;
-            padding: 8px 12px;
-            font-size: 13px;
+            padding: 8px 11px;
+            font-size: 12px;
             font-weight: 700;
             color: #ffd700;
         }
@@ -54,7 +60,7 @@
             background: #1b1b20;
             border: 1px solid #2e2e38;
             border-radius: 14px;
-            padding: 8px 10px;
+            padding: 8px 9px;
             font-size: 12px;
             font-weight: 700;
             color: #ff9f1c;
@@ -63,16 +69,38 @@
             background: #1c1728;
             border: 1px solid #6f47c9;
             border-radius: 14px;
-            padding: 8px 10px;
+            padding: 8px 9px;
             font-size: 12px;
             font-weight: 800;
             color: #e0c8ff;
+        }
+        .profile-top-btn {
+            background: #1e1c28;
+            border: 1px solid #483b6e;
+            border-radius: 14px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.08s ease, border-color 0.15s ease;
+        }
+        .profile-top-btn:active {
+            transform: scale(0.94);
+        }
+        .profile-top-btn.active-tab {
+            background: #ffd700;
+            color: #1c1400;
+            border-color: #ffd700;
         }
         .sound-btn {
             background: #1b1b20;
             border: 1px solid #2e2e38;
             border-radius: 14px;
-            padding: 8px 11px;
+            padding: 8px 10px;
             font-size: 14px;
             color: #ffffff;
             cursor: pointer;
@@ -83,6 +111,55 @@
         }
         .sound-btn.muted {
             opacity: 0.5;
+        }
+
+        /* Мини-полоска игрока сверху в разделе тапа */
+        .tap-user-strip {
+            width: 100%;
+            max-width: 340px;
+            background: #17171e;
+            border: 1px solid #2b2b38;
+            border-radius: 15px;
+            padding: 7px 11px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .tap-user-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .tap-tg-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            flex-shrink: 0;
+            background: #23232e;
+        }
+        .tap-user-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .tap-user-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tap-no-title {
+            font-size: 10px;
+            color: #8f8fa3;
+            cursor: pointer;
         }
 
         .screen {
@@ -255,7 +332,6 @@
             opacity: 0.55;
         }
 
-        /* Подарок-дроп */
         .drop-pill {
             display: none;
             position: absolute;
@@ -658,7 +734,6 @@
             font-size: 11px;
         }
 
-        /* Карточки титулов в модалке титулов */
         .title-item-card {
             background: #20202a;
             border: 1px solid #323242;
@@ -687,17 +762,17 @@
         .cat-mythic { color: #ff595e; }
         .cat-absolute { color: #ff2a44; }
 
-        /* Стили титулов под ником */
         .equipped-title-badge {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            margin-top: 4px;
-            padding: 2px 9px;
+            margin-top: 2px;
+            padding: 2px 8px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 900;
             width: fit-content;
+            cursor: pointer;
         }
         .title-style-epic {
             color: #f3d9ff;
@@ -732,7 +807,6 @@
             }
         }
 
-        /* Секции Dev-меню */
         .dev-section {
             background: #20202a;
             border: 1px solid #323244;
@@ -921,7 +995,6 @@
             transform: scale(0.94);
         }
 
-        /* Зал славы BLVZ (Кошелёк) */
         .hall-of-fame-card {
             width: 100%;
             background: linear-gradient(180deg, #211834 0%, #161520 100%);
@@ -963,7 +1036,6 @@
             flex-shrink: 0;
         }
 
-        /* Особый тэг и свечение разработчика */
         .dev-tag {
             display: inline-flex;
             align-items: center;
@@ -1004,7 +1076,6 @@
             box-shadow: 0 0 22px rgba(199, 125, 255, 0.28), 0 0 14px rgba(255, 215, 0, 0.2);
         }
 
-        /* Таблица лидеров и друзья */
         .sort-tabs {
             width: 100%;
             display: grid;
@@ -1298,11 +1369,25 @@
             <div class="streak-pill">🔥 <span id="top-streak">0</span> дн.</div>
             <div class="blvz-pill">💎 <span id="top-blvz">0</span> BLVZ</div>
         </div>
-        <button id="sound-toggle-btn" class="sound-btn" type="button" title="Звук">🔊</button>
+        <div class="top-right">
+            <button id="top-profile-btn" class="profile-top-btn" type="button">👤 Профиль</button>
+            <button id="sound-toggle-btn" class="sound-btn" type="button" title="Звук">🔊</button>
+        </div>
     </div>
 
     <!-- Экран 1: Тап -->
     <div id="game-screen" class="screen active">
+        <div class="tap-user-strip">
+            <div class="tap-user-left">
+                <img id="tap-tg-avatar" class="tap-tg-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true" alt="Аватар">
+                <div class="tap-user-meta">
+                    <div id="tap-user-name" class="tap-user-name">Игрок BELEVETS COIN</div>
+                    <div id="tap-title-slot"><span class="tap-no-title">Титул не выбран • нажми</span></div>
+                </div>
+            </div>
+            <button id="tap-titles-quick-btn" class="dev-mini-btn" type="button">🏅 Титулы</button>
+        </div>
+
         <div class="score-label">Твой баланс</div>
         <div id="score">0</div>
         <div id="tap-stats" class="tap-stats">+1 тап • -2⚡ • +1⚡/с • +0🪙/с</div>
@@ -1516,6 +1601,7 @@
         <div id="profile-title-trigger" class="section-title">Профиль игрока</div>
 
         <div class="card">
+            <img id="profile-tg-avatar" class="lb-avatar" style="width:52px;height:52px;border-radius:50%;border:2px solid #ffd700;" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true" alt="Аватар профиля">
             <div class="card-info">
                 <div id="profile-name" class="card-name">Игрок BELEVETS COIN</div>
                 <div id="profile-dev-tag-slot"></div>
@@ -1678,7 +1764,6 @@
         </div>
     </div>
 
-    <!-- Нижняя навигация (5 кнопок) -->
     <nav class="bottom-nav">
         <button id="nav-game" class="nav-btn active" type="button">
             <span class="nav-icon">🪙</span>
@@ -1726,8 +1811,8 @@
         const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
         const PRESTIGE_BONUS_PER_LEVEL = 15;
         const FEVER_DURATION_MS = 10000;
-        const FEVER_COOLDOWN_MS = 30 * 60 * 1000; // раз в полчаса
-        const DROP_INTERVAL_MS = 5 * 60 * 1000;  // подарок раз в 5 минут
+        const FEVER_COOLDOWN_MS = 30 * 60 * 1000;
+        const DROP_INTERVAL_MS = 5 * 60 * 1000;
         const BLVZ_1_COST = 300000;
         const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
 
@@ -1748,7 +1833,6 @@
             'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/six_skin.jpeg?raw=true'
         ];
 
-        // Монета меняется через каждый второй ранг (0-1 бронза, 2-3 золото, 4-5 элита, 6-7 грандмастер, 8-9 гранд-доминатор)
         function getCoinUrlByTierIndex(tierIndex) {
             if (tierIndex <= 1) return COIN_URLS.bronze;
             if (tierIndex <= 3) return COIN_URLS.gold;
@@ -1757,7 +1841,6 @@
             return COIN_URLS.granddominator;
         }
 
-        // 6 скинов распределены по прогрессу рангов/ступеней
         function getSkinUrlByStepIndex(stepIndex) {
             if (stepIndex < 6) return SKIN_URLS[0];
             if (stepIndex < 13) return SKIN_URLS[1];
@@ -1813,8 +1896,8 @@
         }
 
         const RANK_STEPS = buildRankSteps();
-        const DOMINATOR_3_STEP = RANK_STEPS[8 * 5 + 2]; // Доминатор III
-        const GRAND_DOMINATOR_5_STEP = RANK_STEPS[RANK_STEPS.length - 1]; // Гранд-доминатор V
+        const DOMINATOR_3_STEP = RANK_STEPS[8 * 5 + 2];
+        const GRAND_DOMINATOR_5_STEP = RANK_STEPS[RANK_STEPS.length - 1];
 
         const TITLES_CONFIG = [
             {
@@ -1936,7 +2019,13 @@
         const topScoreEl = document.getElementById('top-score');
         const topStreakEl = document.getElementById('top-streak');
         const topBlvzEl = document.getElementById('top-blvz');
+        const topProfileBtn = document.getElementById('top-profile-btn');
         const soundToggleBtn = document.getElementById('sound-toggle-btn');
+        const tapTgAvatarEl = document.getElementById('tap-tg-avatar');
+        const tapUserNameEl = document.getElementById('tap-user-name');
+        const tapTitleSlotEl = document.getElementById('tap-title-slot');
+        const tapTitlesQuickBtn = document.getElementById('tap-titles-quick-btn');
+        const profileTgAvatarEl = document.getElementById('profile-tg-avatar');
         const tapStatsEl = document.getElementById('tap-stats');
         const feverTopEl = document.getElementById('fever-top');
         const feverLabelEl = document.getElementById('fever-label');
@@ -2091,6 +2180,34 @@
         let audioCtx = null;
         let soundEnabled = true;
         let leaderboardSort = 'coins';
+        let resolvedTgAvatarUrl = '';
+
+        function resolveTelegramAvatar() {
+            const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+            if (tgUser && tgUser.photo_url) {
+                resolvedTgAvatarUrl = tgUser.photo_url;
+                return;
+            }
+            const params = new URLSearchParams(window.location.search);
+            const endpoint = params.get('avatar_api') || window.BLVZ_AVATAR_ENDPOINT || '';
+            if (endpoint && tgUser && tgUser.id) {
+                const sep = endpoint.includes('?') ? '&' : '?';
+                resolvedTgAvatarUrl = `${endpoint}${sep}user_id=${encodeURIComponent(tgUser.id)}`;
+            }
+        }
+
+        function applyAvatarImage(imgEl, fallbackSrc) {
+            if (!imgEl) return;
+            const targetSrc = resolvedTgAvatarUrl || fallbackSrc;
+            if (imgEl.getAttribute('src') !== targetSrc) {
+                imgEl.onerror = () => {
+                    imgEl.onerror = null;
+                    resolvedTgAvatarUrl = '';
+                    imgEl.src = fallbackSrc;
+                };
+                imgEl.src = targetSrc;
+            }
+        }
 
         function playTone(type) {
             if (!soundEnabled) return;
@@ -2154,7 +2271,7 @@
         let titleTapCount = 0;
         let titleTapTimer = null;
 
-        let feverCharge = 0; // 0..100
+        let feverCharge = 0;
         let feverEndsAt = 0;
         let activeDropReward = 0;
         let dropExpiresAt = 0;
@@ -3049,6 +3166,20 @@
                 skinImgEl.src = info.current.skin;
             }
 
+            applyAvatarImage(tapTgAvatarEl, info.current.skin);
+            applyAvatarImage(profileTgAvatarEl, info.current.skin);
+
+            const creator = isCreatorIdentity();
+            const eqTitle = getEquippedTitleObj(gameState);
+            tapUserNameEl.className = creator ? 'tap-user-name creator-glow-name' : 'tap-user-name';
+            tapUserNameEl.textContent = getMyDisplayName();
+
+            if (eqTitle) {
+                tapTitleSlotEl.innerHTML = `<span class="equipped-title-badge ${eqTitle.styleClass}">🏅 ${eqTitle.name}</span>`;
+            } else {
+                tapTitleSlotEl.innerHTML = `<span class="tap-no-title">Титул не выбран • нажми</span>`;
+            }
+
             if (info.next) {
                 xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP`;
                 const coinsNeeded = Math.max(0, (info.next.minXp - gameState.xp) * COINS_PER_XP);
@@ -3360,7 +3491,7 @@
                     streak: daily.effectiveStreak,
                     activity: myActivity,
                     rankName: myInfo.current.fullName,
-                    skin: myInfo.current.skin,
+                    skin: resolvedTgAvatarUrl || myInfo.current.skin,
                     isMe: true,
                     isCreator: creator,
                     titleObj: myTitle
@@ -3458,6 +3589,8 @@
             const creator = isCreatorIdentity();
             const eqTitle = getEquippedTitleObj(gameState);
 
+            applyAvatarImage(profileTgAvatarEl, info.current.skin);
+
             const baseName = (tgUser && tgUser.first_name)
                 ? (tgUser.username ? `${tgUser.first_name} (@${tgUser.username})` : tgUser.first_name)
                 : 'Игрок BELEVETS COIN';
@@ -3546,6 +3679,7 @@
             navMissionsBtn.classList.toggle('active', tabName === 'missions');
             navWalletBtn.classList.toggle('active', tabName === 'wallet');
             navLeaderboardBtn.classList.toggle('active', tabName === 'leaderboard');
+            topProfileBtn.classList.toggle('active-tab', tabName === 'profile');
 
             gameScreenEl.classList.toggle('active', tabName === 'game');
             boostsScreenEl.classList.toggle('active', tabName === 'boosts');
@@ -3562,7 +3696,10 @@
             else renderGameHUD();
         }
 
-        // Скрытый вход в Dev-меню: 3 тапа по «Профиль игрока» + 2 тапа по «Серия входов» за 5 сек
+        topProfileBtn.addEventListener('click', () => switchTab('profile'));
+        tapTitlesQuickBtn.addEventListener('click', openTitlesModal);
+        tapTitleSlotEl.addEventListener('click', openTitlesModal);
+
         profileTitleTriggerEl.addEventListener('click', () => {
             if (titleTapTimer) clearTimeout(titleTapTimer);
             titleTapCount += 1;
@@ -3608,7 +3745,6 @@
             if (e.target === titlesModalBackdropEl) closeTitlesModal();
         });
 
-        // Обработчики Dev Menu
         devApplyRankBtn.addEventListener('click', () => {
             const tierIdx = parseNonNegInt(devRankTierSelect.value, 0);
             const stepIdx = parseNonNegInt(devRankStepSelect.value, 0);
@@ -3730,7 +3866,6 @@
             renderAll();
         });
 
-        // Кошелёк BLVZ
         buyBlvz1Btn.addEventListener('click', () => {
             if (gameState.blvz1Bought || gameState.score < BLVZ_1_COST) return;
             gameState.score -= BLVZ_1_COST;
@@ -3865,9 +4000,6 @@
         navMissionsBtn.addEventListener('click', () => switchTab('missions'));
         navWalletBtn.addEventListener('click', () => switchTab('wallet'));
         navLeaderboardBtn.addEventListener('click', () => switchTab('leaderboard'));
-
-        // Двойной тап по логотипу/заголовку в Топе или Профиле — быстрый переход в Профиль
-        profileNameEl.addEventListener('click', () => switchTab('profile'));
 
         convertPackBtn.addEventListener('click', () => {
             convertCoinsToXp(getBestPackCoins(gameState.score));
@@ -4034,6 +4166,7 @@
         window.addEventListener('pagehide', flushOnExit);
         window.addEventListener('beforeunload', flushOnExit);
 
+        resolveTelegramAvatar();
         populateDevSelects();
         gameState = loadLocalState();
         soundEnabled = gameState.soundEnabled !== false;
