@@ -49,7 +49,6 @@
             font-size: 14px;
             font-weight: 700;
             color: #ffd700;
-            cursor: pointer;
         }
         .streak-pill {
             background: #1b1b20;
@@ -60,18 +59,17 @@
             font-weight: 700;
             color: #ff9f1c;
         }
-        .dev-badge-pill {
+        .prestige-pill {
             display: none;
-            background: #2b1838;
-            border: 1px solid #8a4fff;
-            border-radius: 12px;
-            padding: 7px 10px;
-            font-size: 11px;
+            background: #241b33;
+            border: 1px solid #6b45b8;
+            border-radius: 14px;
+            padding: 8px 10px;
+            font-size: 12px;
             font-weight: 800;
-            color: #d7b8ff;
-            cursor: pointer;
+            color: #d6b8ff;
         }
-        .dev-badge-pill.visible {
+        .prestige-pill.visible {
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -123,26 +121,133 @@
         .tap-stats {
             font-size: 12px;
             color: #b4b4c4;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             text-align: center;
         }
+
+        /* Шкала лихорадки */
+        .fever-box {
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 14px;
+        }
+        .fever-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ff9f1c;
+            margin-bottom: 4px;
+        }
+        .fever-top.active-fever {
+            color: #ff4d4d;
+        }
+        .fever-track {
+            width: 100%;
+            height: 7px;
+            background: #22222b;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #343442;
+        }
+        #fever-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9f1c, #ff4d4d);
+            border-radius: 999px;
+            transition: width 0.1s linear;
+        }
+
+        /* Монета и внешний слой ауры */
         .coin-wrap {
             position: relative;
-            width: 196px;
-            height: 196px;
+            width: 224px;
+            height: 224px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        .coin-aura-ring {
+            position: absolute;
+            width: 196px;
+            height: 196px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+        }
+        .coin-aura-ring.aura-bronze {
+            box-shadow: 0 0 24px 6px rgba(205, 127, 50, 0.45), 0 0 46px 10px rgba(160, 90, 40, 0.22);
+        }
+        .coin-aura-ring.aura-silver {
+            box-shadow: 0 0 28px 8px rgba(215, 228, 245, 0.58), 0 0 54px 14px rgba(145, 172, 204, 0.28);
+        }
+        .coin-aura-ring.aura-gold {
+            box-shadow: 0 0 34px 10px rgba(255, 215, 0, 0.78), 0 0 68px 18px rgba(255, 175, 0, 0.42);
+        }
+        .coin-aura-ring.aura-platinum {
+            box-shadow: 0 0 36px 11px rgba(126, 249, 255, 0.72), 0 0 72px 20px rgba(72, 202, 228, 0.38);
+        }
+        .coin-aura-ring.aura-diamond {
+            box-shadow: 0 0 40px 12px rgba(76, 201, 240, 0.82), 0 0 78px 22px rgba(67, 97, 238, 0.48);
+        }
+        .coin-aura-ring.aura-elite {
+            box-shadow: 0 0 42px 12px rgba(216, 130, 255, 0.82), 0 0 82px 24px rgba(157, 78, 221, 0.48);
+        }
+        .coin-aura-ring.aura-master {
+            box-shadow: 0 0 44px 14px rgba(255, 136, 0, 0.88), 0 0 86px 26px rgba(255, 72, 0, 0.52);
+        }
+        .coin-aura-ring.aura-grandmaster {
+            box-shadow:
+                0 0 30px 12px rgba(255, 59, 48, 0.95),
+                0 0 64px 24px rgba(255, 20, 20, 0.72),
+                0 0 100px 34px rgba(255, 95, 0, 0.48);
+            animation: grandmasterPulse 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes grandmasterPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.045); }
+        }
+        .coin-aura-ring.aura-dominator {
+            box-shadow:
+                0 0 34px 14px rgba(255, 36, 82, 0.95),
+                0 0 72px 28px rgba(200, 0, 54, 0.75),
+                0 0 108px 38px rgba(138, 43, 226, 0.48);
+        }
+        .coin-aura-ring.aura-granddominator {
+            box-shadow:
+                0 0 34px 14px rgba(255, 20, 45, 1),
+                0 0 74px 30px rgba(235, 0, 32, 0.88),
+                0 0 116px 44px rgba(255, 85, 0, 0.65);
+            animation: crimsonOverlordFlame 1.15s ease-in-out infinite alternate;
+        }
+        @keyframes crimsonOverlordFlame {
+            0% {
+                transform: scale(1);
+                box-shadow:
+                    0 0 28px 12px rgba(255, 18, 42, 0.95),
+                    0 0 64px 26px rgba(220, 0, 30, 0.82),
+                    0 0 98px 36px rgba(255, 65, 0, 0.55);
+            }
+            100% {
+                transform: scale(1.065);
+                box-shadow:
+                    0 0 42px 17px rgba(255, 42, 68, 1),
+                    0 0 86px 34px rgba(255, 10, 42, 0.95),
+                    0 0 128px 50px rgba(255, 115, 0, 0.75);
+            }
+        }
+
         #tap-btn {
+            position: relative;
+            z-index: 1;
             width: 196px;
             height: 196px;
             border-radius: 50%;
             object-fit: cover;
-            border: 6px solid #fff3b0;
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.32);
+            border: 5px solid #fff3b0;
             cursor: pointer;
-            transition: transform 0.08s ease, opacity 0.15s ease, box-shadow 0.25s ease;
+            transition: transform 0.08s ease, opacity 0.15s ease, border-color 0.25s ease;
             -webkit-user-drag: none;
         }
         #tap-btn:active,
@@ -152,17 +257,52 @@
         #tap-btn.no-energy {
             opacity: 0.55;
         }
-        #tap-btn.level-glow {
-            box-shadow: 0 0 55px rgba(56, 176, 0, 0.8), 0 0 28px rgba(255, 215, 0, 0.85);
+
+        /* Случайный бонус-дроп */
+        .drop-pill {
+            display: none;
+            position: absolute;
+            top: 4px;
+            right: -6px;
+            z-index: 5;
+            background: linear-gradient(135deg, #ff4d4d, #ffd700);
+            color: #140c00;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 77, 77, 0.55);
+            animation: dropBounce 0.75s ease-in-out infinite alternate;
         }
+        .drop-pill.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        @keyframes dropBounce {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-5px) scale(1.06); }
+        }
+
         .floating-plus {
             position: absolute;
+            z-index: 4;
             font-size: 24px;
             font-weight: 900;
             color: #ffd700;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
             pointer-events: none;
             animation: floatUp 0.65s ease-out forwards;
+        }
+        .floating-plus.crit {
+            color: #ff4d4d;
+            font-size: 27px;
+            text-shadow: 0 0 14px rgba(255, 50, 50, 0.85);
+        }
+        .floating-plus.fever {
+            color: #ff9f1c;
         }
         @keyframes floatUp {
             0% {
@@ -177,7 +317,7 @@
         .energy-box {
             width: 100%;
             max-width: 300px;
-            margin-top: 18px;
+            margin-top: 16px;
         }
         .energy-header {
             display: flex;
@@ -543,13 +683,19 @@
             gap: 7px;
             align-items: center;
         }
+        .dev-rank-pick-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.75fr auto;
+            gap: 6px;
+            align-items: center;
+        }
         .dev-input, .dev-select {
             width: 100%;
             background: #121218;
             color: #ffffff;
             border: 1px solid #3a3a4e;
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 8px 9px;
             font-size: 12px;
             outline: none;
         }
@@ -607,7 +753,7 @@
         .list-screen {
             justify-content: flex-start;
             padding-top: 6px;
-            gap: 11px;
+            gap: 10px;
         }
         .section-title {
             width: 100%;
@@ -620,11 +766,15 @@
             background: #191920;
             border: 1px solid #2c2c38;
             border-radius: 16px;
-            padding: 13px 15px;
+            padding: 12px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+        }
+        .prestige-card {
+            background: linear-gradient(180deg, #241936 0%, #181722 100%);
+            border-color: #6b45b8;
         }
         .card-info {
             display: flex;
@@ -634,16 +784,16 @@
             min-width: 0;
         }
         .card-name {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             color: #ffffff;
         }
         .card-desc {
-            font-size: 13px;
+            font-size: 12px;
             color: #a4a4b6;
         }
         .card-meta {
-            font-size: 12px;
+            font-size: 11px;
             color: #ffd700;
             font-weight: 600;
         }
@@ -652,8 +802,8 @@
             color: #1a1200;
             border: none;
             border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 13px;
+            padding: 10px 13px;
+            font-size: 12px;
             font-weight: 800;
             cursor: pointer;
             white-space: nowrap;
@@ -681,6 +831,10 @@
             background: linear-gradient(135deg, #9d6bff, #6c3ce0);
             color: #ffffff;
         }
+        .action-btn.prestige-btn {
+            background: linear-gradient(135deg, #c77dff, #7b2cbf);
+            color: #ffffff;
+        }
         .small-del-btn {
             background: #291818;
             color: #ff7b7b;
@@ -694,6 +848,47 @@
         }
         .small-del-btn:active {
             transform: scale(0.94);
+        }
+
+        /* Особый тэг и свечение разработчика */
+        .dev-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-left: 6px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            color: #fff3b0;
+            background: linear-gradient(90deg, #7b2cbf, #ff2a55, #ffd700);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.55), 0 0 18px rgba(199, 125, 255, 0.5);
+            vertical-align: middle;
+        }
+        .creator-glow-name {
+            color: #fff0a8;
+            text-shadow:
+                0 0 10px rgba(255, 215, 0, 0.85),
+                0 0 22px rgba(199, 125, 255, 0.75);
+            animation: creatorAuraText 1.8s ease-in-out infinite alternate;
+        }
+        @keyframes creatorAuraText {
+            0% {
+                text-shadow:
+                    0 0 8px rgba(255, 215, 0, 0.75),
+                    0 0 18px rgba(157, 78, 221, 0.65);
+            }
+            100% {
+                text-shadow:
+                    0 0 14px rgba(255, 215, 0, 1),
+                    0 0 28px rgba(255, 42, 85, 0.85);
+            }
+        }
+        .lb-row.is-creator {
+            background: linear-gradient(135deg, #281938 0%, #2b2210 100%);
+            border-color: #ffd700;
+            box-shadow: 0 0 22px rgba(199, 125, 255, 0.28), 0 0 14px rgba(255, 215, 0, 0.2);
         }
 
         /* Таблица лидеров и друзья */
@@ -845,6 +1040,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
+            cursor: default;
         }
         .stat-label {
             font-size: 12px;
@@ -985,9 +1181,9 @@
 
     <div class="top-bar">
         <div class="top-left">
-            <div id="balance-pill" class="balance-pill" title="5 быстрых нажатий = Dev Menu">🪙 <span id="top-score">0</span></div>
+            <div class="balance-pill">🪙 <span id="top-score">0</span></div>
             <div class="streak-pill">🔥 <span id="top-streak">0</span> дн.</div>
-            <button id="dev-indicator-btn" class="dev-badge-pill" type="button">🛠️ DEV</button>
+            <div id="prestige-pill" class="prestige-pill">👑 P<span id="top-prestige">0</span></div>
         </div>
         <button id="sound-toggle-btn" class="sound-btn" type="button" title="Звук">🔊</button>
     </div>
@@ -998,7 +1194,19 @@
         <div id="score">0</div>
         <div id="tap-stats" class="tap-stats">+1 тап • -2⚡ • +1⚡/с • +0🪙/с</div>
 
+        <div class="fever-box">
+            <div id="fever-top" class="fever-top">
+                <span id="fever-label">🔥 Шкала лихорадки</span>
+                <span id="fever-value">0%</span>
+            </div>
+            <div class="fever-track">
+                <div id="fever-fill"></div>
+            </div>
+        </div>
+
         <div id="coin-wrap" class="coin-wrap">
+            <div id="coin-aura-ring" class="coin-aura-ring aura-bronze"></div>
+            <button id="drop-pill" class="drop-pill" type="button">🎁 Дроп</button>
             <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
         </div>
 
@@ -1037,9 +1245,18 @@
         </div>
     </div>
 
-    <!-- Экран 2: Бусты -->
+    <!-- Экран 2: Бусты и Возрождение -->
     <div id="boosts-screen" class="screen list-screen">
-        <div class="section-title">Прокачка (до 7 уровня)</div>
+        <div class="section-title">Прокачка и Возрождение</div>
+
+        <div class="card prestige-card">
+            <div class="card-info">
+                <div id="prestige-title" class="card-name">👑 Возрождение (Престиж 0)</div>
+                <div id="prestige-desc" class="card-desc">Нужен ранг «Золото I» • Даёт +15% к доходу навсегда</div>
+                <div id="prestige-meta" class="card-meta">Текущий бонус: +0%</div>
+            </div>
+            <button id="do-prestige-btn" class="action-btn prestige-btn" type="button" disabled>Золото I</button>
+        </div>
 
         <div class="card">
             <div class="card-info">
@@ -1075,6 +1292,24 @@
                 <div id="passive-boost-lvl" class="card-meta">Уровень 0 / 7</div>
             </div>
             <button id="buy-passive-boost" class="action-btn" type="button">300</button>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <div class="card-name">🍀 Крит-удар (×3)</div>
+                <div id="crit-boost-desc" class="card-desc">Шанс 0% → 5% (×3 к тапу)</div>
+                <div id="crit-boost-lvl" class="card-meta">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-crit-boost" class="action-btn" type="button">500</button>
+        </div>
+
+        <div class="card">
+            <div class="card-info">
+                <div class="card-name">🎓 Буст XP-конвертации</div>
+                <div id="xp-boost-desc" class="card-desc">Бонус XP: +0% → +10%</div>
+                <div id="xp-boost-lvl" class="card-meta">Уровень 0 / 7</div>
+            </div>
+            <button id="buy-xp-boost" class="action-btn" type="button">750</button>
         </div>
     </div>
 
@@ -1124,7 +1359,7 @@
 
     <!-- Экран 5: Профиль -->
     <div id="profile-screen" class="screen list-screen">
-        <div class="section-title">Профиль игрока</div>
+        <div id="profile-title-trigger" class="section-title">Профиль игрока</div>
 
         <div class="card">
             <div class="card-info">
@@ -1148,18 +1383,10 @@
                 <span class="stat-label">Потрачено энергии</span>
                 <span id="stat-energy-spent" class="stat-val">0</span>
             </div>
-            <div class="stat-box">
+            <div id="stat-streak-trigger" class="stat-box">
                 <span class="stat-label">Серия входов</span>
                 <span id="stat-streak" class="stat-val">0 дн.</span>
             </div>
-        </div>
-
-        <div class="card">
-            <div class="card-info">
-                <div class="card-name">🛠️ Меню разработчика</div>
-                <div class="card-desc">Тестовые режимы, смена ранга, золота и XP</div>
-            </div>
-            <button id="profile-open-dev-btn" class="action-btn dev-btn" type="button">Открыть</button>
         </div>
 
         <div class="card">
@@ -1190,12 +1417,45 @@
         </div>
     </div>
 
+    <!-- Модальное окно секретного доступа разработчика -->
+    <div id="dev-auth-backdrop" class="skin-modal-backdrop" aria-hidden="true">
+        <div class="skin-modal dev-modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title">🔐 Доступ разработчика</div>
+                <button id="close-dev-auth" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <div class="dev-section">
+                <div class="dev-section-title">Введи секретный ключ</div>
+                <div class="dev-row">
+                    <input id="dev-passcode-input" class="dev-input" type="password" placeholder="Ключ разработчика">
+                    <button id="dev-auth-submit" class="action-btn dev-btn" type="button">Войти</button>
+                </div>
+                <span id="dev-auth-msg" class="form-hint">Доступ только для создателя</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Модальное окно разработчика (Dev Menu) -->
     <div id="dev-modal-backdrop" class="skin-modal-backdrop" aria-hidden="true">
         <div class="skin-modal dev-modal" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
             <div class="modal-header">
                 <div id="dev-modal-title" class="modal-title">🛠️ Меню разработчика</div>
                 <button id="close-dev-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">🏆 Выбор ранга и ступени</div>
+                <div class="dev-rank-pick-grid">
+                    <select id="dev-rank-tier-select" class="dev-select"></select>
+                    <select id="dev-rank-step-select" class="dev-select">
+                        <option value="0">I</option>
+                        <option value="1">II</option>
+                        <option value="2">III</option>
+                        <option value="3">IV</option>
+                        <option value="4">V</option>
+                    </select>
+                    <button id="dev-apply-rank-btn" class="action-btn dev-btn" type="button">Поставить</button>
+                </div>
             </div>
 
             <div class="dev-section">
@@ -1213,11 +1473,7 @@
             </div>
 
             <div class="dev-section">
-                <div class="dev-section-title">🏆 Ранг и XP (50 ступеней)</div>
-                <div class="dev-row">
-                    <select id="dev-rank-select" class="dev-select"></select>
-                    <button id="dev-apply-rank-btn" class="action-btn dev-btn" type="button">Выбрать</button>
-                </div>
+                <div class="dev-section-title">⚡ Опыт (XP) и Престиж</div>
                 <div class="dev-row">
                     <input id="dev-xp-input" class="dev-input" type="number" min="0" placeholder="Введи точный XP">
                     <button id="dev-set-xp-btn" class="action-btn dev-btn" type="button">Задать</button>
@@ -1227,6 +1483,10 @@
                     <button id="dev-add-xp-50k" class="dev-mini-btn" type="button">+50K XP</button>
                     <button id="dev-add-xp-500k" class="dev-mini-btn" type="button">+500K XP</button>
                     <button id="dev-zero-xp" class="dev-mini-btn" type="button">0 XP</button>
+                </div>
+                <div class="dev-actions-grid">
+                    <button id="dev-add-prestige-btn" class="dev-mini-btn" type="button">👑 +1 Престиж</button>
+                    <button id="dev-spawn-drop-btn" class="dev-mini-btn" type="button">🎁 Спавн дропа</button>
                 </div>
             </div>
 
@@ -1241,7 +1501,7 @@
                     <button id="dev-fast-time-btn" class="dev-toggle-btn" type="button">ВЫКЛ</button>
                 </div>
                 <div class="dev-actions-grid">
-                    <button id="dev-max-boosts-btn" class="dev-mini-btn" type="button">🚀 Бусты 7/7</button>
+                    <button id="dev-max-boosts-btn" class="dev-mini-btn" type="button">🚀 Все бусты 7/7</button>
                     <button id="dev-full-energy-btn" class="dev-mini-btn" type="button">🔋 Полная энергия</button>
                     <button id="dev-reset-daily-btn" class="dev-mini-btn" type="button">📅 Новый день стрика</button>
                     <button id="dev-reset-missions-btn" class="dev-mini-btn" type="button">🎯 Сброс миссий</button>
@@ -1284,15 +1544,20 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v11';
-        const LEGACY_KEYS = ['belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v13';
+        const LEGACY_KEYS = ['belevets_coin_state_v12', 'belevets_coin_state_v11', 'belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
+
+        // Секретный ключ для входа в Dev-меню по скрытой комбинации
+        const DEV_PASSCODE = 'BELEVETS_DEV';
+        const CREATOR_HANDLES = ['malvazevskiy', 'malvazevskiyrabotaet'];
 
         const ENERGY_COST = 2;
         const TICK_INTERVAL_MS = 1000;
         const MAX_BOOST_LEVEL = 7;
         const COINS_PER_XP = 10;
         const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
+        const PRESTIGE_BONUS_PER_LEVEL = 15; // +15% к доходу за каждый престиж
         const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
 
         const SKIN_URLS = {
@@ -1303,16 +1568,16 @@
         };
 
         const RANK_TIERS = [
-            { id: 'bronze',         name: 'Бронза',         stepXp: 100,    skin: SKIN_URLS.tier1 },
-            { id: 'silver',         name: 'Серебро',        stepXp: 250,    skin: SKIN_URLS.tier1 },
-            { id: 'gold',           name: 'Золото',         stepXp: 600,    skin: SKIN_URLS.tier2 },
-            { id: 'platinum',       name: 'Платина',        stepXp: 1400,   skin: SKIN_URLS.tier2 },
-            { id: 'diamond',        name: 'Алмаз',          stepXp: 3000,   skin: SKIN_URLS.tier3 },
-            { id: 'elite',          name: 'Элита',          stepXp: 6500,   skin: SKIN_URLS.tier3 },
-            { id: 'master',         name: 'Мастер',         stepXp: 14000,  skin: SKIN_URLS.tier4 },
-            { id: 'grandmaster',    name: 'Грандмастер',    stepXp: 30000,  skin: SKIN_URLS.tier4 },
-            { id: 'dominator',      name: 'Доминатор',      stepXp: 65000,  skin: SKIN_URLS.tier4 },
-            { id: 'granddominator', name: 'Гранд-доминатор', stepXp: 140000, skin: SKIN_URLS.tier4 }
+            { id: 'bronze',         name: 'Бронза',         auraClass: 'aura-bronze',         stepXp: 100,    skin: SKIN_URLS.tier1 },
+            { id: 'silver',         name: 'Серебро',        auraClass: 'aura-silver',         stepXp: 250,    skin: SKIN_URLS.tier1 },
+            { id: 'gold',           name: 'Золото',         auraClass: 'aura-gold',           stepXp: 600,    skin: SKIN_URLS.tier2 },
+            { id: 'platinum',       name: 'Платина',        auraClass: 'aura-platinum',       stepXp: 1400,   skin: SKIN_URLS.tier2 },
+            { id: 'diamond',        name: 'Алмаз',          auraClass: 'aura-diamond',        stepXp: 3000,   skin: SKIN_URLS.tier3 },
+            { id: 'elite',          name: 'Элита',          auraClass: 'aura-elite',          stepXp: 6500,   skin: SKIN_URLS.tier3 },
+            { id: 'master',         name: 'Мастер',         auraClass: 'aura-master',         stepXp: 14000,  skin: SKIN_URLS.tier4 },
+            { id: 'grandmaster',    name: 'Грандмастер',    auraClass: 'aura-grandmaster',    stepXp: 30000,  skin: SKIN_URLS.tier4 },
+            { id: 'dominator',      name: 'Доминатор',      auraClass: 'aura-dominator',      stepXp: 65000,  skin: SKIN_URLS.tier4 },
+            { id: 'granddominator', name: 'Гранд-доминатор', auraClass: 'aura-granddominator', stepXp: 140000, skin: SKIN_URLS.tier4 }
         ];
 
         function buildRankSteps() {
@@ -1328,6 +1593,7 @@
                         tierIndex: tierIdx,
                         tierId: tier.id,
                         tierName: tier.name,
+                        auraClass: tier.auraClass,
                         stepNumber: stepIdx + 1,
                         roman,
                         fullName: `${tier.name} ${roman}`,
@@ -1390,16 +1656,44 @@
             { rate: 400, cost: null }
         ];
 
+        const CRIT_LEVELS = [
+            { chance: 0,  cost: 500 },
+            { chance: 5,  cost: 2200 },
+            { chance: 10, cost: 9000 },
+            { chance: 15, cost: 35000 },
+            { chance: 22, cost: 120000 },
+            { chance: 30, cost: 400000 },
+            { chance: 40, cost: 1500000 },
+            { chance: 50, cost: null }
+        ];
+
+        const XP_BOOST_LEVELS = [
+            { bonusPct: 0,  cost: 750 },
+            { bonusPct: 10, cost: 3000 },
+            { bonusPct: 20, cost: 12000 },
+            { bonusPct: 30, cost: 45000 },
+            { bonusPct: 40, cost: 150000 },
+            { bonusPct: 55, cost: 500000 },
+            { bonusPct: 70, cost: 1800000 },
+            { bonusPct: 90, cost: null }
+        ];
+
         const DAILY_REWARDS = [150, 350, 700, 1500, 3000, 6000, 15000];
 
-        const balancePillEl = document.getElementById('balance-pill');
         const scoreEl = document.getElementById('score');
         const topScoreEl = document.getElementById('top-score');
         const topStreakEl = document.getElementById('top-streak');
-        const devIndicatorBtn = document.getElementById('dev-indicator-btn');
+        const prestigePillEl = document.getElementById('prestige-pill');
+        const topPrestigeEl = document.getElementById('top-prestige');
         const soundToggleBtn = document.getElementById('sound-toggle-btn');
         const tapStatsEl = document.getElementById('tap-stats');
+        const feverTopEl = document.getElementById('fever-top');
+        const feverLabelEl = document.getElementById('fever-label');
+        const feverValueEl = document.getElementById('fever-value');
+        const feverFillEl = document.getElementById('fever-fill');
         const coinWrapEl = document.getElementById('coin-wrap');
+        const coinAuraRingEl = document.getElementById('coin-aura-ring');
+        const dropPillEl = document.getElementById('drop-pill');
         const btn = document.getElementById('tap-btn');
         const energyTextEl = document.getElementById('energy-text');
         const energyFillEl = document.getElementById('energy-fill');
@@ -1423,22 +1717,31 @@
         const skinsGridEl = document.getElementById('skins-grid');
         const ranksLadderEl = document.getElementById('ranks-ladder');
 
+        const devAuthBackdropEl = document.getElementById('dev-auth-backdrop');
+        const closeDevAuthBtn = document.getElementById('close-dev-auth');
+        const devPasscodeInput = document.getElementById('dev-passcode-input');
+        const devAuthSubmitBtn = document.getElementById('dev-auth-submit');
+        const devAuthMsgEl = document.getElementById('dev-auth-msg');
+
         const devModalBackdropEl = document.getElementById('dev-modal-backdrop');
         const closeDevModalBtn = document.getElementById('close-dev-modal');
+        const devRankTierSelect = document.getElementById('dev-rank-tier-select');
+        const devRankStepSelect = document.getElementById('dev-rank-step-select');
+        const devApplyRankBtn = document.getElementById('dev-apply-rank-btn');
         const devCoinsInput = document.getElementById('dev-coins-input');
         const devSetCoinsBtn = document.getElementById('dev-set-coins-btn');
         const devAdd10kBtn = document.getElementById('dev-add-10k');
         const devAdd1mBtn = document.getElementById('dev-add-1m');
         const devAdd100mBtn = document.getElementById('dev-add-100m');
         const devZeroCoinsBtn = document.getElementById('dev-zero-coins');
-        const devRankSelect = document.getElementById('dev-rank-select');
-        const devApplyRankBtn = document.getElementById('dev-apply-rank-btn');
         const devXpInput = document.getElementById('dev-xp-input');
         const devSetXpBtn = document.getElementById('dev-set-xp-btn');
         const devAddXp1kBtn = document.getElementById('dev-add-xp-1k');
         const devAddXp50kBtn = document.getElementById('dev-add-xp-50k');
         const devAddXp500kBtn = document.getElementById('dev-add-xp-500k');
         const devZeroXpBtn = document.getElementById('dev-zero-xp');
+        const devAddPrestigeBtn = document.getElementById('dev-add-prestige-btn');
+        const devSpawnDropBtn = document.getElementById('dev-spawn-drop-btn');
         const devInfEnergyBtn = document.getElementById('dev-inf-energy-btn');
         const devFastTimeBtn = document.getElementById('dev-fast-time-btn');
         const devMaxBoostsBtn = document.getElementById('dev-max-boosts-btn');
@@ -1459,6 +1762,11 @@
         const leaderboardScreenEl = document.getElementById('leaderboard-screen');
         const profileScreenEl = document.getElementById('profile-screen');
 
+        const prestigeTitleEl = document.getElementById('prestige-title');
+        const prestigeDescEl = document.getElementById('prestige-desc');
+        const prestigeMetaEl = document.getElementById('prestige-meta');
+        const doPrestigeBtn = document.getElementById('do-prestige-btn');
+
         const tapBoostDescEl = document.getElementById('tap-boost-desc');
         const tapBoostLvlEl = document.getElementById('tap-boost-lvl');
         const buyTapBoostBtn = document.getElementById('buy-tap-boost');
@@ -1475,6 +1783,14 @@
         const passiveBoostLvlEl = document.getElementById('passive-boost-lvl');
         const buyPassiveBoostBtn = document.getElementById('buy-passive-boost');
 
+        const critBoostDescEl = document.getElementById('crit-boost-desc');
+        const critBoostLvlEl = document.getElementById('crit-boost-lvl');
+        const buyCritBoostBtn = document.getElementById('buy-crit-boost');
+
+        const xpBoostDescEl = document.getElementById('xp-boost-desc');
+        const xpBoostLvlEl = document.getElementById('xp-boost-lvl');
+        const buyXpBoostBtn = document.getElementById('buy-xp-boost');
+
         const dailyDescEl = document.getElementById('daily-desc');
         const claimDailyBtn = document.getElementById('claim-daily-btn');
         const dailyDaysEl = document.getElementById('daily-days');
@@ -1490,14 +1806,15 @@
         const addFriendBtn = document.getElementById('add-friend-btn');
         const leaderboardListEl = document.getElementById('leaderboard-list');
 
+        const profileTitleTriggerEl = document.getElementById('profile-title-trigger');
         const profileNameEl = document.getElementById('profile-name');
         const profileLevelInfoEl = document.getElementById('profile-level-info');
         const profilePassiveInfoEl = document.getElementById('profile-passive-info');
         const profileOpenSkinBtn = document.getElementById('profile-open-skin-btn');
-        const profileOpenDevBtn = document.getElementById('profile-open-dev-btn');
         const statTotalClicksEl = document.getElementById('stat-total-clicks');
         const statBestCpmEl = document.getElementById('stat-best-cpm');
         const statEnergySpentEl = document.getElementById('stat-energy-spent');
+        const statStreakTriggerEl = document.getElementById('stat-streak-trigger');
         const statStreakEl = document.getElementById('stat-streak');
         const resetProgressBtn = document.getElementById('reset-progress-btn');
 
@@ -1529,6 +1846,14 @@
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
                     osc.start(now);
                     osc.stop(now + 0.055);
+                } else if (type === 'crit') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(1180, now + 0.09);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
                 } else if (type === 'upgrade') {
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(440, now);
@@ -1554,7 +1879,19 @@
         let recentClickTimestamps = [];
         let modalCloseTimeout = null;
         let devModalCloseTimeout = null;
-        let secretTapTimestamps = [];
+        let devUnlockedSession = false;
+        let titleTapCount = 0;
+        let titleTapTimer = null;
+
+        // Состояние лихорадки и случайного дропа
+        let feverCharge = 0; // 0..100
+        let feverEndsAt = 0;
+        let activeDropReward = 0;
+        let dropExpiresAt = 0;
+
+        function isFeverActive() {
+            return Date.now() < feverEndsAt;
+        }
 
         function getRecentClicksCount() {
             const cutoff = Date.now() - 60000;
@@ -1584,22 +1921,52 @@
             return { current, next, progressPct };
         }
 
+        function getPrestigeMultiplier(state) {
+            const p = parseNonNegInt(state.prestigeLvl, 0);
+            return 1 + p * (PRESTIGE_BONUS_PER_LEVEL / 100);
+        }
+
+        function getTotalBoostLevels(state) {
+            return (state.tapLvl || 0)
+                + (state.capLvl || 0)
+                + (state.regenLvl || 0)
+                + (state.passiveLvl || 0)
+                + (state.critLvl || 0)
+                + (state.xpBoostLvl || 0);
+        }
+
         const MISSIONS_CONFIG = [
             {
-                id: 'clicks_300_min',
-                title: '⚡ Спринтер: 300 кликов за минуту',
-                desc: 'Сделай 300 тапов за 60 секунд',
-                target: 300,
-                reward: 2500,
-                getProgress: (state) => Math.max(state.bestClicksPerMin || 0, getRecentClicksCount())
+                id: 'clicks_100_total',
+                title: '👆 Разминка пальцев',
+                desc: 'Сделай 100 кликов за всё время',
+                target: 100,
+                reward: 500,
+                getProgress: (state) => state.totalClicks || 0
             },
             {
                 id: 'total_clicks_500',
-                title: '👆 Уверенный старт',
+                title: '⚡ Уверенный старт',
                 desc: 'Сделай 500 кликов за всё время',
                 target: 500,
-                reward: 1000,
+                reward: 1200,
                 getProgress: (state) => state.totalClicks || 0
+            },
+            {
+                id: 'total_clicks_2500',
+                title: '🔥 Тап-машина',
+                desc: 'Сделай 2 500 кликов за всё время',
+                target: 2500,
+                reward: 4500,
+                getProgress: (state) => state.totalClicks || 0
+            },
+            {
+                id: 'clicks_300_min',
+                title: '🏁 Спринтер: 300 кликов за минуту',
+                desc: 'Выжми 300 тапов за 60 секунд',
+                target: 300,
+                reward: 2500,
+                getProgress: (state) => Math.max(state.bestClicksPerMin || 0, getRecentClicksCount())
             },
             {
                 id: 'energy_spent_1500',
@@ -1607,6 +1974,14 @@
                 desc: 'Потрать 1 500 энергии на клики',
                 target: 1500,
                 reward: 2000,
+                getProgress: (state) => state.totalEnergySpent || 0
+            },
+            {
+                id: 'energy_spent_10000',
+                title: '⚡ Реактор на максимум',
+                desc: 'Потрать 10 000 энергии за всё время',
+                target: 10000,
+                reward: 6500,
                 getProgress: (state) => state.totalEnergySpent || 0
             },
             {
@@ -1618,11 +1993,35 @@
                 getProgress: (state) => state.xp || 0
             },
             {
+                id: 'xp_2500',
+                title: '💎 Опытный игрок',
+                desc: 'Накопи 2 500 XP',
+                target: 2500,
+                reward: 8000,
+                getProgress: (state) => state.xp || 0
+            },
+            {
                 id: 'rank_silver',
                 title: '🥈 Путь в Серебро',
                 desc: 'Дойди до ранга «Серебро I» (500 XP)',
                 target: 500,
                 reward: 4500,
+                getProgress: (state) => state.xp || 0
+            },
+            {
+                id: 'rank_gold',
+                title: '🥇 Золотая лихорадка',
+                desc: 'Дойди до ранга «Золото I» (1 750 XP)',
+                target: 1750,
+                reward: 12000,
+                getProgress: (state) => state.xp || 0
+            },
+            {
+                id: 'rank_master',
+                title: '👑 Путь Мастера',
+                desc: 'Дойди до ранга «Мастер I» (53 750 XP)',
+                target: 53750,
+                reward: 50000,
                 getProgress: (state) => state.xp || 0
             },
             {
@@ -1634,6 +2033,30 @@
                 getProgress: (state) => state.passiveLvl || 0
             },
             {
+                id: 'passive_farm_5',
+                title: '🏗️ Промышленный масштаб',
+                desc: 'Прокачай авто-ферму до 5 уровня',
+                target: 5,
+                reward: 18000,
+                getProgress: (state) => state.passiveLvl || 0
+            },
+            {
+                id: 'crit_lvl_2',
+                title: '🍀 Удачливый клик',
+                desc: 'Прокачай «Крит-удар» до 2 уровня',
+                target: 2,
+                reward: 4000,
+                getProgress: (state) => state.critLvl || 0
+            },
+            {
+                id: 'prestige_1',
+                title: '👑 Первое возрождение',
+                desc: 'Сделай 1 возрождение (Престиж 1)',
+                target: 1,
+                reward: 10000,
+                getProgress: (state) => state.prestigeLvl || 0
+            },
+            {
                 id: 'friends_2',
                 title: '🤝 Команда в Топе',
                 desc: 'Добавь хотя бы 2 друзей в таблицу лидеров',
@@ -1642,12 +2065,12 @@
                 getProgress: (state) => (Array.isArray(state.friends) ? state.friends.length : 0)
             },
             {
-                id: 'upgrades_3',
+                id: 'upgrades_5',
                 title: '🛠️ Инвестор',
-                desc: 'Купи 3 любых улучшения в разделе «Бусты»',
-                target: 3,
-                reward: 3000,
-                getProgress: (state) => (state.tapLvl || 0) + (state.capLvl || 0) + (state.regenLvl || 0) + (state.passiveLvl || 0)
+                desc: 'Купи 5 любых уровней улучшений в «Бустах»',
+                target: 5,
+                reward: 4500,
+                getProgress: (state) => getTotalBoostLevels(state)
             },
             {
                 id: 'balance_10k',
@@ -1655,6 +2078,14 @@
                 desc: 'Накопи 10 000 монет на балансе',
                 target: 10000,
                 reward: 4000,
+                getProgress: (state) => state.score || 0
+            },
+            {
+                id: 'balance_100k',
+                title: '🏦 Капиталист',
+                desc: 'Накопи 100 000 монет на балансе',
+                target: 100000,
+                reward: 25000,
                 getProgress: (state) => state.score || 0
             }
         ];
@@ -1701,13 +2132,17 @@
 
         function createDefaultState() {
             return {
+                rev: 1,
                 score: 0,
                 xp: 0,
+                prestigeLvl: 0,
                 energy: ENERGY_CAP_LEVELS[0].cap,
                 tapLvl: 0,
                 capLvl: 0,
                 regenLvl: 0,
                 passiveLvl: 0,
+                critLvl: 0,
+                xpBoostLvl: 0,
                 totalClicks: 0,
                 totalEnergySpent: 0,
                 bestClicksPerMin: 0,
@@ -1724,20 +2159,39 @@
 
         let gameState = createDefaultState();
 
+        function isCreatorIdentity() {
+            if (devUnlockedSession) return true;
+            const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+            const uname = String(tgUser && tgUser.username ? tgUser.username : '').toLowerCase();
+            return CREATOR_HANDLES.includes(uname);
+        }
+
         function getMaxEnergy(state) {
             return ENERGY_CAP_LEVELS[clampLevel(state.capLvl)].cap;
         }
 
         function getTapPower(state) {
-            return TAP_LEVELS[clampLevel(state.tapLvl)].power;
+            const base = TAP_LEVELS[clampLevel(state.tapLvl)].power;
+            const mult = getPrestigeMultiplier(state) * (isFeverActive() ? 2 : 1);
+            return Math.max(1, Math.round(base * mult));
         }
 
         function getRegenRate(state) {
-            return REGEN_LEVELS[clampLevel(state.regenLvl)].rate;
+            const base = REGEN_LEVELS[clampLevel(state.regenLvl)].rate;
+            return isFeverActive() ? base * 2 : base;
         }
 
         function getPassiveRate(state) {
-            return PASSIVE_LEVELS[clampLevel(state.passiveLvl)].rate;
+            const base = PASSIVE_LEVELS[clampLevel(state.passiveLvl)].rate;
+            return Math.round(base * getPrestigeMultiplier(state));
+        }
+
+        function getCritChance(state) {
+            return CRIT_LEVELS[clampLevel(state.critLvl)].chance;
+        }
+
+        function getXpBonusPct(state) {
+            return XP_BOOST_LEVELS[clampLevel(state.xpBoostLvl)].bonusPct;
         }
 
         function getActivityScore(clicks, xp, streak) {
@@ -1749,7 +2203,7 @@
             if (tgUser && tgUser.first_name) {
                 return tgUser.username ? `${tgUser.first_name} (@${tgUser.username})` : tgUser.first_name;
             }
-            return 'Ты (Игрок)';
+            return isCreatorIdentity() ? 'malvazevskiy' : 'Ты (Игрок)';
         }
 
         function parseState(raw) {
@@ -1762,16 +2216,22 @@
                 const capLvl = clampLevel(parsed.capLvl);
                 const regenLvl = clampLevel(parsed.regenLvl);
                 const passiveLvl = clampLevel(parsed.passiveLvl);
+                const critLvl = clampLevel(parsed.critLvl);
+                const xpBoostLvl = clampLevel(parsed.xpBoostLvl);
                 const maxCap = ENERGY_CAP_LEVELS[capLvl].cap;
 
                 return {
+                    rev: Math.max(1, parseNonNegInt(parsed.rev, 1)),
                     score: parseNonNegInt(parsed.score, 0),
                     xp: parseNonNegInt(parsed.xp, 0),
+                    prestigeLvl: parseNonNegInt(parsed.prestigeLvl, 0),
                     energy: Math.min(maxCap, parseNonNegInt(parsed.energy, maxCap)),
                     tapLvl,
                     capLvl,
                     regenLvl,
                     passiveLvl,
+                    critLvl,
+                    xpBoostLvl,
                     totalClicks: parseNonNegInt(parsed.totalClicks, 0),
                     totalEnergySpent: parseNonNegInt(parsed.totalEnergySpent, 0),
                     bestClicksPerMin: parseNonNegInt(parsed.bestClicksPerMin, 0),
@@ -1814,7 +2274,10 @@
 
         const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
 
-        function saveState(state) {
+        function persistState(state, bumpRev = true) {
+            if (bumpRev) {
+                state.rev = Math.max(1, parseNonNegInt(state.rev, 1)) + 1;
+            }
             state.lastUpdated = Date.now();
             state.soundEnabled = soundEnabled;
             saveLocalState(state);
@@ -1830,17 +2293,18 @@
             const maxCap = getMaxEnergy(state);
             const regenRate = getRegenRate(state);
             const passiveRate = getPassiveRate(state);
+            const mult = state.devFastTime ? 10 : 1;
             const now = Date.now();
             const elapsedMs = Math.max(0, now - (state.lastUpdated || now));
             const ticks = Math.floor(elapsedMs / TICK_INTERVAL_MS);
 
             if (ticks > 0) {
                 if (state.energy < maxCap) {
-                    state.energy = Math.min(maxCap, state.energy + ticks * regenRate);
+                    state.energy = Math.min(maxCap, state.energy + ticks * regenRate * mult);
                 }
                 if (passiveRate > 0) {
                     const passiveTicks = Math.min(ticks, MAX_OFFLINE_PASSIVE_SECONDS);
-                    state.score += passiveTicks * passiveRate;
+                    state.score += passiveTicks * passiveRate * mult;
                 }
                 state.lastUpdated += ticks * TICK_INTERVAL_MS;
             } else if (state.energy >= maxCap) {
@@ -1876,20 +2340,47 @@
 
         function triggerLevelUpVisual() {
             levelCardEl.classList.remove('level-up-flash');
-            btn.classList.remove('level-glow');
             void levelCardEl.offsetWidth;
             levelCardEl.classList.add('level-up-flash');
-            btn.classList.add('level-glow');
             playTone('levelup');
             setTimeout(() => {
                 levelCardEl.classList.remove('level-up-flash');
-                btn.classList.remove('level-glow');
             }, 900);
+        }
+
+        function applyRankAura(auraClass) {
+            for (const tier of RANK_TIERS) {
+                coinAuraRingEl.classList.remove(tier.auraClass);
+            }
+            coinAuraRingEl.classList.add(auraClass || 'aura-bronze');
+        }
+
+        function spawnDropIfPossible(force = false) {
+            if (activeDropReward > 0 && Date.now() < dropExpiresAt) return;
+            if (!force && Math.random() > 0.22) return;
+
+            const baseReward = Math.max(150, getTapPower(gameState) * 25 + getPassiveRate(gameState) * 15);
+            activeDropReward = Math.round(baseReward);
+            dropExpiresAt = Date.now() + 8000;
+            dropPillEl.textContent = `🎁 +${activeDropReward.toLocaleString('ru-RU')}`;
+            dropPillEl.classList.add('visible');
+        }
+
+        function syncDropVisibility() {
+            if (activeDropReward > 0 && Date.now() >= dropExpiresAt) {
+                activeDropReward = 0;
+                dropExpiresAt = 0;
+            }
+            dropPillEl.classList.toggle('visible', activeDropReward > 0);
         }
 
         function updateBadgeOnly() {
             const daily = getDailyStatus(gameState);
             topStreakEl.textContent = daily.effectiveStreak;
+
+            const p = parseNonNegInt(gameState.prestigeLvl, 0);
+            topPrestigeEl.textContent = p;
+            prestigePillEl.classList.toggle('visible', p > 0);
 
             let ready = daily.canClaim;
             if (!ready) {
@@ -1910,21 +2401,28 @@
             return 100;
         }
 
+        function calcXpFromCoins(coinsToSpend, xpBoostLvl) {
+            const baseXp = Math.floor(coinsToSpend / COINS_PER_XP);
+            const bonusPct = getXpBonusPct({ xpBoostLvl });
+            return Math.max(0, Math.round(baseXp * (1 + bonusPct / 100)));
+        }
+
         function formatCompactXp(xpVal) {
             if (xpVal >= 1000000) return `${(xpVal / 1000000).toFixed(1).replace('.0', '')}M XP`;
             if (xpVal >= 1000) return `${Math.round(xpVal / 1000)}K XP`;
             return `${xpVal} XP`;
         }
 
-        function populateDevRankSelect() {
-            devRankSelect.innerHTML = RANK_STEPS.map((step) => (
-                `<option value="${step.index}">${step.fullName} (от ${step.minXp.toLocaleString('ru-RU')} XP)</option>`
+        function populateDevRankSelects() {
+            devRankTierSelect.innerHTML = RANK_TIERS.map((tier, idx) => (
+                `<option value="${idx}">${idx + 1}. ${tier.name}</option>`
             )).join('');
         }
 
         function renderDevModal() {
             const info = getPlayerRankInfo(gameState.xp);
-            devRankSelect.value = String(info.current.index);
+            devRankTierSelect.value = String(info.current.tierIndex);
+            devRankStepSelect.value = String(info.current.stepNumber - 1);
             devCoinsInput.value = gameState.score;
             devXpInput.value = gameState.xp;
 
@@ -1933,6 +2431,27 @@
 
             devFastTimeBtn.textContent = gameState.devFastTime ? 'ВКЛ ×10' : 'ВЫКЛ';
             devFastTimeBtn.classList.toggle('on', !!gameState.devFastTime);
+        }
+
+        function openDevAuthModal() {
+            devPasscodeInput.value = '';
+            devAuthMsgEl.textContent = 'Введи ключ разработчика';
+            devAuthBackdropEl.style.display = 'flex';
+            devAuthBackdropEl.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => {
+                devAuthBackdropEl.classList.add('open');
+                devPasscodeInput.focus();
+            });
+        }
+
+        function closeDevAuthModal() {
+            devAuthBackdropEl.classList.remove('open');
+            devAuthBackdropEl.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                if (!devAuthBackdropEl.classList.contains('open')) {
+                    devAuthBackdropEl.style.display = 'none';
+                }
+            }, 200);
         }
 
         function openDevModal() {
@@ -1959,6 +2478,14 @@
                     devModalBackdropEl.style.display = 'none';
                 }
             }, 220);
+        }
+
+        function tryOpenDevMenu() {
+            if (devUnlockedSession) {
+                openDevModal();
+            } else {
+                openDevAuthModal();
+            }
         }
 
         function renderSkinModal() {
@@ -2047,9 +2574,27 @@
             }, 220);
         }
 
+        function renderFever() {
+            const now = Date.now();
+            if (now < feverEndsAt) {
+                const remSec = Math.max(1, Math.ceil((feverEndsAt - now) / 1000));
+                const pct = Math.max(0, Math.min(100, Math.round(((feverEndsAt - now) / 10000) * 100)));
+                feverTopEl.classList.add('active-fever');
+                feverLabelEl.textContent = `🔥 ЛИХОРАДКА ×2 (${remSec}с)`;
+                feverValueEl.textContent = `${pct}%`;
+                feverFillEl.style.width = `${pct}%`;
+            } else {
+                feverTopEl.classList.remove('active-fever');
+                feverLabelEl.textContent = '🔥 Шкала лихорадки';
+                feverValueEl.textContent = `${Math.round(feverCharge)}%`;
+                feverFillEl.style.width = `${Math.max(0, Math.min(100, feverCharge))}%`;
+            }
+        }
+
         function renderLevelAndConversion() {
             const info = getPlayerRankInfo(gameState.xp);
             levelTitleEl.textContent = info.current.fullName;
+            applyRankAura(info.current.auraClass);
 
             if (skinImgEl.getAttribute('src') !== info.current.skin) {
                 skinImgEl.src = info.current.skin;
@@ -2067,12 +2612,12 @@
             xpFillEl.style.width = `${info.progressPct}%`;
 
             const packCoins = getBestPackCoins(gameState.score);
-            const packXp = packCoins / COINS_PER_XP;
+            const packXp = calcXpFromCoins(packCoins, gameState.xpBoostLvl);
             convertPackBtn.textContent = `${packCoins.toLocaleString('ru-RU')} 🪙 → +${packXp} XP`;
             convertPackBtn.disabled = gameState.score < packCoins;
 
-            const maxConvertibleXp = Math.floor(gameState.score / COINS_PER_XP);
-            const maxConvertibleCoins = maxConvertibleXp * COINS_PER_XP;
+            const maxConvertibleCoins = Math.floor(gameState.score / COINS_PER_XP) * COINS_PER_XP;
+            const maxConvertibleXp = calcXpFromCoins(maxConvertibleCoins, gameState.xpBoostLvl);
             if (maxConvertibleXp > 0) {
                 convertAllBtn.textContent = `Всё (${maxConvertibleCoins.toLocaleString('ru-RU')} → +${maxConvertibleXp} XP)`;
                 convertAllBtn.disabled = false;
@@ -2095,11 +2640,12 @@
             const mult = gameState.devFastTime ? 10 : 1;
             const regenRate = getRegenRate(gameState) * mult;
             const passiveRate = getPassiveRate(gameState) * mult;
+            const critChance = getCritChance(gameState);
             const actualEnergyCost = gameState.devInfiniteEnergy ? 0 : ENERGY_COST;
 
             scoreEl.textContent = gameState.score.toLocaleString('ru-RU');
             topScoreEl.textContent = gameState.score.toLocaleString('ru-RU');
-            tapStatsEl.textContent = `+${tapPower} тап • -${actualEnergyCost}⚡ • +${regenRate}⚡/с • +${passiveRate}🪙/с`;
+            tapStatsEl.textContent = `+${tapPower} тап • -${actualEnergyCost}⚡ • +${regenRate}⚡/с • +${passiveRate}🪙/с • крит ${critChance}%`;
             energyTextEl.textContent = gameState.devInfiniteEnergy
                 ? `∞ (${gameState.energy} / ${maxCap})`
                 : `${gameState.energy} / ${maxCap}`;
@@ -2119,18 +2665,28 @@
                     : `-${ENERGY_COST} энергии за клик`;
             }
 
-            const anyDevMode = !!(gameState.devInfiniteEnergy || gameState.devFastTime);
-            devIndicatorBtn.classList.toggle('visible', anyDevMode);
-
+            syncDropVisibility();
+            renderFever();
             renderLevelAndConversion();
             updateBadgeOnly();
         }
 
         function renderBoosts() {
+            const p = parseNonNegInt(gameState.prestigeLvl, 0);
+            const bonusTotal = p * PRESTIGE_BONUS_PER_LEVEL;
+            const info = getPlayerRankInfo(gameState.xp);
+            const canPrestige = info.current.tierIndex >= 2; // от Золото I
+
+            prestigeTitleEl.textContent = `👑 Возрождение (Престиж ${p})`;
+            prestigeDescEl.textContent = `Сбросит баланс и бусты, но даст +${PRESTIGE_BONUS_PER_LEVEL}% к доходу навсегда`;
+            prestigeMetaEl.textContent = `Текущий бонус: +${bonusTotal}% • Требуется: Золото I`;
+            doPrestigeBtn.disabled = !canPrestige;
+            doPrestigeBtn.textContent = canPrestige ? `Возродиться (+${PRESTIGE_BONUS_PER_LEVEL}%)` : 'Нужно Золото I';
+
             const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
             tapBoostLvlEl.textContent = `Уровень ${gameState.tapLvl} / ${MAX_BOOST_LEVEL}`;
             if (tapNext) {
-                tapBoostDescEl.textContent = `Сейчас: +${TAP_LEVELS[gameState.tapLvl].power} → след.: +${tapNext.power}`;
+                tapBoostDescEl.textContent = `База: +${TAP_LEVELS[gameState.tapLvl].power} → след.: +${tapNext.power}`;
                 buyTapBoostBtn.textContent = tapNext.cost.toLocaleString('ru-RU');
                 buyTapBoostBtn.disabled = gameState.score < tapNext.cost;
             } else {
@@ -2166,13 +2722,37 @@
             const passiveNext = PASSIVE_LEVELS[gameState.passiveLvl + 1];
             passiveBoostLvlEl.textContent = `Уровень ${gameState.passiveLvl} / ${MAX_BOOST_LEVEL}`;
             if (passiveNext) {
-                passiveBoostDescEl.textContent = `Сейчас: +${PASSIVE_LEVELS[gameState.passiveLvl].rate}/сек → +${passiveNext.rate}/сек`;
+                passiveBoostDescEl.textContent = `База: +${PASSIVE_LEVELS[gameState.passiveLvl].rate}/сек → +${passiveNext.rate}/сек`;
                 buyPassiveBoostBtn.textContent = passiveNext.cost.toLocaleString('ru-RU');
                 buyPassiveBoostBtn.disabled = gameState.score < passiveNext.cost;
             } else {
                 passiveBoostDescEl.textContent = `Максимум: +${PASSIVE_LEVELS[gameState.passiveLvl].rate}/сек`;
                 buyPassiveBoostBtn.textContent = 'МАКС';
                 buyPassiveBoostBtn.disabled = true;
+            }
+
+            const critNext = CRIT_LEVELS[gameState.critLvl + 1];
+            critBoostLvlEl.textContent = `Уровень ${gameState.critLvl} / ${MAX_BOOST_LEVEL}`;
+            if (critNext) {
+                critBoostDescEl.textContent = `Шанс ${CRIT_LEVELS[gameState.critLvl].chance}% → ${critNext.chance}% (×3 к тапу)`;
+                buyCritBoostBtn.textContent = critNext.cost.toLocaleString('ru-RU');
+                buyCritBoostBtn.disabled = gameState.score < critNext.cost;
+            } else {
+                critBoostDescEl.textContent = `Максимум: шанс ${CRIT_LEVELS[gameState.critLvl].chance}% (×3)`;
+                buyCritBoostBtn.textContent = 'МАКС';
+                buyCritBoostBtn.disabled = true;
+            }
+
+            const xpNext = XP_BOOST_LEVELS[gameState.xpBoostLvl + 1];
+            xpBoostLvlEl.textContent = `Уровень ${gameState.xpBoostLvl} / ${MAX_BOOST_LEVEL}`;
+            if (xpNext) {
+                xpBoostDescEl.textContent = `Бонус XP: +${XP_BOOST_LEVELS[gameState.xpBoostLvl].bonusPct}% → +${xpNext.bonusPct}%`;
+                buyXpBoostBtn.textContent = xpNext.cost.toLocaleString('ru-RU');
+                buyXpBoostBtn.disabled = gameState.score < xpNext.cost;
+            } else {
+                xpBoostDescEl.textContent = `Максимум: +${XP_BOOST_LEVELS[gameState.xpBoostLvl].bonusPct}% XP`;
+                buyXpBoostBtn.textContent = 'МАКС';
+                buyXpBoostBtn.disabled = true;
             }
         }
 
@@ -2242,7 +2822,7 @@
                         gameState.claimedMissions[mission.id] = true;
                         gameState.score += mission.reward;
                         playTone('upgrade');
-                        saveState(gameState);
+                        persistState(gameState);
                         renderAll();
                         if (tg && tg.HapticFeedback) {
                             try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
@@ -2269,6 +2849,7 @@
             const daily = getDailyStatus(gameState);
             const myInfo = getPlayerRankInfo(gameState.xp);
             const myActivity = getActivityScore(gameState.totalClicks, gameState.xp, daily.effectiveStreak);
+            const creator = isCreatorIdentity();
 
             const entries = [
                 {
@@ -2281,12 +2862,15 @@
                     activity: myActivity,
                     rankName: myInfo.current.fullName,
                     skin: myInfo.current.skin,
-                    isMe: true
+                    isMe: true,
+                    isCreator: creator
                 }
             ];
 
             for (const f of gameState.friends) {
                 const fInfo = getPlayerRankInfo(f.xp);
+                const lower = f.name.toLowerCase();
+                const isFriendCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
                 entries.push({
                     id: f.id,
                     name: f.name,
@@ -2297,7 +2881,8 @@
                     activity: getActivityScore(f.clicks, f.xp, f.streak),
                     rankName: fInfo.current.fullName,
                     skin: fInfo.current.skin,
-                    isMe: false
+                    isMe: false,
+                    isCreator: isFriendCreator
                 });
             }
 
@@ -2310,12 +2895,15 @@
             leaderboardListEl.innerHTML = '';
             entries.forEach((entry, idx) => {
                 const row = document.createElement('div');
-                row.className = `lb-row${entry.isMe ? ' is-me' : ''}`;
+                row.className = `lb-row${entry.isMe ? ' is-me' : ''}${entry.isCreator ? ' is-creator' : ''}`;
 
                 const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
                 let mainMetric = `${entry.score.toLocaleString('ru-RU')} 🪙`;
                 if (leaderboardSort === 'xp') mainMetric = `${entry.xp.toLocaleString('ru-RU')} XP`;
                 if (leaderboardSort === 'activity') mainMetric = `${entry.activity.toLocaleString('ru-RU')} 🔥`;
+
+                const nameCls = entry.isCreator ? 'lb-name creator-glow-name' : 'lb-name';
+                const devTagHtml = entry.isCreator ? `<span class="dev-tag">⚡ DEV</span>` : '';
 
                 const left = document.createElement('div');
                 left.className = 'lb-left';
@@ -2323,7 +2911,7 @@
                     <div class="lb-rank">${medal}</div>
                     <img class="lb-avatar" src="${entry.skin}" alt="${entry.rankName}">
                     <div class="lb-meta">
-                        <div class="lb-name">${entry.name}${entry.isMe ? ' • Вы' : ''}</div>
+                        <div class="${nameCls}">${entry.name}${devTagHtml}${entry.isMe ? ' • Вы' : ''}</div>
                         <div class="lb-sub">${entry.rankName} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP</div>
                     </div>
                 `;
@@ -2344,7 +2932,7 @@
                     delBtn.title = 'Удалить друга';
                     delBtn.addEventListener('click', () => {
                         gameState.friends = gameState.friends.filter((item) => item.id !== entry.id);
-                        saveState(gameState);
+                        persistState(gameState);
                         renderAll();
                     });
                     right.appendChild(delBtn);
@@ -2360,16 +2948,17 @@
             const info = getPlayerRankInfo(gameState.xp);
             const daily = getDailyStatus(gameState);
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+            const creator = isCreatorIdentity();
 
-            if (tgUser && tgUser.first_name) {
-                profileNameEl.textContent = tgUser.username
-                    ? `${tgUser.first_name} (@${tgUser.username})`
-                    : tgUser.first_name;
-            } else {
-                profileNameEl.textContent = 'Игрок BELEVETS COIN';
-            }
+            const baseName = (tgUser && tgUser.first_name)
+                ? (tgUser.username ? `${tgUser.first_name} (@${tgUser.username})` : tgUser.first_name)
+                : 'Игрок BELEVETS COIN';
 
-            profileLevelInfoEl.textContent = `${info.current.fullName} • ${gameState.xp.toLocaleString('ru-RU')} XP`;
+            profileNameEl.className = creator ? 'card-name creator-glow-name' : 'card-name';
+            profileNameEl.innerHTML = `${baseName}${creator ? '<span class="dev-tag">⚡ DEV</span>' : ''}`;
+
+            const p = parseNonNegInt(gameState.prestigeLvl, 0);
+            profileLevelInfoEl.textContent = `${info.current.fullName} • ${gameState.xp.toLocaleString('ru-RU')} XP${p > 0 ? ` • Престиж ${p}` : ''}`;
             profilePassiveInfoEl.textContent = `Пассивный доход: +${getPassiveRate(gameState)} монет/сек`;
             statTotalClicksEl.textContent = gameState.totalClicks.toLocaleString('ru-RU');
             statBestCpmEl.textContent = gameState.bestClicksPerMin.toLocaleString('ru-RU');
@@ -2391,10 +2980,10 @@
             renderProfile();
         }
 
-        function spawnPlus(amount, clientX, clientY) {
+        function spawnPlus(amount, clientX, clientY, isCrit = false, feverOn = false) {
             const el = document.createElement('div');
-            el.className = 'floating-plus';
-            el.textContent = `+${amount}`;
+            el.className = `floating-plus${isCrit ? ' crit' : ''}${feverOn && !isCrit ? ' fever' : ''}`;
+            el.textContent = isCrit ? `💥 +${amount}` : (feverOn ? `🔥 +${amount}` : `+${amount}`);
 
             const rect = coinWrapEl.getBoundingClientRect();
             const x = typeof clientX === 'number' && clientX > 0
@@ -2418,7 +3007,7 @@
             gameState.xp = parseNonNegInt(newXp, 0);
             const newStepIndex = getPlayerRankInfo(gameState.xp).current.index;
 
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
 
             if (newStepIndex > prevStepIndex) {
@@ -2429,9 +3018,9 @@
         }
 
         function convertCoinsToXp(coinsToSpend) {
-            const xpGain = Math.floor(coinsToSpend / COINS_PER_XP);
-            const actualCoins = xpGain * COINS_PER_XP;
-            if (xpGain <= 0 || gameState.score < actualCoins) return;
+            const actualCoins = Math.floor(coinsToSpend / COINS_PER_XP) * COINS_PER_XP;
+            const xpGain = calcXpFromCoins(actualCoins, gameState.xpBoostLvl);
+            if (actualCoins <= 0 || xpGain <= 0 || gameState.score < actualCoins) return;
 
             gameState.score -= actualCoins;
             setPlayerXp(gameState.xp + xpGain);
@@ -2467,61 +3056,85 @@
             }
         }
 
-        // Секретное открытие Dev Menu по 5 быстрым кликам по плашке баланса
-        balancePillEl.addEventListener('click', () => {
-            const now = Date.now();
-            secretTapTimestamps.push(now);
-            secretTapTimestamps = secretTapTimestamps.filter((ts) => now - ts <= 2000);
-            if (secretTapTimestamps.length >= 5) {
-                secretTapTimestamps = [];
-                openDevModal();
+        // Скрытый вход в Dev-меню: 3 тапа по «Профиль игрока» + 2 тапа по «Серия входов» за 5 сек
+        profileTitleTriggerEl.addEventListener('click', () => {
+            if (titleTapTimer) clearTimeout(titleTapTimer);
+            titleTapCount += 1;
+            titleTapTimer = setTimeout(() => {
+                titleTapCount = 0;
+            }, 5000);
+        });
+
+        statStreakTriggerEl.addEventListener('click', () => {
+            if (titleTapCount >= 3) {
+                titleTapCount = 0;
+                if (titleTapTimer) {
+                    clearTimeout(titleTapTimer);
+                    titleTapTimer = null;
+                }
+                tryOpenDevMenu();
             }
         });
 
-        devIndicatorBtn.addEventListener('click', openDevModal);
-        profileOpenDevBtn.addEventListener('click', openDevModal);
+        closeDevAuthBtn.addEventListener('click', closeDevAuthModal);
+        devAuthBackdropEl.addEventListener('click', (e) => {
+            if (e.target === devAuthBackdropEl) closeDevAuthModal();
+        });
+        devAuthSubmitBtn.addEventListener('click', () => {
+            if (devPasscodeInput.value.trim() === DEV_PASSCODE) {
+                devUnlockedSession = true;
+                closeDevAuthModal();
+                renderAll();
+                openDevModal();
+            } else {
+                devAuthMsgEl.textContent = 'Неверный ключ';
+            }
+        });
+
         closeDevModalBtn.addEventListener('click', closeDevModal);
         devModalBackdropEl.addEventListener('click', (e) => {
             if (e.target === devModalBackdropEl) closeDevModal();
         });
 
         // Обработчики Dev Menu
+        devApplyRankBtn.addEventListener('click', () => {
+            const tierIdx = parseNonNegInt(devRankTierSelect.value, 0);
+            const stepIdx = parseNonNegInt(devRankStepSelect.value, 0);
+            const targetStep = RANK_STEPS[tierIdx * 5 + stepIdx] || RANK_STEPS[0];
+            setPlayerXp(targetStep.minXp);
+        });
+
         devSetCoinsBtn.addEventListener('click', () => {
             gameState.score = parseNonNegInt(devCoinsInput.value, 0);
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
         devAdd10kBtn.addEventListener('click', () => {
             gameState.score += 10000;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
         devAdd1mBtn.addEventListener('click', () => {
             gameState.score += 1000000;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
         devAdd100mBtn.addEventListener('click', () => {
             gameState.score += 100000000;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
         devZeroCoinsBtn.addEventListener('click', () => {
             gameState.score = 0;
             playTone('tap');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
-        devApplyRankBtn.addEventListener('click', () => {
-            const stepIdx = parseNonNegInt(devRankSelect.value, 0);
-            const targetStep = RANK_STEPS[stepIdx] || RANK_STEPS[0];
-            setPlayerXp(targetStep.minXp);
-        });
         devSetXpBtn.addEventListener('click', () => {
             setPlayerXp(devXpInput.value);
         });
@@ -2538,20 +3151,33 @@
             setPlayerXp(0);
         });
 
+        devAddPrestigeBtn.addEventListener('click', () => {
+            gameState.prestigeLvl = parseNonNegInt(gameState.prestigeLvl, 0) + 1;
+            playTone('levelup');
+            persistState(gameState);
+            renderAll();
+        });
+
+        devSpawnDropBtn.addEventListener('click', () => {
+            spawnDropIfPossible(true);
+            closeDevModal();
+            switchTab('game');
+        });
+
         devInfEnergyBtn.addEventListener('click', () => {
             gameState.devInfiniteEnergy = !gameState.devInfiniteEnergy;
             if (gameState.devInfiniteEnergy) {
                 gameState.energy = getMaxEnergy(gameState);
             }
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
         devFastTimeBtn.addEventListener('click', () => {
             gameState.devFastTime = !gameState.devFastTime;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
@@ -2560,31 +3186,65 @@
             gameState.capLvl = MAX_BOOST_LEVEL;
             gameState.regenLvl = MAX_BOOST_LEVEL;
             gameState.passiveLvl = MAX_BOOST_LEVEL;
+            gameState.critLvl = MAX_BOOST_LEVEL;
+            gameState.xpBoostLvl = MAX_BOOST_LEVEL;
             gameState.energy = getMaxEnergy(gameState);
             playTone('levelup');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
         devFullEnergyBtn.addEventListener('click', () => {
             gameState.energy = getMaxEnergy(gameState);
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
         devResetDailyBtn.addEventListener('click', () => {
             gameState.lastDailyClaimDate = getLocalDateKey(-1);
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
         devResetMissionsBtn.addEventListener('click', () => {
             gameState.claimedMissions = {};
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
+        });
+
+        doPrestigeBtn.addEventListener('click', () => {
+            const info = getPlayerRankInfo(gameState.xp);
+            if (info.current.tierIndex < 2) return;
+
+            gameState.prestigeLvl = parseNonNegInt(gameState.prestigeLvl, 0) + 1;
+            gameState.score = 0;
+            gameState.tapLvl = 0;
+            gameState.capLvl = 0;
+            gameState.regenLvl = 0;
+            gameState.passiveLvl = 0;
+            gameState.critLvl = 0;
+            gameState.xpBoostLvl = 0;
+            gameState.energy = getMaxEnergy(gameState);
+
+            triggerLevelUpVisual();
+            persistState(gameState);
+            renderAll();
+        });
+
+        dropPillEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeDropReward <= 0) return;
+            const reward = activeDropReward;
+            activeDropReward = 0;
+            dropExpiresAt = 0;
+            gameState.score += reward;
+            playTone('levelup');
+            spawnPlus(reward, e.clientX, e.clientY, true, false);
+            persistState(gameState);
+            renderGameHUD();
         });
 
         sortCoinsBtn.addEventListener('click', () => {
@@ -2625,14 +3285,14 @@
             friendFormHint.textContent = `Добавлен: ${name}`;
 
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
         });
 
         soundToggleBtn.addEventListener('click', () => {
             soundEnabled = !soundEnabled;
             renderSoundBtn();
-            saveState(gameState);
+            persistState(gameState);
             if (soundEnabled) playTone('tap');
         });
 
@@ -2647,10 +3307,8 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (skinModalBackdropEl.classList.contains('open')) closeSkinModal();
+                if (devAuthBackdropEl.classList.contains('open')) closeDevAuthModal();
                 if (devModalBackdropEl.classList.contains('open')) closeDevModal();
-            } else if ((e.key === '`' || e.key === '~' || e.key === 'ё' || e.key === 'Ё') && document.activeElement?.tagName !== 'INPUT') {
-                if (devModalBackdropEl.classList.contains('open')) closeDevModal();
-                else openDevModal();
             }
         });
 
@@ -2677,12 +3335,26 @@
                 return;
             }
 
-            const power = getTapPower(gameState);
+            if (!isFeverActive()) {
+                feverCharge = Math.min(100, feverCharge + 8);
+                if (feverCharge >= 100) {
+                    feverCharge = 0;
+                    feverEndsAt = Date.now() + 10000;
+                    playTone('levelup');
+                }
+            }
+
+            const feverOn = isFeverActive();
+            const basePower = getTapPower(gameState);
+            const critChance = getCritChance(gameState);
+            const isCrit = critChance > 0 && Math.random() * 100 < critChance;
+            const gainedCoins = isCrit ? basePower * 3 : basePower;
+
             if (!gameState.devInfiniteEnergy) {
                 gameState.energy = Math.max(0, gameState.energy - ENERGY_COST);
                 gameState.totalEnergySpent += ENERGY_COST;
             }
-            gameState.score += power;
+            gameState.score += gainedCoins;
             gameState.totalClicks += 1;
 
             recentClickTimestamps.push(Date.now());
@@ -2698,13 +3370,13 @@
                 scoreEl.classList.remove('pop');
             }, 90);
 
-            playTone('tap');
-            spawnPlus(power, e.clientX, e.clientY);
-            saveState(gameState);
+            playTone(isCrit ? 'crit' : 'tap');
+            spawnPlus(gainedCoins, e.clientX, e.clientY, isCrit, feverOn);
+            persistState(gameState);
             renderGameHUD();
 
             if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('light'); } catch (err) {}
+                try { tg.HapticFeedback.impactOccurred(isCrit ? 'medium' : 'light'); } catch (err) {}
             }
         });
 
@@ -2717,7 +3389,7 @@
             gameState.score += daily.reward;
 
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
 
             if (tg && tg.HapticFeedback) {
@@ -2732,7 +3404,7 @@
             gameState.score -= next.cost;
             gameState.tapLvl += 1;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
 
             if (tg && tg.HapticFeedback) {
@@ -2751,7 +3423,7 @@
             gameState.capLvl += 1;
             gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
 
             if (tg && tg.HapticFeedback) {
@@ -2766,7 +3438,7 @@
             gameState.score -= next.cost;
             gameState.regenLvl += 1;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
             renderAll();
 
             if (tg && tg.HapticFeedback) {
@@ -2781,7 +3453,37 @@
             gameState.score -= next.cost;
             gameState.passiveLvl += 1;
             playTone('upgrade');
-            saveState(gameState);
+            persistState(gameState);
+            renderAll();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        buyCritBoostBtn.addEventListener('click', () => {
+            const next = CRIT_LEVELS[gameState.critLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.critLvl += 1;
+            playTone('upgrade');
+            persistState(gameState);
+            renderAll();
+
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
+            }
+        });
+
+        buyXpBoostBtn.addEventListener('click', () => {
+            const next = XP_BOOST_LEVELS[gameState.xpBoostLvl + 1];
+            if (!next || gameState.score < next.cost) return;
+
+            gameState.score -= next.cost;
+            gameState.xpBoostLvl += 1;
+            playTone('upgrade');
+            persistState(gameState);
             renderAll();
 
             if (tg && tg.HapticFeedback) {
@@ -2793,16 +3495,37 @@
             gameState = createDefaultState();
             soundEnabled = true;
             recentClickTimestamps = [];
-            saveState(gameState);
+            feverCharge = 0;
+            feverEndsAt = 0;
+            activeDropReward = 0;
+            dropExpiresAt = 0;
+            persistState(gameState, false);
             renderAll();
             switchTab('game');
         });
 
-        populateDevRankSelect();
+        function flushOnExit() {
+            applyOfflineProgress(gameState);
+            persistState(gameState, false);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                flushOnExit();
+            } else {
+                applyOfflineProgress(gameState);
+                persistState(gameState, false);
+                renderAll();
+            }
+        });
+        window.addEventListener('pagehide', flushOnExit);
+        window.addEventListener('beforeunload', flushOnExit);
+
+        populateDevRankSelects();
         gameState = loadLocalState();
         soundEnabled = gameState.soundEnabled !== false;
         applyOfflineProgress(gameState);
-        saveState(gameState);
+        persistState(gameState, false);
         renderAll();
 
         if (hasCloud) {
@@ -2813,7 +3536,13 @@
                     if (!cloudState) return;
 
                     applyOfflineProgress(cloudState);
-                    if (cloudState.score > gameState.score || cloudState.totalClicks > gameState.totalClicks || cloudState.xp > gameState.xp) {
+                    const cloudIsNewer = cloudState.rev > gameState.rev
+                        || (cloudState.rev === gameState.rev && (
+                            cloudState.score > gameState.score
+                            || cloudState.xp > gameState.xp
+                            || cloudState.totalClicks > gameState.totalClicks
+                        ));
+                    if (cloudIsNewer) {
                         gameState = cloudState;
                         soundEnabled = gameState.soundEnabled !== false;
                         saveLocalState(gameState);
@@ -2830,6 +3559,13 @@
             const passiveRate = getPassiveRate(gameState) * mult;
             let changed = false;
 
+            if (!isFeverActive() && feverCharge > 0) {
+                feverCharge = Math.max(0, feverCharge - 4);
+            }
+
+            spawnDropIfPossible(false);
+            syncDropVisibility();
+
             if (gameState.energy < maxCap) {
                 gameState.energy = Math.min(maxCap, gameState.energy + regenRate);
                 changed = true;
@@ -2840,15 +3576,16 @@
             }
 
             if (changed) {
-                saveState(gameState);
-                renderGameHUD();
-                if (boostsScreenEl.classList.contains('active')) {
-                    renderBoosts();
-                } else if (leaderboardScreenEl.classList.contains('active')) {
-                    renderLeaderboard();
-                } else if (profileScreenEl.classList.contains('active')) {
-                    renderProfile();
-                }
+                persistState(gameState, false);
+            }
+
+            renderGameHUD();
+            if (boostsScreenEl.classList.contains('active')) {
+                renderBoosts();
+            } else if (leaderboardScreenEl.classList.contains('active')) {
+                renderLeaderboard();
+            } else if (profileScreenEl.classList.contains('active')) {
+                renderProfile();
             }
         }, TICK_INTERVAL_MS);
     </script>
