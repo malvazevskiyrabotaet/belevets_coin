@@ -113,7 +113,6 @@
             opacity: 0.5;
         }
 
-        /* Мини-полоска игрока сверху в разделе тапа */
         .tap-user-strip {
             width: 100%;
             max-width: 340px;
@@ -196,7 +195,6 @@
             text-align: center;
         }
 
-        /* Шкала лихорадки */
         .fever-box {
             width: 100%;
             max-width: 310px;
@@ -232,7 +230,6 @@
             transition: width 0.12s linear;
         }
 
-        /* Монета и внешний слой ауры */
         .coin-wrap {
             position: relative;
             width: 226px;
@@ -422,7 +419,6 @@
             min-height: 16px;
         }
 
-        /* Карточка ранга, ступени, скина и конвертации монет в XP */
         .level-card {
             width: 100%;
             background: linear-gradient(180deg, #1b1b22 0%, #15151a 100%);
@@ -554,7 +550,6 @@
             cursor: not-allowed;
         }
 
-        /* Модальные окна */
         .skin-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1449,7 +1444,7 @@
 
         <div class="card prestige-card">
             <div class="card-info">
-                <div id="prestige-title" class="card-name">👑 Возрождение (Престиж 0)</div>
+                <div id="prestige-title" class="card-name">👑 Возрождение (Престиж 0 / 10)</div>
                 <div id="prestige-desc" class="card-desc">Сбросит баланс и бусты, но даст +15% к доходу навсегда</div>
                 <div id="prestige-meta" class="card-meta">Текущий бонус: +0%</div>
             </div>
@@ -1562,9 +1557,9 @@
         <div class="card">
             <img class="blvz-slot-img" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/BLVZ_coin.png?raw=true" alt="BLVZ Bonus">
             <div class="card-info">
-                <div class="card-name">🔥 Бонусные уровни (после Гранд-доминатор V)</div>
-                <div id="blvz-bonus-desc" class="card-desc">После «Гранд-доминатор V» каждый бонусный уровень даёт +1 BLVZ</div>
-                <div id="blvz-bonus-meta" class="card-meta">Бонусный уровень: 0 • Доступно к получению: 0</div>
+                <div class="card-name">🔥 Бонусные уровни BLVZ (500 000 XP)</div>
+                <div id="blvz-bonus-desc" class="card-desc">1 бонусный уровень = 500 000 XP (+1 BLVZ, лимит 2 в день)</div>
+                <div id="blvz-bonus-meta" class="card-meta">Бонусный уровень: 0 • Сегодня: 0 / 2 • Доступно: 0</div>
             </div>
             <button id="claim-blvz-bonus-btn" class="action-btn" type="button" disabled>+0 BLVZ</button>
         </div>
@@ -1713,7 +1708,7 @@
                     <button id="dev-apply-rank-btn" class="action-btn dev-btn" type="button">Поставить</button>
                 </div>
                 <div class="dev-actions-grid">
-                    <button id="dev-add-bonus-lvl-btn" class="dev-mini-btn" type="button">✨ +1 Бонус-уровень (после ГД V)</button>
+                    <button id="dev-add-bonus-lvl-btn" class="dev-mini-btn" type="button">✨ +500K XP (Бонус-ур.)</button>
                     <button id="dev-add-blvz-btn" class="dev-mini-btn" type="button">💎 +1 BLVZ в кошелёк</button>
                 </div>
             </div>
@@ -1797,8 +1792,8 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v14';
-        const LEGACY_KEYS = ['belevets_coin_state_v13', 'belevets_coin_state_v12', 'belevets_coin_state_v11', 'belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v15';
+        const LEGACY_KEYS = ['belevets_coin_state_v14', 'belevets_coin_state_v13', 'belevets_coin_state_v12', 'belevets_coin_state_v11', 'belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
         const DEV_PASSCODE = 'BELEVETS_DEV';
@@ -1807,6 +1802,7 @@
         const ENERGY_COST = 2;
         const TICK_INTERVAL_MS = 1000;
         const MAX_BOOST_LEVEL = 7;
+        const MAX_PRESTIGE_LEVEL = 10;
         const COINS_PER_XP = 10;
         const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
         const PRESTIGE_BONUS_PER_LEVEL = 15;
@@ -1814,6 +1810,8 @@
         const FEVER_COOLDOWN_MS = 30 * 60 * 1000;
         const DROP_INTERVAL_MS = 5 * 60 * 1000;
         const BLVZ_1_COST = 300000;
+        const BONUS_LEVEL_XP_COST = 500000;
+        const DAILY_BONUS_LEVEL_LIMIT = 2;
         const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
 
         const COIN_URLS = {
@@ -1897,7 +1895,6 @@
 
         const RANK_STEPS = buildRankSteps();
         const DOMINATOR_3_STEP = RANK_STEPS[8 * 5 + 2];
-        const GRAND_DOMINATOR_5_STEP = RANK_STEPS[RANK_STEPS.length - 1];
 
         const TITLES_CONFIG = [
             {
@@ -2086,10 +2083,10 @@
         const devSetXpBtn = document.getElementById('dev-set-xp-btn');
         const devResetFeverBtn = document.getElementById('dev-reset-fever-btn');
         const devSpawnDropBtn = document.getElementById('dev-spawn-drop-btn');
-        const devInfEnergyBtn = document.getElementById('dev-inf-energy-btn');
-        const devFastTimeBtn = document.getElementById('dev-fast-time-btn');
         const devMaxBoostsBtn = document.getElementById('dev-max-boosts-btn');
         const devFullEnergyBtn = document.getElementById('dev-full-energy-btn');
+        const devInfEnergyBtn = document.getElementById('dev-inf-energy-btn');
+        const devFastTimeBtn = document.getElementById('dev-fast-time-btn');
 
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
@@ -2313,7 +2310,7 @@
         }
 
         function getPrestigeMultiplier(state) {
-            const p = parseNonNegInt(state.prestigeLvl, 0);
+            const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(state.prestigeLvl, 0));
             return 1 + p * (PRESTIGE_BONUS_PER_LEVEL / 100);
         }
 
@@ -2324,6 +2321,31 @@
                 + (state.passiveLvl || 0)
                 + (state.critLvl || 0)
                 + (state.xpBoostLvl || 0);
+        }
+
+        function getEarnedBonusLevelsFromXp(xp) {
+            const safeXp = parseNonNegInt(xp, 0);
+            if (safeXp < BONUS_LEVEL_XP_COST) return 0;
+            return Math.floor(safeXp / BONUS_LEVEL_XP_COST);
+        }
+
+        function syncBonusLevelsForToday(state) {
+            const today = getLocalDateKey(0);
+            if (state.bonusLevelsTodayDate !== today) {
+                state.bonusLevelsTodayDate = today;
+                state.bonusLevelsTodayCount = 0;
+            }
+            const earnedFromXp = getEarnedBonusLevelsFromXp(state.xp);
+            const currentEarned = parseNonNegInt(state.bonusLevelsEarned, 0);
+            if (earnedFromXp > currentEarned) {
+                const delta = earnedFromXp - currentEarned;
+                const remainingDaily = Math.max(0, DAILY_BONUS_LEVEL_LIMIT - parseNonNegInt(state.bonusLevelsTodayCount, 0));
+                const granted = Math.min(delta, remainingDaily);
+                if (granted > 0) {
+                    state.bonusLevelsEarned = currentEarned + granted;
+                    state.bonusLevelsTodayCount = parseNonNegInt(state.bonusLevelsTodayCount, 0) + granted;
+                }
+            }
         }
 
         const MISSIONS_CONFIG = [
@@ -2533,6 +2555,8 @@
                 blvz2Claimed: false,
                 bonusLevelsEarned: 0,
                 blvzBonusClaimed: 0,
+                bonusLevelsTodayDate: getLocalDateKey(0),
+                bonusLevelsTodayCount: 0,
                 unlockedTitles: {},
                 equippedTitle: '',
                 hypeWindowStart: now,
@@ -2672,12 +2696,14 @@
                     rev: Math.max(1, parseNonNegInt(parsed.rev, 1)),
                     score: parseNonNegInt(parsed.score, 0),
                     xp: parseNonNegInt(parsed.xp, 0),
-                    prestigeLvl: parseNonNegInt(parsed.prestigeLvl, 0),
+                    prestigeLvl: Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(parsed.prestigeLvl, 0)),
                     blvzCoins: parseNonNegInt(parsed.blvzCoins, 0),
                     blvz1Bought: !!parsed.blvz1Bought,
                     blvz2Claimed: !!parsed.blvz2Claimed,
                     bonusLevelsEarned: parseNonNegInt(parsed.bonusLevelsEarned, 0),
                     blvzBonusClaimed: parseNonNegInt(parsed.blvzBonusClaimed, 0),
+                    bonusLevelsTodayDate: typeof parsed.bonusLevelsTodayDate === 'string' ? parsed.bonusLevelsTodayDate : getLocalDateKey(0),
+                    bonusLevelsTodayCount: Math.min(DAILY_BONUS_LEVEL_LIMIT, parseNonNegInt(parsed.bonusLevelsTodayCount, 0)),
                     unlockedTitles: parsed.unlockedTitles && typeof parsed.unlockedTitles === 'object' ? parsed.unlockedTitles : {},
                     equippedTitle: typeof parsed.equippedTitle === 'string' ? parsed.equippedTitle : '',
                     hypeWindowStart: parseNonNegInt(parsed.hypeWindowStart, now),
@@ -2739,6 +2765,7 @@
 
         function persistState(state, bumpRev = true) {
             updateTitleActivityWindows(state);
+            syncBonusLevelsForToday(state);
             if (bumpRev) {
                 state.rev = Math.max(1, parseNonNegInt(state.rev, 1)) + 1;
             }
@@ -3155,6 +3182,7 @@
         }
 
         function renderLevelAndConversion() {
+            syncBonusLevelsForToday(gameState);
             const info = getPlayerRankInfo(gameState.xp);
             levelTitleEl.textContent = info.current.fullName;
             applyRankAura(info.current.auraClass);
@@ -3186,8 +3214,8 @@
                 levelSubEl.textContent = `10 монет = 1 XP • До «${info.next.fullName}»: ${coinsNeeded.toLocaleString('ru-RU')} 🪙`;
             } else {
                 const bonusLvl = parseNonNegInt(gameState.bonusLevelsEarned, 0);
-                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Бонус ${bonusLvl}`;
-                levelSubEl.textContent = `Макс. ранг достигнут • Активен бонусный уровень ${bonusLvl}`;
+                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Бонус-ур. ${bonusLvl}`;
+                levelSubEl.textContent = `Макс. ранг достигнут • 500K XP = +1 бонус-ур. (лимит 2/дн)`;
             }
 
             xpFillEl.style.width = `${info.progressPct}%`;
@@ -3253,6 +3281,7 @@
         }
 
         function renderWallet() {
+            syncBonusLevelsForToday(gameState);
             const blvz = parseNonNegInt(gameState.blvzCoins, 0);
             walletBlvzCountEl.textContent = `Баланс: ${blvz.toLocaleString('ru-RU')} BLVZ`;
 
@@ -3293,27 +3322,35 @@
             const bonusEarned = parseNonNegInt(gameState.bonusLevelsEarned, 0);
             const bonusClaimed = parseNonNegInt(gameState.blvzBonusClaimed, 0);
             const availableBonusBlvz = Math.max(0, bonusEarned - bonusClaimed);
-            const atGrandDominator5 = gameState.xp >= GRAND_DOMINATOR_5_STEP.minXp;
+            const todayCount = parseNonNegInt(gameState.bonusLevelsTodayCount, 0);
+            const nextBonusXp = (getEarnedBonusLevelsFromXp(gameState.xp) + 1) * BONUS_LEVEL_XP_COST;
 
-            blvzBonusDescEl.textContent = atGrandDominator5
-                ? 'Ранг «Гранд-доминатор V» открыт — бонусные уровни активны!'
-                : 'Откроется после достижения ранга «Гранд-доминатор V»';
-            blvzBonusMetaEl.textContent = `Бонусных уровней: ${bonusEarned} • Доступно к получению: ${availableBonusBlvz} BLVZ`;
+            blvzBonusDescEl.textContent = `1 бонус-ур. = 500 000 XP (+1 BLVZ) • След. на ${formatCompactXp(nextBonusXp)}`;
+            blvzBonusMetaEl.textContent = `Бонус-ур.: ${bonusEarned} • Сегодня: ${todayCount}/${DAILY_BONUS_LEVEL_LIMIT} • Доступно: ${availableBonusBlvz} BLVZ`;
             claimBlvzBonusBtn.textContent = availableBonusBlvz > 0 ? `+${availableBonusBlvz} BLVZ` : '+0 BLVZ';
             claimBlvzBonusBtn.disabled = availableBonusBlvz <= 0;
         }
 
         function renderBoosts() {
-            const p = parseNonNegInt(gameState.prestigeLvl, 0);
+            const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(gameState.prestigeLvl, 0));
             const bonusTotal = p * PRESTIGE_BONUS_PER_LEVEL;
             const info = getPlayerRankInfo(gameState.xp);
-            const canPrestige = info.current.tierIndex >= 2;
+            const isMaxPrestige = p >= MAX_PRESTIGE_LEVEL;
+            const canPrestige = !isMaxPrestige && info.current.tierIndex >= 2;
 
-            prestigeTitleEl.textContent = `👑 Возрождение (Престиж ${p})`;
-            prestigeDescEl.textContent = `Сбросит баланс и бусты, но даст +${PRESTIGE_BONUS_PER_LEVEL}% к доходу навсегда`;
-            prestigeMetaEl.textContent = `Текущий бонус: +${bonusTotal}% • Требуется: Золото I`;
+            prestigeTitleEl.textContent = `👑 Возрождение (Престиж ${p} / ${MAX_PRESTIGE_LEVEL})`;
+            prestigeDescEl.textContent = isMaxPrestige
+                ? 'Достигнут максимальный уровень престижа (10)'
+                : `Сбросит баланс и бусты, но даст +${PRESTIGE_BONUS_PER_LEVEL}% к доходу навсегда`;
+            prestigeMetaEl.textContent = `Текущий бонус: +${bonusTotal}%${isMaxPrestige ? ' • МАКС' : ' • Требуется: Золото I'}`;
             doPrestigeBtn.disabled = !canPrestige;
-            doPrestigeBtn.textContent = canPrestige ? `Возродиться (+${PRESTIGE_BONUS_PER_LEVEL}%)` : 'Нужно Золото I';
+            if (isMaxPrestige) {
+                doPrestigeBtn.textContent = 'МАКС';
+            } else if (canPrestige) {
+                doPrestigeBtn.textContent = `Возродиться (+${PRESTIGE_BONUS_PER_LEVEL}%)`;
+            } else {
+                doPrestigeBtn.textContent = 'Нужно Золото I';
+            }
 
             const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
             tapBoostLvlEl.textContent = `Уровень ${gameState.tapLvl} / ${MAX_BOOST_LEVEL}`;
@@ -3603,7 +3640,7 @@
                 ? `<span class="equipped-title-badge ${eqTitle.styleClass}">🏅 ${eqTitle.name}</span>`
                 : '';
 
-            const p = parseNonNegInt(gameState.prestigeLvl, 0);
+            const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(gameState.prestigeLvl, 0));
             profileLevelInfoEl.textContent = `${info.current.fullName} • ${gameState.xp.toLocaleString('ru-RU')} XP${p > 0 ? ` • Престиж ${p}` : ''}`;
             profilePassiveInfoEl.textContent = `Пассивный доход: +${getPassiveRate(gameState)} монет/сек`;
             statTotalClicksEl.textContent = gameState.totalClicks.toLocaleString('ru-RU');
@@ -3652,6 +3689,7 @@
         function setPlayerXp(newXp) {
             const prevStepIndex = getPlayerRankInfo(gameState.xp).current.index;
             gameState.xp = parseNonNegInt(newXp, 0);
+            syncBonusLevelsForToday(gameState);
             const newStepIndex = getPlayerRankInfo(gameState.xp).current.index;
 
             persistState(gameState);
@@ -3753,13 +3791,7 @@
         });
 
         devAddBonusLvlBtn.addEventListener('click', () => {
-            if (gameState.xp < GRAND_DOMINATOR_5_STEP.minXp) {
-                gameState.xp = GRAND_DOMINATOR_5_STEP.minXp;
-            }
-            gameState.bonusLevelsEarned = parseNonNegInt(gameState.bonusLevelsEarned, 0) + 1;
-            playTone('levelup');
-            persistState(gameState);
-            renderAll();
+            setPlayerXp(gameState.xp + BONUS_LEVEL_XP_COST);
         });
 
         devAddBlvzBtn.addEventListener('click', () => {
@@ -3886,6 +3918,7 @@
         });
 
         claimBlvzBonusBtn.addEventListener('click', () => {
+            syncBonusLevelsForToday(gameState);
             const earned = parseNonNegInt(gameState.bonusLevelsEarned, 0);
             const claimed = parseNonNegInt(gameState.blvzBonusClaimed, 0);
             const avail = Math.max(0, earned - claimed);
@@ -3899,10 +3932,12 @@
         });
 
         doPrestigeBtn.addEventListener('click', () => {
+            const currentPrestige = parseNonNegInt(gameState.prestigeLvl, 0);
+            if (currentPrestige >= MAX_PRESTIGE_LEVEL) return;
             const info = getPlayerRankInfo(gameState.xp);
             if (info.current.tierIndex < 2) return;
 
-            gameState.prestigeLvl = parseNonNegInt(gameState.prestigeLvl, 0) + 1;
+            gameState.prestigeLvl = Math.min(MAX_PRESTIGE_LEVEL, currentPrestige + 1);
             gameState.score = 0;
             gameState.tapLvl = 0;
             gameState.capLvl = 0;
