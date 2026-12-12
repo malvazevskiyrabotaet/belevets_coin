@@ -13,7 +13,7 @@
             overflow-x: hidden;
             margin: 0;
             padding: 0;
-            background-color: #121212;
+            background-color: #101012;
             color: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
@@ -22,7 +22,7 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 16px 16px 104px;
+            padding: 16px 16px 108px;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -42,8 +42,8 @@
             flex-wrap: wrap;
         }
         .balance-pill {
-            background: #1d1d1d;
-            border: 1px solid #2e2e2e;
+            background: #1b1b20;
+            border: 1px solid #2e2e38;
             border-radius: 14px;
             padding: 8px 13px;
             font-size: 14px;
@@ -51,8 +51,8 @@
             color: #ffd700;
         }
         .streak-pill {
-            background: #1d1d1d;
-            border: 1px solid #2e2e2e;
+            background: #1b1b20;
+            border: 1px solid #2e2e38;
             border-radius: 14px;
             padding: 8px 11px;
             font-size: 12px;
@@ -60,8 +60,8 @@
             color: #ff9f1c;
         }
         .sound-btn {
-            background: #1d1d1d;
-            border: 1px solid #2e2e2e;
+            background: #1b1b20;
+            border: 1px solid #2e2e38;
             border-radius: 14px;
             padding: 8px 11px;
             font-size: 14px;
@@ -89,12 +89,12 @@
             display: flex;
         }
         .score-label {
-            font-size: 15px;
-            color: #888;
+            font-size: 14px;
+            color: #9696a6;
             margin-bottom: 4px;
         }
         #score {
-            font-size: 50px;
+            font-size: 48px;
             font-weight: 800;
             margin-bottom: 6px;
             line-height: 1.1;
@@ -105,25 +105,25 @@
         }
         .tap-stats {
             font-size: 12px;
-            color: #aaaaaa;
-            margin-bottom: 18px;
+            color: #b4b4c4;
+            margin-bottom: 16px;
             text-align: center;
         }
         .coin-wrap {
             position: relative;
-            width: 200px;
-            height: 200px;
+            width: 196px;
+            height: 196px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
         #tap-btn {
-            width: 200px;
-            height: 200px;
+            width: 196px;
+            height: 196px;
             border-radius: 50%;
             object-fit: cover;
             border: 6px solid #fff3b0;
-            box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.32);
             cursor: pointer;
             transition: transform 0.08s ease, opacity 0.15s ease, box-shadow 0.25s ease;
             -webkit-user-drag: none;
@@ -160,22 +160,22 @@
         .energy-box {
             width: 100%;
             max-width: 300px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
         .energy-header {
             display: flex;
             justify-content: space-between;
-            font-size: 14px;
-            color: #dddddd;
-            margin-bottom: 7px;
+            font-size: 13px;
+            color: #e2e2ec;
+            margin-bottom: 6px;
         }
         .energy-bar {
             width: 100%;
             height: 11px;
-            background-color: #262626;
+            background-color: #23232b;
             border-radius: 999px;
             overflow: hidden;
-            border: 1px solid #383838;
+            border: 1px solid #363642;
         }
         #energy-fill {
             height: 100%;
@@ -187,16 +187,16 @@
         .energy-hint {
             margin-top: 6px;
             font-size: 12px;
-            color: #888;
+            color: #8e8ea0;
             text-align: center;
             min-height: 16px;
         }
 
-        /* Блок уровня, скина и конвертации монет в XP */
+        /* Карточка ранга, ступени, скина и конвертации монет в XP */
         .level-card {
             width: 100%;
-            background: #1a1a1a;
-            border: 1px solid #2e2e2e;
+            background: linear-gradient(180deg, #1b1b22 0%, #15151a 100%);
+            border: 1px solid #2e2e3a;
             border-radius: 18px;
             padding: 12px 14px;
             margin-top: 12px;
@@ -219,8 +219,8 @@
             flex-direction: column;
             align-items: center;
             gap: 5px;
-            background: #232016;
-            border: 1px solid #4d3f14;
+            background: #242014;
+            border: 1px solid #524315;
             border-radius: 14px;
             padding: 6px;
             cursor: pointer;
@@ -236,8 +236,8 @@
             transform: scale(0.95);
         }
         .skin-avatar {
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 54px;
             border-radius: 11px;
             object-fit: cover;
             border: 2px solid #ffd700;
@@ -264,24 +264,28 @@
             gap: 8px;
         }
         .level-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
             color: #ffd700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .xp-text {
-            font-size: 12px;
-            color: #cccccc;
-            font-weight: 600;
+            font-size: 11px;
+            color: #d4d4e0;
+            font-weight: 700;
+            white-space: nowrap;
         }
         .level-sub {
-            font-size: 12px;
-            color: #999999;
+            font-size: 11px;
+            color: #9d9db0;
             margin-top: 2px;
         }
         .xp-bar {
             width: 100%;
             height: 8px;
-            background: #262626;
+            background: #252530;
             border-radius: 999px;
             overflow: hidden;
             margin-top: 6px;
@@ -299,9 +303,9 @@
             gap: 8px;
         }
         .convert-btn {
-            background: #242424;
+            background: #23232c;
             color: #ffd700;
-            border: 1px solid #3c3417;
+            border: 1px solid #3f3618;
             border-radius: 12px;
             padding: 9px 10px;
             font-size: 12px;
@@ -311,25 +315,25 @@
         }
         .convert-btn:active:not(:disabled) {
             transform: scale(0.96);
-            background: #2f2a16;
+            background: #2e2917;
         }
         .convert-btn:disabled {
             opacity: 0.42;
-            color: #888888;
-            border-color: #2b2b2b;
+            color: #888898;
+            border-color: #292933;
             cursor: not-allowed;
         }
 
-        /* Модальное окно просмотра скина */
+        /* Модальное окно просмотра скина и рангов */
         .skin-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.78);
+            background: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(5px);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             z-index: 250;
             opacity: 0;
             transition: opacity 0.2s ease;
@@ -340,12 +344,14 @@
         }
         .skin-modal {
             width: 100%;
-            max-width: 380px;
-            background: #1a1a1a;
-            border: 1px solid #3a3218;
+            max-width: 390px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #18181f;
+            border: 1px solid #3d3418;
             border-radius: 22px;
             padding: 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
             transform: scale(0.88) translateY(12px);
             opacity: 0;
             transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
@@ -359,7 +365,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .modal-title {
             font-size: 17px;
@@ -370,8 +376,8 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            border: 1px solid #333333;
-            background: #252525;
+            border: 1px solid #33333f;
+            background: #24242e;
             color: #ffffff;
             font-size: 18px;
             font-weight: 700;
@@ -388,17 +394,17 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 8px;
-            margin-bottom: 16px;
+            gap: 6px;
+            margin-bottom: 14px;
         }
         .modal-skin-preview {
-            width: 176px;
-            height: 176px;
-            border-radius: 22px;
+            width: 148px;
+            height: 148px;
+            border-radius: 20px;
             object-fit: cover;
             border: 3px solid #ffd700;
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
-            background: #242424;
+            box-shadow: 0 0 28px rgba(255, 215, 0, 0.24);
+            background: #24242c;
         }
         .modal-skin-level {
             font-size: 16px;
@@ -406,29 +412,30 @@
             color: #ffffff;
         }
         .modal-skin-xp {
-            font-size: 13px;
-            color: #bbbbbb;
+            font-size: 12px;
+            color: #bbbbcc;
         }
         .skins-grid-title {
             font-size: 12px;
             font-weight: 700;
-            color: #999999;
+            color: #9e9eb0;
             margin-bottom: 8px;
         }
         .skins-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 7px;
+            margin-bottom: 14px;
         }
         .skin-slot {
-            background: #222222;
-            border: 1px solid #323232;
+            background: #202028;
+            border: 1px solid #31313d;
             border-radius: 12px;
             padding: 6px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             text-align: center;
         }
         .skin-slot.unlocked {
@@ -443,19 +450,52 @@
             opacity: 0.45;
         }
         .skin-slot img {
-            width: 46px;
-            height: 46px;
+            width: 42px;
+            height: 42px;
             border-radius: 9px;
             object-fit: cover;
         }
         .skin-slot span {
             font-size: 10px;
             font-weight: 700;
-            color: #dddddd;
+            color: #e4e4ee;
         }
         .skin-slot small {
             font-size: 9px;
-            color: #999999;
+            color: #a0a0b2;
+        }
+        .ranks-ladder {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .rank-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #202028;
+            border: 1px solid #2e2e3a;
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+        .rank-row.current-rank {
+            border-color: #ffd700;
+            background: #292414;
+        }
+        .rank-row.unlocked-rank {
+            border-color: #3a5440;
+        }
+        .rank-row.locked-rank {
+            opacity: 0.55;
+        }
+        .rank-row strong {
+            color: #ffffff;
+        }
+        .rank-row span {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 11px;
         }
 
         .list-screen {
@@ -471,8 +511,8 @@
         }
         .card {
             width: 100%;
-            background: #1c1c1c;
-            border: 1px solid #2e2e2e;
+            background: #191920;
+            border: 1px solid #2c2c38;
             border-radius: 16px;
             padding: 13px 15px;
             display: flex;
@@ -494,7 +534,7 @@
         }
         .card-desc {
             font-size: 13px;
-            color: #a0a0a0;
+            color: #a4a4b6;
         }
         .card-meta {
             font-size: 12px;
@@ -517,8 +557,8 @@
             transform: scale(0.95);
         }
         .action-btn:disabled {
-            background: #2b2b2b;
-            color: #777777;
+            background: #282832;
+            color: #777788;
             cursor: not-allowed;
         }
         .action-btn.claimed {
@@ -554,9 +594,9 @@
             gap: 6px;
         }
         .sort-tab-btn {
-            background: #1d1d1d;
-            color: #aaaaaa;
-            border: 1px solid #2e2e2e;
+            background: #1b1b22;
+            color: #aaaaBC;
+            border: 1px solid #2c2c38;
             border-radius: 12px;
             padding: 9px 6px;
             font-size: 12px;
@@ -571,8 +611,8 @@
         }
         .friend-form-card {
             width: 100%;
-            background: #1c1c1c;
-            border: 1px solid #2e2e2e;
+            background: #191920;
+            border: 1px solid #2c2c38;
             border-radius: 16px;
             padding: 13px 14px;
             display: flex;
@@ -591,9 +631,9 @@
         }
         .friend-input {
             width: 100%;
-            background: #131313;
+            background: #121217;
             color: #ffffff;
-            border: 1px solid #333333;
+            border: 1px solid #323240;
             border-radius: 10px;
             padding: 8px 10px;
             font-size: 12px;
@@ -610,12 +650,12 @@
         }
         .form-hint {
             font-size: 11px;
-            color: #999999;
+            color: #9999ad;
         }
         .lb-row {
             width: 100%;
-            background: #1c1c1c;
-            border: 1px solid #2e2e2e;
+            background: #191920;
+            border: 1px solid #2c2c38;
             border-radius: 15px;
             padding: 11px 13px;
             display: flex;
@@ -647,7 +687,7 @@
             height: 40px;
             border-radius: 10px;
             object-fit: cover;
-            border: 1px solid #444;
+            border: 1px solid #444454;
             flex-shrink: 0;
         }
         .lb-meta {
@@ -666,7 +706,7 @@
         }
         .lb-sub {
             font-size: 11px;
-            color: #9d9d9d;
+            color: #9e9eb0;
         }
         .lb-right {
             display: flex;
@@ -688,8 +728,8 @@
             gap: 10px;
         }
         .stat-box {
-            background: #1c1c1c;
-            border: 1px solid #2e2e2e;
+            background: #191920;
+            border: 1px solid #2c2c38;
             border-radius: 14px;
             padding: 12px 14px;
             display: flex;
@@ -698,17 +738,17 @@
         }
         .stat-label {
             font-size: 12px;
-            color: #999999;
+            color: #9999ad;
         }
         .stat-val {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 800;
             color: #ffffff;
         }
 
         .daily-card {
             width: 100%;
-            background: linear-gradient(180deg, #221f14 0%, #1a1a1a 100%);
+            background: linear-gradient(180deg, #221f14 0%, #18181f 100%);
             border: 1px solid #4a3d14;
             border-radius: 16px;
             padding: 14px 16px;
@@ -728,13 +768,13 @@
             gap: 5px;
         }
         .day-cell {
-            background: #252525;
-            border: 1px solid #353535;
+            background: #23232c;
+            border: 1px solid #343442;
             border-radius: 10px;
             padding: 6px 2px;
             text-align: center;
             font-size: 10px;
-            color: #999999;
+            color: #9999ad;
         }
         .day-cell strong {
             display: block;
@@ -762,14 +802,14 @@
         .mini-progress {
             width: 100%;
             height: 6px;
-            background: #2a2a2a;
+            background: #282834;
             border-radius: 999px;
             overflow: hidden;
             margin-top: 4px;
         }
         .mini-progress-fill {
             height: 100%;
-            background: #ffd700;
+            background: linear-gradient(90deg, #ffd700, #ff9f1c);
             border-radius: 999px;
             transition: width 0.2s ease;
         }
@@ -781,20 +821,20 @@
             transform: translateX(-50%);
             width: calc(100% - 24px);
             max-width: 420px;
-            background: #1b1b1b;
-            border: 1px solid #2f2f2f;
+            background: #181820;
+            border: 1px solid #2e2e3b;
             border-radius: 18px;
             padding: 5px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 3px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
             z-index: 100;
         }
         .nav-btn {
             position: relative;
             background: transparent;
-            color: #9e9e9e;
+            color: #9e9eb0;
             border: none;
             border-radius: 13px;
             padding: 8px 2px;
@@ -864,16 +904,16 @@
 
         <div id="level-card" class="level-card">
             <div class="level-top">
-                <button id="skin-trigger" class="skin-trigger" type="button" title="Открыть скин уровня">
-                    <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин уровня">
-                    <span class="skin-tip">👆 Нажми</span>
+                <button id="skin-trigger" class="skin-trigger" type="button" title="Открыть скин и таблицу рангов">
+                    <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин ранга">
+                    <span class="skin-tip">👆 Ранги</span>
                 </button>
                 <div class="level-info">
                     <div class="level-badge-row">
-                        <span id="level-title" class="level-title">Уровень 1 / 4</span>
-                        <span id="xp-text" class="xp-text">0 / 250 XP</span>
+                        <span id="level-title" class="level-title">Бронза I</span>
+                        <span id="xp-text" class="xp-text">0 / 100 XP</span>
                     </div>
-                    <div id="level-sub" class="level-sub">10 монет = 1 XP • До 2 ур.: 2 500 монет</div>
+                    <div id="level-sub" class="level-sub">10 монет = 1 XP • До Бронза II: 1 000 монет</div>
                     <div class="xp-bar">
                         <div id="xp-fill"></div>
                     </div>
@@ -978,10 +1018,10 @@
         <div class="card">
             <div class="card-info">
                 <div id="profile-name" class="card-name">Игрок BELEVETS COIN</div>
-                <div id="profile-level-info" class="card-desc">Уровень 1 / 4 • 0 XP</div>
+                <div id="profile-level-info" class="card-desc">Бронза I • 0 XP</div>
                 <div id="profile-passive-info" class="card-meta">Пассивный доход: +0 монет/сек</div>
             </div>
-            <button id="profile-open-skin-btn" class="action-btn" type="button">Скины</button>
+            <button id="profile-open-skin-btn" class="action-btn" type="button">Ранги</button>
         </div>
 
         <div class="stats-grid">
@@ -1012,20 +1052,22 @@
         </div>
     </div>
 
-    <!-- Модальное окно просмотра скина -->
+    <!-- Модальное окно просмотра скина и рангов -->
     <div id="skin-modal-backdrop" class="skin-modal-backdrop" aria-hidden="true">
         <div id="skin-modal" class="skin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-skin-level">
             <div class="modal-header">
-                <div class="modal-title">Скин персонажа</div>
+                <div class="modal-title">Ранг и скин персонажа</div>
                 <button id="close-skin-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
             </div>
             <div class="modal-showcase">
-                <img id="modal-skin-preview" class="modal-skin-preview" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин уровня">
-                <div id="modal-skin-level" class="modal-skin-level">Уровень 1 / 4</div>
-                <div id="modal-skin-xp" class="modal-skin-xp">0 / 250 XP</div>
+                <img id="modal-skin-preview" class="modal-skin-preview" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин ранга">
+                <div id="modal-skin-level" class="modal-skin-level">Бронза I</div>
+                <div id="modal-skin-xp" class="modal-skin-xp">0 / 100 XP до следующей ступени</div>
             </div>
-            <div class="skins-grid-title">Все скины уровней</div>
+            <div class="skins-grid-title">Скины по этапам рангов</div>
             <div id="skins-grid" class="skins-grid"></div>
+            <div class="skins-grid-title">Все 10 рангов (по 5 ступеней в каждом)</div>
+            <div id="ranks-ladder" class="ranks-ladder"></div>
         </div>
     </div>
 
@@ -1063,8 +1105,8 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v9';
-        const LEGACY_KEYS = ['belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v10';
+        const LEGACY_KEYS = ['belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
         const ENERGY_COST = 2;
@@ -1072,29 +1114,59 @@
         const MAX_BOOST_LEVEL = 7;
         const COINS_PER_XP = 10;
         const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
+        const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
 
-        const PLAYER_LEVELS = [
-            {
-                level: 1,
-                minXp: 0,
-                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true'
-            },
-            {
-                level: 2,
-                minXp: 250,
-                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level2.png?raw=true'
-            },
-            {
-                level: 3,
-                minXp: 2500,
-                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level3.png?raw=true'
-            },
-            {
-                level: 4,
-                minXp: 10000,
-                skin: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level4.png?raw=true'
-            }
+        const SKIN_URLS = {
+            tier1: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true',
+            tier2: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level2.png?raw=true',
+            tier3: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level3.png?raw=true',
+            tier4: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level4.png?raw=true'
+        };
+
+        // 10 рангов, в каждом по 5 ступеней — пороги XP растут от ранга к рангу
+        const RANK_TIERS = [
+            { id: 'bronze',        name: 'Бронза',        stepXp: 100,    skin: SKIN_URLS.tier1 },
+            { id: 'silver',        name: 'Серебро',        stepXp: 250,    skin: SKIN_URLS.tier1 },
+            { id: 'gold',          name: 'Золото',          stepXp: 600,    skin: SKIN_URLS.tier2 },
+            { id: 'platinum',      name: 'Платина',        stepXp: 1400,   skin: SKIN_URLS.tier2 },
+            { id: 'diamond',       name: 'Алмаз',          stepXp: 3000,   skin: SKIN_URLS.tier3 },
+            { id: 'elite',         name: 'Элита',          stepXp: 6500,   skin: SKIN_URLS.tier3 },
+            { id: 'master',        name: 'Мастер',         stepXp: 14000,  skin: SKIN_URLS.tier4 },
+            { id: 'grandmaster',   name: 'Грандмастер',     stepXp: 30000,  skin: SKIN_URLS.tier4 },
+            { id: 'dominator',     name: 'Доминатор',      stepXp: 65000,  skin: SKIN_URLS.tier4 },
+            { id: 'granddominator',name: 'Гранд-доминатор', stepXp: 140000, skin: SKIN_URLS.tier4 }
         ];
+
+        function buildRankSteps() {
+            const steps = [];
+            let cumulativeXp = 0;
+
+            RANK_TIERS.forEach((tier, tierIdx) => {
+                const startXp = cumulativeXp;
+                for (let stepIdx = 0; stepIdx < 5; stepIdx++) {
+                    const roman = ROMAN_STEPS[stepIdx];
+                    steps.push({
+                        index: steps.length,
+                        tierIndex: tierIdx,
+                        tierId: tier.id,
+                        tierName: tier.name,
+                        stepNumber: stepIdx + 1,
+                        roman,
+                        fullName: `${tier.name} ${roman}`,
+                        minXp: cumulativeXp,
+                        stepXp: tier.stepXp,
+                        skin: tier.skin
+                    });
+                    cumulativeXp += tier.stepXp;
+                }
+                tier.startXp = startXp;
+                tier.endXp = cumulativeXp;
+            });
+
+            return steps;
+        }
+
+        const RANK_STEPS = buildRankSteps();
 
         const TAP_LEVELS = [
             { power: 1,   cost: 100 },
@@ -1142,7 +1214,6 @@
 
         const DAILY_REWARDS = [150, 350, 700, 1500, 3000, 6000, 15000];
 
-        // Элементы DOM
         const scoreEl = document.getElementById('score');
         const topScoreEl = document.getElementById('top-score');
         const topStreakEl = document.getElementById('top-streak');
@@ -1170,6 +1241,7 @@
         const modalSkinLevelEl = document.getElementById('modal-skin-level');
         const modalSkinXpEl = document.getElementById('modal-skin-xp');
         const skinsGridEl = document.getElementById('skins-grid');
+        const ranksLadderEl = document.getElementById('ranks-ladder');
 
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
@@ -1286,6 +1358,26 @@
             return recentClickTimestamps.length;
         }
 
+        function getPlayerRankInfo(xp) {
+            let current = RANK_STEPS[0];
+            let next = null;
+
+            for (let i = 0; i < RANK_STEPS.length; i++) {
+                if (xp >= RANK_STEPS[i].minXp) {
+                    current = RANK_STEPS[i];
+                    next = RANK_STEPS[i + 1] || null;
+                }
+            }
+
+            let progressPct = 100;
+            if (next) {
+                const span = Math.max(1, next.minXp - current.minXp);
+                progressPct = Math.max(0, Math.min(100, Math.round(((xp - current.minXp) / span) * 100)));
+            }
+
+            return { current, next, progressPct };
+        }
+
         const MISSIONS_CONFIG = [
             {
                 id: 'clicks_300_min',
@@ -1310,6 +1402,38 @@
                 target: 1500,
                 reward: 2000,
                 getProgress: (state) => state.totalEnergySpent || 0
+            },
+            {
+                id: 'xp_250',
+                title: '✨ Первые ступени ранга',
+                desc: 'Накопи 250 XP через конвертацию монет',
+                target: 250,
+                reward: 2500,
+                getProgress: (state) => state.xp || 0
+            },
+            {
+                id: 'rank_silver',
+                title: '🥈 Путь в Серебро',
+                desc: 'Дойди до ранга «Серебро I» (500 XP)',
+                target: 500,
+                reward: 4500,
+                getProgress: (state) => state.xp || 0
+            },
+            {
+                id: 'passive_farm_2',
+                title: '🏭 Завод работает',
+                desc: 'Прокачай авто-ферму до 2 уровня',
+                target: 2,
+                reward: 3500,
+                getProgress: (state) => state.passiveLvl || 0
+            },
+            {
+                id: 'friends_2',
+                title: '🤝 Команда в Топе',
+                desc: 'Добавь хотя бы 2 друзей в таблицу лидеров',
+                target: 2,
+                reward: 2000,
+                getProgress: (state) => (Array.isArray(state.friends) ? state.friends.length : 0)
             },
             {
                 id: 'upgrades_3',
@@ -1391,26 +1515,6 @@
         }
 
         let gameState = createDefaultState();
-
-        function getPlayerLevelInfo(xp) {
-            let current = PLAYER_LEVELS[0];
-            let next = null;
-
-            for (let i = 0; i < PLAYER_LEVELS.length; i++) {
-                if (xp >= PLAYER_LEVELS[i].minXp) {
-                    current = PLAYER_LEVELS[i];
-                    next = PLAYER_LEVELS[i + 1] || null;
-                }
-            }
-
-            let progressPct = 100;
-            if (next) {
-                const span = next.minXp - current.minXp;
-                progressPct = Math.max(0, Math.min(100, Math.round(((xp - current.minXp) / span) * 100)));
-            }
-
-            return { current, next, progressPct };
-        }
 
         function getMaxEnergy(state) {
             return ENERGY_CAP_LEVELS[clampLevel(state.capLvl)].cap;
@@ -1596,38 +1700,67 @@
             return 100;
         }
 
+        function formatCompactXp(xpVal) {
+            if (xpVal >= 1000000) return `${(xpVal / 1000000).toFixed(1).replace('.0', '')}M XP`;
+            if (xpVal >= 1000) return `${Math.round(xpVal / 1000)}K XP`;
+            return `${xpVal} XP`;
+        }
+
         function renderSkinModal() {
-            const info = getPlayerLevelInfo(gameState.xp);
+            const info = getPlayerRankInfo(gameState.xp);
             if (modalSkinPreviewEl.getAttribute('src') !== info.current.skin) {
                 modalSkinPreviewEl.src = info.current.skin;
             }
-            modalSkinLevelEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length}`;
+            modalSkinLevelEl.textContent = info.current.fullName;
 
             if (info.next) {
-                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP до ${info.next.level} уровня`;
+                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP до «${info.next.fullName}»`;
             } else {
-                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Максимальный уровень`;
+                modalSkinXpEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Максимальный ранг`;
             }
 
-            skinsGridEl.innerHTML = PLAYER_LEVELS.map((lvlItem) => {
-                const unlocked = gameState.xp >= lvlItem.minXp;
-                const isCurrent = info.current.level === lvlItem.level;
+            const skinCards = [
+                { label: 'Скин I', sub: 'Бронза', unlockXp: 0, src: SKIN_URLS.tier1 },
+                { label: 'Скин II', sub: 'Золото', unlockXp: RANK_TIERS[2].startXp, src: SKIN_URLS.tier2 },
+                { label: 'Скин III', sub: 'Алмаз', unlockXp: RANK_TIERS[4].startXp, src: SKIN_URLS.tier3 },
+                { label: 'Скин IV', sub: 'Мастер', unlockXp: RANK_TIERS[6].startXp, src: SKIN_URLS.tier4 }
+            ];
+
+            skinsGridEl.innerHTML = skinCards.map((sc) => {
+                const unlocked = gameState.xp >= sc.unlockXp;
+                const isCurrent = info.current.skin === sc.src;
                 let cls = 'skin-slot';
                 if (isCurrent) cls += ' current';
                 if (unlocked) cls += ' unlocked';
                 else cls += ' locked';
 
-                const xpLabel = lvlItem.minXp === 0
-                    ? '0 XP'
-                    : lvlItem.minXp >= 1000
-                        ? `${lvlItem.minXp / 1000}K XP`
-                        : `${lvlItem.minXp} XP`;
+                return `
+                    <div class="${cls}">
+                        <img src="${sc.src}" alt="${sc.label}">
+                        <span>${sc.label}</span>
+                        <small>${unlocked ? sc.sub : `🔒 ${formatCompactXp(sc.unlockXp)}`}</small>
+                    </div>
+                `;
+            }).join('');
+
+            ranksLadderEl.innerHTML = RANK_TIERS.map((tier, idx) => {
+                const isCurrentTier = info.current.tierIndex === idx;
+                const unlockedTier = gameState.xp >= tier.startXp;
+                let cls = 'rank-row';
+                if (isCurrentTier) cls += ' current-rank';
+                else if (unlockedTier) cls += ' unlocked-rank';
+                else cls += ' locked-rank';
+
+                const badge = isCurrentTier
+                    ? `${info.current.roman} • Текущий`
+                    : unlockedTier
+                        ? 'Открыт'
+                        : `от ${formatCompactXp(tier.startXp)}`;
 
                 return `
                     <div class="${cls}">
-                        <img src="${lvlItem.skin}" alt="Уровень ${lvlItem.level}">
-                        <span>Ур. ${lvlItem.level}</span>
-                        <small>${unlocked ? xpLabel : `🔒 ${xpLabel}`}</small>
+                        <strong>${idx + 1}. ${tier.name} (I–V)</strong>
+                        <span>${badge}</span>
                     </div>
                 `;
             }).join('');
@@ -1660,8 +1793,8 @@
         }
 
         function renderLevelAndConversion() {
-            const info = getPlayerLevelInfo(gameState.xp);
-            levelTitleEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length}`;
+            const info = getPlayerRankInfo(gameState.xp);
+            levelTitleEl.textContent = info.current.fullName;
 
             if (skinImgEl.getAttribute('src') !== info.current.skin) {
                 skinImgEl.src = info.current.skin;
@@ -1670,10 +1803,10 @@
             if (info.next) {
                 xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} / ${info.next.minXp.toLocaleString('ru-RU')} XP`;
                 const coinsNeeded = Math.max(0, (info.next.minXp - gameState.xp) * COINS_PER_XP);
-                levelSubEl.textContent = `10 монет = 1 XP • До ${info.next.level} ур.: ${coinsNeeded.toLocaleString('ru-RU')} монет`;
+                levelSubEl.textContent = `10 монет = 1 XP • До «${info.next.fullName}»: ${coinsNeeded.toLocaleString('ru-RU')} 🪙`;
             } else {
                 xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP (МАКС)`;
-                levelSubEl.textContent = `10 монет = 1 XP • Открыт максимальный 4 уровень`;
+                levelSubEl.textContent = `10 монет = 1 XP • Открыт топ-ранг «Гранд-доминатор V»`;
             }
 
             xpFillEl.style.width = `${info.progressPct}%`;
@@ -1867,7 +2000,7 @@
             sortActivityBtn.classList.toggle('active', leaderboardSort === 'activity');
 
             const daily = getDailyStatus(gameState);
-            const myInfo = getPlayerLevelInfo(gameState.xp);
+            const myInfo = getPlayerRankInfo(gameState.xp);
             const myActivity = getActivityScore(gameState.totalClicks, gameState.xp, daily.effectiveStreak);
 
             const entries = [
@@ -1879,14 +2012,14 @@
                     clicks: gameState.totalClicks,
                     streak: daily.effectiveStreak,
                     activity: myActivity,
-                    level: myInfo.current.level,
+                    rankName: myInfo.current.fullName,
                     skin: myInfo.current.skin,
                     isMe: true
                 }
             ];
 
             for (const f of gameState.friends) {
-                const fInfo = getPlayerLevelInfo(f.xp);
+                const fInfo = getPlayerRankInfo(f.xp);
                 entries.push({
                     id: f.id,
                     name: f.name,
@@ -1895,7 +2028,7 @@
                     clicks: f.clicks,
                     streak: f.streak,
                     activity: getActivityScore(f.clicks, f.xp, f.streak),
-                    level: fInfo.current.level,
+                    rankName: fInfo.current.fullName,
                     skin: fInfo.current.skin,
                     isMe: false
                 });
@@ -1921,10 +2054,10 @@
                 left.className = 'lb-left';
                 left.innerHTML = `
                     <div class="lb-rank">${medal}</div>
-                    <img class="lb-avatar" src="${entry.skin}" alt="Ур. ${entry.level}">
+                    <img class="lb-avatar" src="${entry.skin}" alt="${entry.rankName}">
                     <div class="lb-meta">
                         <div class="lb-name">${entry.name}${entry.isMe ? ' • Вы' : ''}</div>
-                        <div class="lb-sub">Ур. ${entry.level} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP • ${entry.clicks.toLocaleString('ru-RU')} тапов</div>
+                        <div class="lb-sub">${entry.rankName} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP</div>
                     </div>
                 `;
 
@@ -1945,7 +2078,7 @@
                     delBtn.addEventListener('click', () => {
                         gameState.friends = gameState.friends.filter((item) => item.id !== entry.id);
                         saveState(gameState);
-                        renderLeaderboard();
+                        renderAll();
                     });
                     right.appendChild(delBtn);
                 }
@@ -1957,7 +2090,7 @@
         }
 
         function renderProfile() {
-            const info = getPlayerLevelInfo(gameState.xp);
+            const info = getPlayerRankInfo(gameState.xp);
             const daily = getDailyStatus(gameState);
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 
@@ -1969,7 +2102,7 @@
                 profileNameEl.textContent = 'Игрок BELEVETS COIN';
             }
 
-            profileLevelInfoEl.textContent = `Уровень ${info.current.level} / ${PLAYER_LEVELS.length} • ${gameState.xp.toLocaleString('ru-RU')} XP`;
+            profileLevelInfoEl.textContent = `${info.current.fullName} • ${gameState.xp.toLocaleString('ru-RU')} XP`;
             profilePassiveInfoEl.textContent = `Пассивный доход: +${getPassiveRate(gameState)} монет/сек`;
             statTotalClicksEl.textContent = gameState.totalClicks.toLocaleString('ru-RU');
             statBestCpmEl.textContent = gameState.bestClicksPerMin.toLocaleString('ru-RU');
@@ -2018,15 +2151,15 @@
             const actualCoins = xpGain * COINS_PER_XP;
             if (xpGain <= 0 || gameState.score < actualCoins) return;
 
-            const prevLevel = getPlayerLevelInfo(gameState.xp).current.level;
+            const prevStepIndex = getPlayerRankInfo(gameState.xp).current.index;
             gameState.score -= actualCoins;
             gameState.xp += xpGain;
-            const newLevel = getPlayerLevelInfo(gameState.xp).current.level;
+            const newStepIndex = getPlayerRankInfo(gameState.xp).current.index;
 
             saveState(gameState);
             renderAll();
 
-            if (newLevel > prevLevel) {
+            if (newStepIndex > prevStepIndex) {
                 triggerLevelUpVisual();
                 if (tg && tg.HapticFeedback) {
                     try { tg.HapticFeedback.impactOccurred('heavy'); } catch (e) {}
@@ -2104,7 +2237,7 @@
 
             playTone('upgrade');
             saveState(gameState);
-            renderLeaderboard();
+            renderAll();
         });
 
         soundToggleBtn.addEventListener('click', () => {
