@@ -38,15 +38,15 @@
         .top-left {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
         }
         .balance-pill {
             background: #1b1b20;
             border: 1px solid #2e2e38;
             border-radius: 14px;
-            padding: 8px 13px;
-            font-size: 14px;
+            padding: 8px 12px;
+            font-size: 13px;
             font-weight: 700;
             color: #ffd700;
         }
@@ -54,25 +54,19 @@
             background: #1b1b20;
             border: 1px solid #2e2e38;
             border-radius: 14px;
-            padding: 8px 11px;
+            padding: 8px 10px;
             font-size: 12px;
             font-weight: 700;
             color: #ff9f1c;
         }
-        .prestige-pill {
-            display: none;
-            background: #241b33;
-            border: 1px solid #6b45b8;
+        .blvz-pill {
+            background: #1c1728;
+            border: 1px solid #6f47c9;
             border-radius: 14px;
             padding: 8px 10px;
             font-size: 12px;
             font-weight: 800;
-            color: #d6b8ff;
-        }
-        .prestige-pill.visible {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            color: #e0c8ff;
         }
         .sound-btn {
             background: #1b1b20;
@@ -128,7 +122,7 @@
         /* Шкала лихорадки */
         .fever-box {
             width: 100%;
-            max-width: 300px;
+            max-width: 310px;
             margin-bottom: 14px;
         }
         .fever-top {
@@ -141,6 +135,9 @@
         }
         .fever-top.active-fever {
             color: #ff4d4d;
+        }
+        .fever-top.cooldown-fever {
+            color: #8c8ca3;
         }
         .fever-track {
             width: 100%;
@@ -155,14 +152,14 @@
             width: 0%;
             background: linear-gradient(90deg, #ff9f1c, #ff4d4d);
             border-radius: 999px;
-            transition: width 0.1s linear;
+            transition: width 0.12s linear;
         }
 
         /* Монета и внешний слой ауры */
         .coin-wrap {
             position: relative;
-            width: 224px;
-            height: 224px;
+            width: 226px;
+            height: 226px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -174,7 +171,7 @@
             border-radius: 50%;
             pointer-events: none;
             z-index: 0;
-            transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
         .coin-aura-ring.aura-bronze {
             box-shadow: 0 0 24px 6px rgba(205, 127, 50, 0.45), 0 0 46px 10px rgba(160, 90, 40, 0.22);
@@ -258,7 +255,7 @@
             opacity: 0.55;
         }
 
-        /* Случайный бонус-дроп */
+        /* Подарок-дроп */
         .drop-pill {
             display: none;
             position: absolute;
@@ -501,7 +498,7 @@
         }
         .skin-modal {
             width: 100%;
-            max-width: 396px;
+            max-width: 400px;
             max-height: 88vh;
             overflow-y: auto;
             background: #18181f;
@@ -586,7 +583,7 @@
         }
         .skins-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 7px;
             margin-bottom: 14px;
         }
@@ -613,8 +610,8 @@
             opacity: 0.45;
         }
         .skin-slot img {
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 9px;
             object-fit: cover;
         }
@@ -659,6 +656,80 @@
             color: #ffd700;
             font-weight: 700;
             font-size: 11px;
+        }
+
+        /* Карточки титулов в модалке титулов */
+        .title-item-card {
+            background: #20202a;
+            border: 1px solid #323242;
+            border-radius: 14px;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .title-item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+            min-width: 0;
+        }
+        .title-cat-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .cat-epic { color: #c77dff; }
+        .cat-mythic { color: #ff595e; }
+        .cat-absolute { color: #ff2a44; }
+
+        /* Стили титулов под ником */
+        .equipped-title-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+            width: fit-content;
+        }
+        .title-style-epic {
+            color: #f3d9ff;
+            background: rgba(157, 78, 221, 0.22);
+            border: 1.5px solid #c77dff;
+            box-shadow: 0 0 12px rgba(199, 125, 255, 0.65);
+        }
+        .title-style-mythic {
+            color: #ffe0e0;
+            background: rgba(255, 45, 55, 0.22);
+            border: 1.5px solid #ff4d4d;
+            box-shadow: 0 0 14px rgba(255, 55, 55, 0.78), 0 0 24px rgba(220, 20, 40, 0.45);
+        }
+        .title-style-absolute {
+            color: #fff2f4;
+            background: linear-gradient(90deg, rgba(160, 0, 28, 0.55), rgba(255, 35, 55, 0.35));
+            border: 1.5px solid #ff243c;
+            animation: absoluteTitleFlame 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes absoluteTitleFlame {
+            0% {
+                box-shadow:
+                    0 0 10px rgba(255, 24, 48, 0.9),
+                    0 0 22px rgba(235, 0, 32, 0.72),
+                    0 -3px 12px rgba(255, 95, 0, 0.55);
+            }
+            100% {
+                box-shadow:
+                    0 0 16px rgba(255, 42, 68, 1),
+                    0 0 32px rgba(255, 10, 42, 0.92),
+                    0 -6px 18px rgba(255, 120, 0, 0.8);
+            }
         }
 
         /* Секции Dev-меню */
@@ -850,21 +921,63 @@
             transform: scale(0.94);
         }
 
+        /* Зал славы BLVZ (Кошелёк) */
+        .hall-of-fame-card {
+            width: 100%;
+            background: linear-gradient(180deg, #211834 0%, #161520 100%);
+            border: 1px solid #5b3aa8;
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .hall-aura-1 {
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.32);
+        }
+        .hall-aura-2 {
+            border-color: #c77dff;
+            box-shadow: 0 0 28px rgba(199, 125, 255, 0.55), 0 0 48px rgba(255, 215, 0, 0.22);
+        }
+        .hall-aura-3 {
+            border-color: #ffd700;
+            box-shadow: 0 0 34px rgba(255, 215, 0, 0.65), 0 0 64px rgba(255, 50, 80, 0.45);
+        }
+        .blvz-coin-img {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 24px rgba(255, 215, 0, 0.45);
+        }
+        .blvz-slot-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #9d6bff;
+            flex-shrink: 0;
+        }
+
         /* Особый тэг и свечение разработчика */
         .dev-tag {
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            margin-left: 6px;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 999px;
             font-size: 10px;
             font-weight: 900;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.4px;
             color: #fff3b0;
             background: linear-gradient(90deg, #7b2cbf, #ff2a55, #ffd700);
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.55), 0 0 18px rgba(199, 125, 255, 0.5);
-            vertical-align: middle;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.65), 0 0 20px rgba(199, 125, 255, 0.6);
+            width: fit-content;
+            margin-top: 3px;
         }
         .creator-glow-name {
             color: #fff0a8;
@@ -988,8 +1101,8 @@
             flex-shrink: 0;
         }
         .lb-avatar {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 10px;
             object-fit: cover;
             border: 1px solid #444454;
@@ -1133,7 +1246,7 @@
             padding: 5px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 3px;
+            gap: 2px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
             z-index: 100;
         }
@@ -1143,8 +1256,8 @@
             color: #9e9eb0;
             border: none;
             border-radius: 13px;
-            padding: 8px 2px;
-            font-size: 11px;
+            padding: 8px 1px;
+            font-size: 10px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
@@ -1165,7 +1278,7 @@
             display: none;
             position: absolute;
             top: 4px;
-            right: 8px;
+            right: 6px;
             width: 7px;
             height: 7px;
             border-radius: 50%;
@@ -1183,7 +1296,7 @@
         <div class="top-left">
             <div class="balance-pill">🪙 <span id="top-score">0</span></div>
             <div class="streak-pill">🔥 <span id="top-streak">0</span> дн.</div>
-            <div id="prestige-pill" class="prestige-pill">👑 P<span id="top-prestige">0</span></div>
+            <div class="blvz-pill">💎 <span id="top-blvz">0</span> BLVZ</div>
         </div>
         <button id="sound-toggle-btn" class="sound-btn" type="button" title="Звук">🔊</button>
     </div>
@@ -1196,7 +1309,7 @@
 
         <div class="fever-box">
             <div id="fever-top" class="fever-top">
-                <span id="fever-label">🔥 Шкала лихорадки</span>
+                <span id="fever-label">🔥 Лихорадка (раз в 30 мин)</span>
                 <span id="fever-value">0%</span>
             </div>
             <div class="fever-track">
@@ -1206,8 +1319,8 @@
 
         <div id="coin-wrap" class="coin-wrap">
             <div id="coin-aura-ring" class="coin-aura-ring aura-bronze"></div>
-            <button id="drop-pill" class="drop-pill" type="button">🎁 Дроп</button>
-            <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true" alt="BELEVETS COIN">
+            <button id="drop-pill" class="drop-pill" type="button">🎁 Подарок</button>
+            <img id="tap-btn" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/bronse_coin.png?raw=true" alt="BELEVETS COIN">
         </div>
 
         <div class="energy-box">
@@ -1224,7 +1337,7 @@
         <div id="level-card" class="level-card">
             <div class="level-top">
                 <button id="skin-trigger" class="skin-trigger" type="button" title="Открыть скин и таблицу рангов">
-                    <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин ранга">
+                    <img id="skin-img" class="skin-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true" alt="Скин ранга">
                     <span class="skin-tip">👆 Ранги</span>
                 </button>
                 <div class="level-info">
@@ -1252,7 +1365,7 @@
         <div class="card prestige-card">
             <div class="card-info">
                 <div id="prestige-title" class="card-name">👑 Возрождение (Престиж 0)</div>
-                <div id="prestige-desc" class="card-desc">Нужен ранг «Золото I» • Даёт +15% к доходу навсегда</div>
+                <div id="prestige-desc" class="card-desc">Сбросит баланс и бусты, но даст +15% к доходу навсегда</div>
                 <div id="prestige-meta" class="card-meta">Текущий бонус: +0%</div>
             </div>
             <button id="do-prestige-btn" class="action-btn prestige-btn" type="button" disabled>Золото I</button>
@@ -1261,7 +1374,7 @@
         <div class="card">
             <div class="card-info">
                 <div class="card-name">⚡ Сила клика</div>
-                <div id="tap-boost-desc" class="card-desc">Сейчас: +1 → след.: +2</div>
+                <div id="tap-boost-desc" class="card-desc">База: +1 → след.: +2</div>
                 <div id="tap-boost-lvl" class="card-meta">Уровень 0 / 7</div>
             </div>
             <button id="buy-tap-boost" class="action-btn" type="button">100</button>
@@ -1288,7 +1401,7 @@
         <div class="card">
             <div class="card-info">
                 <div class="card-name">🏭 Авто-ферма (пассив)</div>
-                <div id="passive-boost-desc" class="card-desc">Сейчас: +0/сек → +2/сек</div>
+                <div id="passive-boost-desc" class="card-desc">База: +0/сек → +2/сек</div>
                 <div id="passive-boost-lvl" class="card-meta">Уровень 0 / 7</div>
             </div>
             <button id="buy-passive-boost" class="action-btn" type="button">300</button>
@@ -1331,7 +1444,48 @@
         <div id="missions-list" style="width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
     </div>
 
-    <!-- Экран 4: Топ и друзья -->
+    <!-- Экран 4: Кошелёк / Зал славы BLVZ -->
+    <div id="wallet-screen" class="screen list-screen">
+        <div class="section-title">🏛️ Кошелёк • Зал славы BLVZ</div>
+
+        <div id="hall-of-fame-card" class="hall-of-fame-card hall-aura-1">
+            <img class="blvz-coin-img" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/BLVZ_coin.png?raw=true" alt="BLVZ Coin">
+            <div id="wallet-blvz-count" class="card-name" style="font-size: 18px; color: #ffd700;">Баланс: 0 BLVZ</div>
+            <div id="wallet-hall-sub" class="card-desc">Зал славы • Аура растёт с каждой монетой BLVZ</div>
+        </div>
+
+        <div id="blvz-coin-1-card" class="card">
+            <img class="blvz-slot-img" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/BLVZ_coin.png?raw=true" alt="BLVZ 1">
+            <div class="card-info">
+                <div class="card-name">💎 Монета BLVZ #1 (300 000 🪙)</div>
+                <div class="card-desc">Накопи 300 000 монет на балансе и обменяй на 1 BLVZ</div>
+                <div id="blvz-1-progress" class="card-meta">Баланс: 0 / 300 000</div>
+            </div>
+            <button id="buy-blvz-1-btn" class="action-btn" type="button" disabled>300K → 1 BLVZ</button>
+        </div>
+
+        <div id="blvz-coin-2-card" class="card">
+            <img class="blvz-slot-img" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/BLVZ_coin.png?raw=true" alt="BLVZ 2">
+            <div class="card-info">
+                <div class="card-name">💎 Монета BLVZ #2 (Доминатор III)</div>
+                <div class="card-desc">Достигни ранга «Доминатор III» и забери монету</div>
+                <div id="blvz-2-status" class="card-meta">Требуется: Доминатор III</div>
+            </div>
+            <button id="claim-blvz-2-btn" class="action-btn" type="button" disabled>Забрать</button>
+        </div>
+
+        <div class="card">
+            <img class="blvz-slot-img" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/BLVZ_coin.png?raw=true" alt="BLVZ Bonus">
+            <div class="card-info">
+                <div class="card-name">🔥 Бонусные уровни (после Гранд-доминатор V)</div>
+                <div id="blvz-bonus-desc" class="card-desc">После «Гранд-доминатор V» каждый бонусный уровень даёт +1 BLVZ</div>
+                <div id="blvz-bonus-meta" class="card-meta">Бонусный уровень: 0 • Доступно к получению: 0</div>
+            </div>
+            <button id="claim-blvz-bonus-btn" class="action-btn" type="button" disabled>+0 BLVZ</button>
+        </div>
+    </div>
+
+    <!-- Экран 5: Топ и друзья -->
     <div id="leaderboard-screen" class="screen list-screen">
         <div class="section-title">Таблица лидеров и друзья</div>
 
@@ -1357,17 +1511,22 @@
         <div id="leaderboard-list" style="width: 100%; display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
 
-    <!-- Экран 5: Профиль -->
+    <!-- Экран 6: Профиль -->
     <div id="profile-screen" class="screen list-screen">
         <div id="profile-title-trigger" class="section-title">Профиль игрока</div>
 
         <div class="card">
             <div class="card-info">
                 <div id="profile-name" class="card-name">Игрок BELEVETS COIN</div>
+                <div id="profile-dev-tag-slot"></div>
+                <div id="profile-title-badge-slot"></div>
                 <div id="profile-level-info" class="card-desc">Бронза I • 0 XP</div>
                 <div id="profile-passive-info" class="card-meta">Пассивный доход: +0 монет/сек</div>
             </div>
-            <button id="profile-open-skin-btn" class="action-btn" type="button">Ранги</button>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <button id="profile-open-skin-btn" class="action-btn" type="button">Ранги</button>
+                <button id="profile-open-titles-btn" class="action-btn prestige-btn" type="button">Титулы</button>
+            </div>
         </div>
 
         <div class="stats-grid">
@@ -1406,14 +1565,25 @@
                 <button id="close-skin-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
             </div>
             <div class="modal-showcase">
-                <img id="modal-skin-preview" class="modal-skin-preview" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true" alt="Скин ранга">
+                <img id="modal-skin-preview" class="modal-skin-preview" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true" alt="Скин ранга">
                 <div id="modal-skin-level" class="modal-skin-level">Бронза I</div>
                 <div id="modal-skin-xp" class="modal-skin-xp">0 / 100 XP до следующей ступени</div>
             </div>
-            <div class="skins-grid-title">Скины по этапам рангов</div>
+            <div class="skins-grid-title">6 скинов персонажа</div>
             <div id="skins-grid" class="skins-grid"></div>
             <div class="skins-grid-title">Все 10 рангов (по 5 ступеней в каждом)</div>
             <div id="ranks-ladder" class="ranks-ladder"></div>
+        </div>
+    </div>
+
+    <!-- Отдельное меню титулов -->
+    <div id="titles-modal-backdrop" class="skin-modal-backdrop" aria-hidden="true">
+        <div class="skin-modal" role="dialog" aria-modal="true" aria-labelledby="titles-modal-title">
+            <div class="modal-header">
+                <div id="titles-modal-title" class="modal-title">🏅 Титулы игрока</div>
+                <button id="close-titles-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <div id="titles-list-container"></div>
         </div>
     </div>
 
@@ -1456,44 +1626,42 @@
                     </select>
                     <button id="dev-apply-rank-btn" class="action-btn dev-btn" type="button">Поставить</button>
                 </div>
+                <div class="dev-actions-grid">
+                    <button id="dev-add-bonus-lvl-btn" class="dev-mini-btn" type="button">✨ +1 Бонус-уровень (после ГД V)</button>
+                    <button id="dev-add-blvz-btn" class="dev-mini-btn" type="button">💎 +1 BLVZ в кошелёк</button>
+                </div>
             </div>
 
             <div class="dev-section">
-                <div class="dev-section-title">🪙 Золото (баланс монет)</div>
+                <div class="dev-section-title">🏅 Выбор / выдача титулов</div>
                 <div class="dev-row">
-                    <input id="dev-coins-input" class="dev-input" type="number" min="0" placeholder="Введи точный баланс">
+                    <select id="dev-title-select" class="dev-select"></select>
+                    <button id="dev-grant-equip-title-btn" class="action-btn dev-btn" type="button">Выдать и надеть</button>
+                </div>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">🪙 Золото и Опыт (XP)</div>
+                <div class="dev-row">
+                    <input id="dev-coins-input" class="dev-input" type="number" min="0" placeholder="Баланс монет">
                     <button id="dev-set-coins-btn" class="action-btn dev-btn" type="button">Задать</button>
                 </div>
                 <div class="dev-quick-grid">
                     <button id="dev-add-10k" class="dev-mini-btn" type="button">+10K</button>
+                    <button id="dev-add-300k" class="dev-mini-btn" type="button">+300K</button>
                     <button id="dev-add-1m" class="dev-mini-btn" type="button">+1M</button>
-                    <button id="dev-add-100m" class="dev-mini-btn" type="button">+100M</button>
                     <button id="dev-zero-coins" class="dev-mini-btn" type="button">0 🪙</button>
                 </div>
-            </div>
-
-            <div class="dev-section">
-                <div class="dev-section-title">⚡ Опыт (XP) и Престиж</div>
                 <div class="dev-row">
-                    <input id="dev-xp-input" class="dev-input" type="number" min="0" placeholder="Введи точный XP">
-                    <button id="dev-set-xp-btn" class="action-btn dev-btn" type="button">Задать</button>
-                </div>
-                <div class="dev-quick-grid">
-                    <button id="dev-add-xp-1k" class="dev-mini-btn" type="button">+1K XP</button>
-                    <button id="dev-add-xp-50k" class="dev-mini-btn" type="button">+50K XP</button>
-                    <button id="dev-add-xp-500k" class="dev-mini-btn" type="button">+500K XP</button>
-                    <button id="dev-zero-xp" class="dev-mini-btn" type="button">0 XP</button>
-                </div>
-                <div class="dev-actions-grid">
-                    <button id="dev-add-prestige-btn" class="dev-mini-btn" type="button">👑 +1 Престиж</button>
-                    <button id="dev-spawn-drop-btn" class="dev-mini-btn" type="button">🎁 Спавн дропа</button>
+                    <input id="dev-xp-input" class="dev-input" type="number" min="0" placeholder="Опыт XP">
+                    <button id="dev-set-xp-btn" class="action-btn dev-btn" type="button">Задать XP</button>
                 </div>
             </div>
 
             <div class="dev-section">
-                <div class="dev-section-title">🧪 Тестовые режимы</div>
+                <div class="dev-section-title">🧪 Тестовые режимы и таймеры</div>
                 <div class="dev-toggle-row">
-                    <span>⚡ Бесконечная энергия (0 расход)</span>
+                    <span>⚡ Бесконечная энергия</span>
                     <button id="dev-inf-energy-btn" class="dev-toggle-btn" type="button">ВЫКЛ</button>
                 </div>
                 <div class="dev-toggle-row">
@@ -1501,16 +1669,16 @@
                     <button id="dev-fast-time-btn" class="dev-toggle-btn" type="button">ВЫКЛ</button>
                 </div>
                 <div class="dev-actions-grid">
+                    <button id="dev-reset-fever-btn" class="dev-mini-btn" type="button">🔥 Сброс КД лихорадки</button>
+                    <button id="dev-spawn-drop-btn" class="dev-mini-btn" type="button">🎁 Спавн подарка</button>
                     <button id="dev-max-boosts-btn" class="dev-mini-btn" type="button">🚀 Все бусты 7/7</button>
                     <button id="dev-full-energy-btn" class="dev-mini-btn" type="button">🔋 Полная энергия</button>
-                    <button id="dev-reset-daily-btn" class="dev-mini-btn" type="button">📅 Новый день стрика</button>
-                    <button id="dev-reset-missions-btn" class="dev-mini-btn" type="button">🎯 Сброс миссий</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Нижняя навигация -->
+    <!-- Нижняя навигация (5 кнопок) -->
     <nav class="bottom-nav">
         <button id="nav-game" class="nav-btn active" type="button">
             <span class="nav-icon">🪙</span>
@@ -1525,13 +1693,13 @@
             <span class="nav-icon">🎯</span>
             <span>Миссии</span>
         </button>
+        <button id="nav-wallet" class="nav-btn" type="button">
+            <span class="nav-icon">💼</span>
+            <span>Кош.</span>
+        </button>
         <button id="nav-leaderboard" class="nav-btn" type="button">
             <span class="nav-icon">🏆</span>
             <span>Топ</span>
-        </button>
-        <button id="nav-profile" class="nav-btn" type="button">
-            <span class="nav-icon">👤</span>
-            <span>Профиль</span>
         </button>
     </nav>
 
@@ -1544,11 +1712,10 @@
             } catch (e) {}
         }
 
-        const STORAGE_KEY = 'belevets_coin_state_v13';
-        const LEGACY_KEYS = ['belevets_coin_state_v12', 'belevets_coin_state_v11', 'belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
+        const STORAGE_KEY = 'belevets_coin_state_v14';
+        const LEGACY_KEYS = ['belevets_coin_state_v13', 'belevets_coin_state_v12', 'belevets_coin_state_v11', 'belevets_coin_state_v10', 'belevets_coin_state_v9', 'belevets_coin_state_v8', 'belevets_coin_state_v7', 'belevets_coin_state_v6', 'belevets_coin_state_v5', 'belevets_coin_state_v4', 'belevets_coin_state_v3', 'belevets_coin_state_v2', 'belevets_coin_state_v1'];
         const LEGACY_SCORE_KEY = 'belevets_coin_score';
 
-        // Секретный ключ для входа в Dev-меню по скрытой комбинации
         const DEV_PASSCODE = 'BELEVETS_DEV';
         const CREATOR_HANDLES = ['malvazevskiy', 'malvazevskiyrabotaet'];
 
@@ -1557,27 +1724,60 @@
         const MAX_BOOST_LEVEL = 7;
         const COINS_PER_XP = 10;
         const MAX_OFFLINE_PASSIVE_SECONDS = 6 * 3600;
-        const PRESTIGE_BONUS_PER_LEVEL = 15; // +15% к доходу за каждый престиж
+        const PRESTIGE_BONUS_PER_LEVEL = 15;
+        const FEVER_DURATION_MS = 10000;
+        const FEVER_COOLDOWN_MS = 30 * 60 * 1000; // раз в полчаса
+        const DROP_INTERVAL_MS = 5 * 60 * 1000;  // подарок раз в 5 минут
+        const BLVZ_1_COST = 300000;
         const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
 
-        const SKIN_URLS = {
-            tier1: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level1.png?raw=true',
-            tier2: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level2.png?raw=true',
-            tier3: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level3.png?raw=true',
-            tier4: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/level4.png?raw=true'
+        const COIN_URLS = {
+            bronze:         'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/bronse_coin.png?raw=true',
+            gold:           'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/Gemini_Generated_Image_duqjweduqjweduqj.png?raw=true',
+            elite:          'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/elite_coin.png?raw=true',
+            grandmaster:    'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/grandmaster_coin.png?raw=true',
+            granddominator: 'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/granddominator_coin.png?raw=true'
         };
 
+        const SKIN_URLS = [
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true',
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/second_skin.jpeg?raw=true',
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/trethee_scin.jpeg?raw=true',
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/four_skin.jpeg?raw=true',
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/five_skin.jpeg?raw=true',
+            'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/six_skin.jpeg?raw=true'
+        ];
+
+        // Монета меняется через каждый второй ранг (0-1 бронза, 2-3 золото, 4-5 элита, 6-7 грандмастер, 8-9 гранд-доминатор)
+        function getCoinUrlByTierIndex(tierIndex) {
+            if (tierIndex <= 1) return COIN_URLS.bronze;
+            if (tierIndex <= 3) return COIN_URLS.gold;
+            if (tierIndex <= 5) return COIN_URLS.elite;
+            if (tierIndex <= 7) return COIN_URLS.grandmaster;
+            return COIN_URLS.granddominator;
+        }
+
+        // 6 скинов распределены по прогрессу рангов/ступеней
+        function getSkinUrlByStepIndex(stepIndex) {
+            if (stepIndex < 6) return SKIN_URLS[0];
+            if (stepIndex < 13) return SKIN_URLS[1];
+            if (stepIndex < 21) return SKIN_URLS[2];
+            if (stepIndex < 30) return SKIN_URLS[3];
+            if (stepIndex < 40) return SKIN_URLS[4];
+            return SKIN_URLS[5];
+        }
+
         const RANK_TIERS = [
-            { id: 'bronze',         name: 'Бронза',         auraClass: 'aura-bronze',         stepXp: 100,    skin: SKIN_URLS.tier1 },
-            { id: 'silver',         name: 'Серебро',        auraClass: 'aura-silver',         stepXp: 250,    skin: SKIN_URLS.tier1 },
-            { id: 'gold',           name: 'Золото',         auraClass: 'aura-gold',           stepXp: 600,    skin: SKIN_URLS.tier2 },
-            { id: 'platinum',       name: 'Платина',        auraClass: 'aura-platinum',       stepXp: 1400,   skin: SKIN_URLS.tier2 },
-            { id: 'diamond',        name: 'Алмаз',          auraClass: 'aura-diamond',        stepXp: 3000,   skin: SKIN_URLS.tier3 },
-            { id: 'elite',          name: 'Элита',          auraClass: 'aura-elite',          stepXp: 6500,   skin: SKIN_URLS.tier3 },
-            { id: 'master',         name: 'Мастер',         auraClass: 'aura-master',         stepXp: 14000,  skin: SKIN_URLS.tier4 },
-            { id: 'grandmaster',    name: 'Грандмастер',    auraClass: 'aura-grandmaster',    stepXp: 30000,  skin: SKIN_URLS.tier4 },
-            { id: 'dominator',      name: 'Доминатор',      auraClass: 'aura-dominator',      stepXp: 65000,  skin: SKIN_URLS.tier4 },
-            { id: 'granddominator', name: 'Гранд-доминатор', auraClass: 'aura-granddominator', stepXp: 140000, skin: SKIN_URLS.tier4 }
+            { id: 'bronze',         name: 'Бронза',         auraClass: 'aura-bronze',         stepXp: 100 },
+            { id: 'silver',         name: 'Серебро',        auraClass: 'aura-silver',         stepXp: 250 },
+            { id: 'gold',           name: 'Золото',         auraClass: 'aura-gold',           stepXp: 600 },
+            { id: 'platinum',       name: 'Платина',        auraClass: 'aura-platinum',       stepXp: 1400 },
+            { id: 'diamond',        name: 'Алмаз',          auraClass: 'aura-diamond',        stepXp: 3000 },
+            { id: 'elite',          name: 'Элита',          auraClass: 'aura-elite',          stepXp: 6500 },
+            { id: 'master',         name: 'Мастер',         auraClass: 'aura-master',         stepXp: 14000 },
+            { id: 'grandmaster',    name: 'Грандмастер',    auraClass: 'aura-grandmaster',    stepXp: 30000 },
+            { id: 'dominator',      name: 'Доминатор',      auraClass: 'aura-dominator',      stepXp: 65000 },
+            { id: 'granddominator', name: 'Гранд-доминатор', auraClass: 'aura-granddominator', stepXp: 140000 }
         ];
 
         function buildRankSteps() {
@@ -1588,8 +1788,9 @@
                 const startXp = cumulativeXp;
                 for (let stepIdx = 0; stepIdx < 5; stepIdx++) {
                     const roman = ROMAN_STEPS[stepIdx];
+                    const absStepIdx = steps.length;
                     steps.push({
-                        index: steps.length,
+                        index: absStepIdx,
                         tierIndex: tierIdx,
                         tierId: tier.id,
                         tierName: tier.name,
@@ -1599,7 +1800,8 @@
                         fullName: `${tier.name} ${roman}`,
                         minXp: cumulativeXp,
                         stepXp: tier.stepXp,
-                        skin: tier.skin
+                        coin: getCoinUrlByTierIndex(tierIdx),
+                        skin: getSkinUrlByStepIndex(absStepIdx)
                     });
                     cumulativeXp += tier.stepXp;
                 }
@@ -1611,6 +1813,56 @@
         }
 
         const RANK_STEPS = buildRankSteps();
+        const DOMINATOR_3_STEP = RANK_STEPS[8 * 5 + 2]; // Доминатор III
+        const GRAND_DOMINATOR_5_STEP = RANK_STEPS[RANK_STEPS.length - 1]; // Гранд-доминатор V
+
+        const TITLES_CONFIG = [
+            {
+                id: 'richss',
+                name: 'richss',
+                category: 'epic',
+                catLabel: 'Эпический (фиолетовый)',
+                styleClass: 'title-style-epic',
+                reqText: 'Баланс >= 100 000 монет',
+                isUnlocked: (state) => (state.score || 0) >= 100000
+            },
+            {
+                id: 'hype',
+                name: 'hype',
+                category: 'epic',
+                catLabel: 'Эпический (фиолетовый)',
+                styleClass: 'title-style-epic',
+                reqText: 'От ранга Платина + за 30 мин активной игры апнуть >= 3 ступеней',
+                isUnlocked: (state, rankInfo) => rankInfo.current.tierIndex >= 3 && (state.hype30mStepGain || 0) >= 3
+            },
+            {
+                id: 'fame',
+                name: 'fame',
+                category: 'mythic',
+                catLabel: 'Мифический (красный)',
+                styleClass: 'title-style-mythic',
+                reqText: 'От ранга Алмаз: за 60 мин апнуть >= 2 рангов или достичь Доминатора',
+                isUnlocked: (state, rankInfo) => rankInfo.current.tierIndex >= 4 && (rankInfo.current.tierIndex >= 8 || (state.fame60mTierGain || 0) >= 2)
+            },
+            {
+                id: 'kileRR',
+                name: 'kileRR',
+                category: 'mythic',
+                catLabel: 'Мифический (красный)',
+                styleClass: 'title-style-mythic',
+                reqText: 'От ранга Алмаз + баланс >= 400 000 монет',
+                isUnlocked: (state, rankInfo) => rankInfo.current.tierIndex >= 4 && (state.score || 0) >= 400000
+            },
+            {
+                id: 'ABSOLUTELY',
+                name: 'ABSOLUTELY',
+                category: 'absolute',
+                catLabel: 'Абсолютный (алый огонь)',
+                styleClass: 'title-style-absolute',
+                reqText: 'Баланс >= 1 000 000 монет и ранг не ниже Доминатор',
+                isUnlocked: (state, rankInfo) => (state.score || 0) >= 1000000 && rankInfo.current.tierIndex >= 8
+            }
+        ];
 
         const TAP_LEVELS = [
             { power: 1,   cost: 100 },
@@ -1683,8 +1935,7 @@
         const scoreEl = document.getElementById('score');
         const topScoreEl = document.getElementById('top-score');
         const topStreakEl = document.getElementById('top-streak');
-        const prestigePillEl = document.getElementById('prestige-pill');
-        const topPrestigeEl = document.getElementById('top-prestige');
+        const topBlvzEl = document.getElementById('top-blvz');
         const soundToggleBtn = document.getElementById('sound-toggle-btn');
         const tapStatsEl = document.getElementById('tap-stats');
         const feverTopEl = document.getElementById('fever-top');
@@ -1717,6 +1968,10 @@
         const skinsGridEl = document.getElementById('skins-grid');
         const ranksLadderEl = document.getElementById('ranks-ladder');
 
+        const titlesModalBackdropEl = document.getElementById('titles-modal-backdrop');
+        const closeTitlesModalBtn = document.getElementById('close-titles-modal');
+        const titlesListContainerEl = document.getElementById('titles-list-container');
+
         const devAuthBackdropEl = document.getElementById('dev-auth-backdrop');
         const closeDevAuthBtn = document.getElementById('close-dev-auth');
         const devPasscodeInput = document.getElementById('dev-passcode-input');
@@ -1728,39 +1983,51 @@
         const devRankTierSelect = document.getElementById('dev-rank-tier-select');
         const devRankStepSelect = document.getElementById('dev-rank-step-select');
         const devApplyRankBtn = document.getElementById('dev-apply-rank-btn');
+        const devAddBonusLvlBtn = document.getElementById('dev-add-bonus-lvl-btn');
+        const devAddBlvzBtn = document.getElementById('dev-add-blvz-btn');
+        const devTitleSelect = document.getElementById('dev-title-select');
+        const devGrantEquipTitleBtn = document.getElementById('dev-grant-equip-title-btn');
         const devCoinsInput = document.getElementById('dev-coins-input');
         const devSetCoinsBtn = document.getElementById('dev-set-coins-btn');
         const devAdd10kBtn = document.getElementById('dev-add-10k');
+        const devAdd300kBtn = document.getElementById('dev-add-300k');
         const devAdd1mBtn = document.getElementById('dev-add-1m');
-        const devAdd100mBtn = document.getElementById('dev-add-100m');
         const devZeroCoinsBtn = document.getElementById('dev-zero-coins');
         const devXpInput = document.getElementById('dev-xp-input');
         const devSetXpBtn = document.getElementById('dev-set-xp-btn');
-        const devAddXp1kBtn = document.getElementById('dev-add-xp-1k');
-        const devAddXp50kBtn = document.getElementById('dev-add-xp-50k');
-        const devAddXp500kBtn = document.getElementById('dev-add-xp-500k');
-        const devZeroXpBtn = document.getElementById('dev-zero-xp');
-        const devAddPrestigeBtn = document.getElementById('dev-add-prestige-btn');
+        const devResetFeverBtn = document.getElementById('dev-reset-fever-btn');
         const devSpawnDropBtn = document.getElementById('dev-spawn-drop-btn');
         const devInfEnergyBtn = document.getElementById('dev-inf-energy-btn');
         const devFastTimeBtn = document.getElementById('dev-fast-time-btn');
         const devMaxBoostsBtn = document.getElementById('dev-max-boosts-btn');
         const devFullEnergyBtn = document.getElementById('dev-full-energy-btn');
-        const devResetDailyBtn = document.getElementById('dev-reset-daily-btn');
-        const devResetMissionsBtn = document.getElementById('dev-reset-missions-btn');
 
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
         const navMissionsBtn = document.getElementById('nav-missions');
+        const navWalletBtn = document.getElementById('nav-wallet');
         const navLeaderboardBtn = document.getElementById('nav-leaderboard');
-        const navProfileBtn = document.getElementById('nav-profile');
         const missionsBadgeEl = document.getElementById('missions-badge');
 
         const gameScreenEl = document.getElementById('game-screen');
         const boostsScreenEl = document.getElementById('boosts-screen');
         const missionsScreenEl = document.getElementById('missions-screen');
+        const walletScreenEl = document.getElementById('wallet-screen');
         const leaderboardScreenEl = document.getElementById('leaderboard-screen');
         const profileScreenEl = document.getElementById('profile-screen');
+
+        const hallOfFameCardEl = document.getElementById('hall-of-fame-card');
+        const walletBlvzCountEl = document.getElementById('wallet-blvz-count');
+        const walletHallSubEl = document.getElementById('wallet-hall-sub');
+        const blvzCoin1CardEl = document.getElementById('blvz-coin-1-card');
+        const blvz1ProgressEl = document.getElementById('blvz-1-progress');
+        const buyBlvz1Btn = document.getElementById('buy-blvz-1-btn');
+        const blvzCoin2CardEl = document.getElementById('blvz-coin-2-card');
+        const blvz2StatusEl = document.getElementById('blvz-2-status');
+        const claimBlvz2Btn = document.getElementById('claim-blvz-2-btn');
+        const blvzBonusDescEl = document.getElementById('blvz-bonus-desc');
+        const blvzBonusMetaEl = document.getElementById('blvz-bonus-meta');
+        const claimBlvzBonusBtn = document.getElementById('claim-blvz-bonus-btn');
 
         const prestigeTitleEl = document.getElementById('prestige-title');
         const prestigeDescEl = document.getElementById('prestige-desc');
@@ -1808,9 +2075,12 @@
 
         const profileTitleTriggerEl = document.getElementById('profile-title-trigger');
         const profileNameEl = document.getElementById('profile-name');
+        const profileDevTagSlotEl = document.getElementById('profile-dev-tag-slot');
+        const profileTitleBadgeSlotEl = document.getElementById('profile-title-badge-slot');
         const profileLevelInfoEl = document.getElementById('profile-level-info');
         const profilePassiveInfoEl = document.getElementById('profile-passive-info');
         const profileOpenSkinBtn = document.getElementById('profile-open-skin-btn');
+        const profileOpenTitlesBtn = document.getElementById('profile-open-titles-btn');
         const statTotalClicksEl = document.getElementById('stat-total-clicks');
         const statBestCpmEl = document.getElementById('stat-best-cpm');
         const statEnergySpentEl = document.getElementById('stat-energy-spent');
@@ -1878,12 +2148,12 @@
 
         let recentClickTimestamps = [];
         let modalCloseTimeout = null;
+        let titlesModalCloseTimeout = null;
         let devModalCloseTimeout = null;
         let devUnlockedSession = false;
         let titleTapCount = 0;
         let titleTapTimer = null;
 
-        // Состояние лихорадки и случайного дропа
         let feverCharge = 0; // 0..100
         let feverEndsAt = 0;
         let activeDropReward = 0;
@@ -1891,6 +2161,10 @@
 
         function isFeverActive() {
             return Date.now() < feverEndsAt;
+        }
+
+        function isFeverOnCooldown(state) {
+            return !isFeverActive() && Date.now() < (state.feverCooldownUntil || 0);
         }
 
         function getRecentClicksCount() {
@@ -2131,11 +2405,27 @@
         }
 
         function createDefaultState() {
+            const now = Date.now();
             return {
                 rev: 1,
                 score: 0,
                 xp: 0,
                 prestigeLvl: 0,
+                blvzCoins: 0,
+                blvz1Bought: false,
+                blvz2Claimed: false,
+                bonusLevelsEarned: 0,
+                blvzBonusClaimed: 0,
+                unlockedTitles: {},
+                equippedTitle: '',
+                hypeWindowStart: now,
+                hypeStartStep: 0,
+                hype30mStepGain: 0,
+                fameWindowStart: now,
+                fameStartTier: 0,
+                fame60mTierGain: 0,
+                feverCooldownUntil: 0,
+                nextDropAt: now + DROP_INTERVAL_MS,
                 energy: ENERGY_CAP_LEVELS[0].cap,
                 tapLvl: 0,
                 capLvl: 0,
@@ -2153,7 +2443,7 @@
                 devInfiniteEnergy: false,
                 devFastTime: false,
                 soundEnabled: true,
-                lastUpdated: Date.now()
+                lastUpdated: now
             };
         }
 
@@ -2164,6 +2454,46 @@
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
             const uname = String(tgUser && tgUser.username ? tgUser.username : '').toLowerCase();
             return CREATOR_HANDLES.includes(uname);
+        }
+
+        function updateTitleActivityWindows(state) {
+            const now = Date.now();
+            const info = getPlayerRankInfo(state.xp);
+            const curStep = info.current.index;
+            const curTier = info.current.tierIndex;
+
+            if (!state.hypeWindowStart || now - state.hypeWindowStart > 30 * 60 * 1000) {
+                state.hypeWindowStart = now;
+                state.hypeStartStep = curStep;
+            }
+            const stepGain = Math.max(0, curStep - (state.hypeStartStep || 0));
+            if (stepGain > (state.hype30mStepGain || 0)) {
+                state.hype30mStepGain = stepGain;
+            }
+
+            if (!state.fameWindowStart || now - state.fameWindowStart > 60 * 60 * 1000) {
+                state.fameWindowStart = now;
+                state.fameStartTier = curTier;
+            }
+            const tierGain = Math.max(0, curTier - (state.fameStartTier || 0));
+            if (tierGain > (state.fame60mTierGain || 0)) {
+                state.fame60mTierGain = tierGain;
+            }
+
+            if (!state.unlockedTitles || typeof state.unlockedTitles !== 'object') {
+                state.unlockedTitles = {};
+            }
+
+            for (const t of TITLES_CONFIG) {
+                if (t.isUnlocked(state, info)) {
+                    state.unlockedTitles[t.id] = true;
+                }
+            }
+        }
+
+        function getEquippedTitleObj(state) {
+            if (!state.equippedTitle) return null;
+            return TITLES_CONFIG.find((t) => t.id === state.equippedTitle) || null;
         }
 
         function getMaxEnergy(state) {
@@ -2219,12 +2549,28 @@
                 const critLvl = clampLevel(parsed.critLvl);
                 const xpBoostLvl = clampLevel(parsed.xpBoostLvl);
                 const maxCap = ENERGY_CAP_LEVELS[capLvl].cap;
+                const now = Date.now();
 
                 return {
                     rev: Math.max(1, parseNonNegInt(parsed.rev, 1)),
                     score: parseNonNegInt(parsed.score, 0),
                     xp: parseNonNegInt(parsed.xp, 0),
                     prestigeLvl: parseNonNegInt(parsed.prestigeLvl, 0),
+                    blvzCoins: parseNonNegInt(parsed.blvzCoins, 0),
+                    blvz1Bought: !!parsed.blvz1Bought,
+                    blvz2Claimed: !!parsed.blvz2Claimed,
+                    bonusLevelsEarned: parseNonNegInt(parsed.bonusLevelsEarned, 0),
+                    blvzBonusClaimed: parseNonNegInt(parsed.blvzBonusClaimed, 0),
+                    unlockedTitles: parsed.unlockedTitles && typeof parsed.unlockedTitles === 'object' ? parsed.unlockedTitles : {},
+                    equippedTitle: typeof parsed.equippedTitle === 'string' ? parsed.equippedTitle : '',
+                    hypeWindowStart: parseNonNegInt(parsed.hypeWindowStart, now),
+                    hypeStartStep: parseNonNegInt(parsed.hypeStartStep, 0),
+                    hype30mStepGain: parseNonNegInt(parsed.hype30mStepGain, 0),
+                    fameWindowStart: parseNonNegInt(parsed.fameWindowStart, now),
+                    fameStartTier: parseNonNegInt(parsed.fameStartTier, 0),
+                    fame60mTierGain: parseNonNegInt(parsed.fame60mTierGain, 0),
+                    feverCooldownUntil: parseNonNegInt(parsed.feverCooldownUntil, 0),
+                    nextDropAt: parseNonNegInt(parsed.nextDropAt, now + DROP_INTERVAL_MS),
                     energy: Math.min(maxCap, parseNonNegInt(parsed.energy, maxCap)),
                     tapLvl,
                     capLvl,
@@ -2242,7 +2588,7 @@
                     devInfiniteEnergy: !!parsed.devInfiniteEnergy,
                     devFastTime: !!parsed.devFastTime,
                     soundEnabled: parsed.soundEnabled !== false,
-                    lastUpdated: parseNonNegInt(parsed.lastUpdated, Date.now())
+                    lastUpdated: parseNonNegInt(parsed.lastUpdated, now)
                 };
             } catch (e) {
                 return null;
@@ -2275,6 +2621,7 @@
         const hasCloud = !!(tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function');
 
         function persistState(state, bumpRev = true) {
+            updateTitleActivityWindows(state);
             if (bumpRev) {
                 state.rev = Math.max(1, parseNonNegInt(state.rev, 1)) + 1;
             }
@@ -2355,13 +2702,15 @@
             coinAuraRingEl.classList.add(auraClass || 'aura-bronze');
         }
 
-        function spawnDropIfPossible(force = false) {
+        function triggerGiftDrop(force = false) {
             if (activeDropReward > 0 && Date.now() < dropExpiresAt) return;
-            if (!force && Math.random() > 0.22) return;
+            const now = Date.now();
+            if (!force && now < (gameState.nextDropAt || 0)) return;
 
-            const baseReward = Math.max(150, getTapPower(gameState) * 25 + getPassiveRate(gameState) * 15);
+            const baseReward = Math.max(350, getTapPower(gameState) * 35 + getPassiveRate(gameState) * 30);
             activeDropReward = Math.round(baseReward);
-            dropExpiresAt = Date.now() + 8000;
+            dropExpiresAt = now + 12000;
+            gameState.nextDropAt = now + DROP_INTERVAL_MS;
             dropPillEl.textContent = `🎁 +${activeDropReward.toLocaleString('ru-RU')}`;
             dropPillEl.classList.add('visible');
         }
@@ -2377,10 +2726,7 @@
         function updateBadgeOnly() {
             const daily = getDailyStatus(gameState);
             topStreakEl.textContent = daily.effectiveStreak;
-
-            const p = parseNonNegInt(gameState.prestigeLvl, 0);
-            topPrestigeEl.textContent = p;
-            prestigePillEl.classList.toggle('visible', p > 0);
+            topBlvzEl.textContent = parseNonNegInt(gameState.blvzCoins, 0).toLocaleString('ru-RU');
 
             let ready = daily.canClaim;
             if (!ready) {
@@ -2413,9 +2759,13 @@
             return `${xpVal} XP`;
         }
 
-        function populateDevRankSelects() {
+        function populateDevSelects() {
             devRankTierSelect.innerHTML = RANK_TIERS.map((tier, idx) => (
                 `<option value="${idx}">${idx + 1}. ${tier.name}</option>`
+            )).join('');
+
+            devTitleSelect.innerHTML = TITLES_CONFIG.map((t) => (
+                `<option value="${t.id}">${t.name} (${t.catLabel.split(' ')[0]})</option>`
             )).join('');
         }
 
@@ -2423,6 +2773,9 @@
             const info = getPlayerRankInfo(gameState.xp);
             devRankTierSelect.value = String(info.current.tierIndex);
             devRankStepSelect.value = String(info.current.stepNumber - 1);
+            if (gameState.equippedTitle) {
+                devTitleSelect.value = gameState.equippedTitle;
+            }
             devCoinsInput.value = gameState.score;
             devXpInput.value = gameState.xp;
 
@@ -2488,6 +2841,90 @@
             }
         }
 
+        function openTitlesModal() {
+            if (titlesModalCloseTimeout) {
+                clearTimeout(titlesModalCloseTimeout);
+                titlesModalCloseTimeout = null;
+            }
+            renderTitlesModal();
+            titlesModalBackdropEl.style.display = 'flex';
+            titlesModalBackdropEl.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => {
+                titlesModalBackdropEl.classList.add('open');
+            });
+        }
+
+        function closeTitlesModal() {
+            titlesModalBackdropEl.classList.remove('open');
+            titlesModalBackdropEl.setAttribute('aria-hidden', 'true');
+            titlesModalCloseTimeout = setTimeout(() => {
+                if (!titlesModalBackdropEl.classList.contains('open')) {
+                    titlesModalBackdropEl.style.display = 'none';
+                }
+            }, 220);
+        }
+
+        function renderTitlesModal() {
+            updateTitleActivityWindows(gameState);
+            const info = getPlayerRankInfo(gameState.xp);
+
+            titlesListContainerEl.innerHTML = '';
+            for (const t of TITLES_CONFIG) {
+                const unlocked = !!(gameState.unlockedTitles && gameState.unlockedTitles[t.id]) || t.isUnlocked(gameState, info);
+                const equipped = gameState.equippedTitle === t.id;
+
+                const card = document.createElement('div');
+                card.className = 'title-item-card';
+
+                const catClass = t.category === 'epic'
+                    ? 'cat-epic'
+                    : (t.category === 'mythic' ? 'cat-mythic' : 'cat-absolute');
+
+                const badgeStyleClass = t.category === 'epic'
+                    ? 'title-style-epic'
+                    : (t.category === 'mythic' ? 'title-style-mythic' : 'title-style-absolute');
+
+                const infoBox = document.createElement('div');
+                infoBox.className = 'title-item-info';
+                infoBox.innerHTML = `
+                    <div class="title-cat-label ${catClass}">${t.catLabel}</div>
+                    <div><span class="equipped-title-badge ${badgeStyleClass}">${t.name}</span></div>
+                    <div class="card-desc">${t.reqText}</div>
+                `;
+
+                const actionBtn = document.createElement('button');
+                actionBtn.type = 'button';
+                actionBtn.className = 'action-btn';
+
+                if (!unlocked) {
+                    actionBtn.textContent = '🔒 Закрыто';
+                    actionBtn.disabled = true;
+                } else if (equipped) {
+                    actionBtn.textContent = 'Снять';
+                    actionBtn.classList.add('claimed');
+                    actionBtn.addEventListener('click', () => {
+                        gameState.equippedTitle = '';
+                        persistState(gameState);
+                        renderAll();
+                        renderTitlesModal();
+                    });
+                } else {
+                    actionBtn.textContent = 'Надеть';
+                    actionBtn.addEventListener('click', () => {
+                        gameState.equippedTitle = t.id;
+                        playTone('upgrade');
+                        persistState(gameState);
+                        renderAll();
+                        renderTitlesModal();
+                    });
+                }
+
+                card.appendChild(infoBox);
+                card.appendChild(actionBtn);
+                titlesListContainerEl.appendChild(card);
+            }
+        }
+
         function renderSkinModal() {
             const info = getPlayerRankInfo(gameState.xp);
             if (modalSkinPreviewEl.getAttribute('src') !== info.current.skin) {
@@ -2502,14 +2939,17 @@
             }
 
             const skinCards = [
-                { label: 'Скин I', sub: 'Бронза', unlockXp: 0, src: SKIN_URLS.tier1 },
-                { label: 'Скин II', sub: 'Золото', unlockXp: RANK_TIERS[2].startXp, src: SKIN_URLS.tier2 },
-                { label: 'Скин III', sub: 'Алмаз', unlockXp: RANK_TIERS[4].startXp, src: SKIN_URLS.tier3 },
-                { label: 'Скин IV', sub: 'Мастер', unlockXp: RANK_TIERS[6].startXp, src: SKIN_URLS.tier4 }
+                { label: 'Скин 1', sub: 'Старт', unlockStep: 0, src: SKIN_URLS[0] },
+                { label: 'Скин 2', sub: 'Серебро II', unlockStep: 6, src: SKIN_URLS[1] },
+                { label: 'Скин 3', sub: 'Золото IV', unlockStep: 13, src: SKIN_URLS[2] },
+                { label: 'Скин 4', sub: 'Алмаз II', unlockStep: 21, src: SKIN_URLS[3] },
+                { label: 'Скин 5', sub: 'Элита I', unlockStep: 30, src: SKIN_URLS[4] },
+                { label: 'Скин 6', sub: 'Мастер I', unlockStep: 40, src: SKIN_URLS[5] }
             ];
 
             skinsGridEl.innerHTML = skinCards.map((sc) => {
-                const unlocked = gameState.xp >= sc.unlockXp;
+                const reqStep = RANK_STEPS[sc.unlockStep] || RANK_STEPS[0];
+                const unlocked = gameState.xp >= reqStep.minXp;
                 const isCurrent = info.current.skin === sc.src;
                 let cls = 'skin-slot';
                 if (isCurrent) cls += ' current';
@@ -2520,7 +2960,7 @@
                     <div class="${cls}">
                         <img src="${sc.src}" alt="${sc.label}">
                         <span>${sc.label}</span>
-                        <small>${unlocked ? sc.sub : `🔒 ${formatCompactXp(sc.unlockXp)}`}</small>
+                        <small>${unlocked ? sc.sub : `🔒 ${sc.sub}`}</small>
                     </div>
                 `;
             }).join('');
@@ -2578,14 +3018,20 @@
             const now = Date.now();
             if (now < feverEndsAt) {
                 const remSec = Math.max(1, Math.ceil((feverEndsAt - now) / 1000));
-                const pct = Math.max(0, Math.min(100, Math.round(((feverEndsAt - now) / 10000) * 100)));
-                feverTopEl.classList.add('active-fever');
+                const pct = Math.max(0, Math.min(100, Math.round(((feverEndsAt - now) / FEVER_DURATION_MS) * 100)));
+                feverTopEl.className = 'fever-top active-fever';
                 feverLabelEl.textContent = `🔥 ЛИХОРАДКА ×2 (${remSec}с)`;
                 feverValueEl.textContent = `${pct}%`;
                 feverFillEl.style.width = `${pct}%`;
+            } else if (isFeverOnCooldown(gameState)) {
+                const remMin = Math.max(1, Math.ceil(((gameState.feverCooldownUntil || 0) - now) / 60000));
+                feverTopEl.className = 'fever-top cooldown-fever';
+                feverLabelEl.textContent = `⏳ Лихорадка остывает (~${remMin} мин)`;
+                feverValueEl.textContent = 'КД';
+                feverFillEl.style.width = '0%';
             } else {
-                feverTopEl.classList.remove('active-fever');
-                feverLabelEl.textContent = '🔥 Шкала лихорадки';
+                feverTopEl.className = 'fever-top';
+                feverLabelEl.textContent = '🔥 Лихорадка (раз в 30 мин)';
                 feverValueEl.textContent = `${Math.round(feverCharge)}%`;
                 feverFillEl.style.width = `${Math.max(0, Math.min(100, feverCharge))}%`;
             }
@@ -2596,6 +3042,9 @@
             levelTitleEl.textContent = info.current.fullName;
             applyRankAura(info.current.auraClass);
 
+            if (btn.getAttribute('src') !== info.current.coin) {
+                btn.src = info.current.coin;
+            }
             if (skinImgEl.getAttribute('src') !== info.current.skin) {
                 skinImgEl.src = info.current.skin;
             }
@@ -2605,8 +3054,9 @@
                 const coinsNeeded = Math.max(0, (info.next.minXp - gameState.xp) * COINS_PER_XP);
                 levelSubEl.textContent = `10 монет = 1 XP • До «${info.next.fullName}»: ${coinsNeeded.toLocaleString('ru-RU')} 🪙`;
             } else {
-                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP (МАКС)`;
-                levelSubEl.textContent = `10 монет = 1 XP • Открыт топ-ранг «Гранд-доминатор V»`;
+                const bonusLvl = parseNonNegInt(gameState.bonusLevelsEarned, 0);
+                xpTextEl.textContent = `${gameState.xp.toLocaleString('ru-RU')} XP • Бонус ${bonusLvl}`;
+                levelSubEl.textContent = `Макс. ранг достигнут • Активен бонусный уровень ${bonusLvl}`;
             }
 
             xpFillEl.style.width = `${info.progressPct}%`;
@@ -2671,11 +3121,62 @@
             updateBadgeOnly();
         }
 
+        function renderWallet() {
+            const blvz = parseNonNegInt(gameState.blvzCoins, 0);
+            walletBlvzCountEl.textContent = `Баланс: ${blvz.toLocaleString('ru-RU')} BLVZ`;
+
+            hallOfFameCardEl.classList.remove('hall-aura-1', 'hall-aura-2', 'hall-aura-3');
+            if (blvz >= 3) {
+                hallOfFameCardEl.classList.add('hall-aura-3');
+                walletHallSubEl.textContent = 'Зал славы • Максимальная золотая-алая аура победителя';
+            } else if (blvz >= 1) {
+                hallOfFameCardEl.classList.add('hall-aura-2');
+                walletHallSubEl.textContent = 'Зал славы • Усиленное фиолетово-золотое свечение';
+            } else {
+                hallOfFameCardEl.classList.add('hall-aura-1');
+                walletHallSubEl.textContent = 'Зал славы • Собери монеты BLVZ для усиления ауры';
+            }
+
+            if (gameState.blvz1Bought) {
+                blvzCoin1CardEl.style.display = 'none';
+            } else {
+                blvzCoin1CardEl.style.display = 'flex';
+                const cur = Math.min(BLVZ_1_COST, gameState.score || 0);
+                blvz1ProgressEl.textContent = `Баланс: ${cur.toLocaleString('ru-RU')} / ${BLVZ_1_COST.toLocaleString('ru-RU')}`;
+                buyBlvz1Btn.disabled = (gameState.score || 0) < BLVZ_1_COST;
+            }
+
+            const reachedDom3 = gameState.xp >= DOMINATOR_3_STEP.minXp;
+            if (gameState.blvz2Claimed) {
+                blvz2StatusEl.textContent = 'Получена (Доминатор III)';
+                claimBlvz2Btn.textContent = 'Получено';
+                claimBlvz2Btn.disabled = true;
+                claimBlvz2Btn.classList.add('claimed');
+            } else {
+                blvz2StatusEl.textContent = reachedDom3 ? 'Доступно к получению!' : 'Требуется: Доминатор III';
+                claimBlvz2Btn.textContent = 'Забрать';
+                claimBlvz2Btn.disabled = !reachedDom3;
+                claimBlvz2Btn.classList.remove('claimed');
+            }
+
+            const bonusEarned = parseNonNegInt(gameState.bonusLevelsEarned, 0);
+            const bonusClaimed = parseNonNegInt(gameState.blvzBonusClaimed, 0);
+            const availableBonusBlvz = Math.max(0, bonusEarned - bonusClaimed);
+            const atGrandDominator5 = gameState.xp >= GRAND_DOMINATOR_5_STEP.minXp;
+
+            blvzBonusDescEl.textContent = atGrandDominator5
+                ? 'Ранг «Гранд-доминатор V» открыт — бонусные уровни активны!'
+                : 'Откроется после достижения ранга «Гранд-доминатор V»';
+            blvzBonusMetaEl.textContent = `Бонусных уровней: ${bonusEarned} • Доступно к получению: ${availableBonusBlvz} BLVZ`;
+            claimBlvzBonusBtn.textContent = availableBonusBlvz > 0 ? `+${availableBonusBlvz} BLVZ` : '+0 BLVZ';
+            claimBlvzBonusBtn.disabled = availableBonusBlvz <= 0;
+        }
+
         function renderBoosts() {
             const p = parseNonNegInt(gameState.prestigeLvl, 0);
             const bonusTotal = p * PRESTIGE_BONUS_PER_LEVEL;
             const info = getPlayerRankInfo(gameState.xp);
-            const canPrestige = info.current.tierIndex >= 2; // от Золото I
+            const canPrestige = info.current.tierIndex >= 2;
 
             prestigeTitleEl.textContent = `👑 Возрождение (Престиж ${p})`;
             prestigeDescEl.textContent = `Сбросит баланс и бусты, но даст +${PRESTIGE_BONUS_PER_LEVEL}% к доходу навсегда`;
@@ -2824,9 +3325,6 @@
                         playTone('upgrade');
                         persistState(gameState);
                         renderAll();
-                        if (tg && tg.HapticFeedback) {
-                            try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-                        }
                     });
                 } else {
                     actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
@@ -2850,6 +3348,7 @@
             const myInfo = getPlayerRankInfo(gameState.xp);
             const myActivity = getActivityScore(gameState.totalClicks, gameState.xp, daily.effectiveStreak);
             const creator = isCreatorIdentity();
+            const myTitle = getEquippedTitleObj(gameState);
 
             const entries = [
                 {
@@ -2863,7 +3362,8 @@
                     rankName: myInfo.current.fullName,
                     skin: myInfo.current.skin,
                     isMe: true,
-                    isCreator: creator
+                    isCreator: creator,
+                    titleObj: myTitle
                 }
             ];
 
@@ -2882,7 +3382,8 @@
                     rankName: fInfo.current.fullName,
                     skin: fInfo.current.skin,
                     isMe: false,
-                    isCreator: isFriendCreator
+                    isCreator: isFriendCreator,
+                    titleObj: null
                 });
             }
 
@@ -2903,7 +3404,10 @@
                 if (leaderboardSort === 'activity') mainMetric = `${entry.activity.toLocaleString('ru-RU')} 🔥`;
 
                 const nameCls = entry.isCreator ? 'lb-name creator-glow-name' : 'lb-name';
-                const devTagHtml = entry.isCreator ? `<span class="dev-tag">⚡ DEV</span>` : '';
+                const devTagLine = entry.isCreator ? `<div class="dev-tag">⚡ DEV</div>` : '';
+                const titleBadgeLine = entry.titleObj
+                    ? `<span class="equipped-title-badge ${entry.titleObj.styleClass}">${entry.titleObj.name}</span>`
+                    : '';
 
                 const left = document.createElement('div');
                 left.className = 'lb-left';
@@ -2911,7 +3415,9 @@
                     <div class="lb-rank">${medal}</div>
                     <img class="lb-avatar" src="${entry.skin}" alt="${entry.rankName}">
                     <div class="lb-meta">
-                        <div class="${nameCls}">${entry.name}${devTagHtml}${entry.isMe ? ' • Вы' : ''}</div>
+                        <div class="${nameCls}">${entry.name}${entry.isMe ? ' • Вы' : ''}</div>
+                        ${devTagLine}
+                        ${titleBadgeLine}
                         <div class="lb-sub">${entry.rankName} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP</div>
                     </div>
                 `;
@@ -2945,17 +3451,24 @@
         }
 
         function renderProfile() {
+            updateTitleActivityWindows(gameState);
             const info = getPlayerRankInfo(gameState.xp);
             const daily = getDailyStatus(gameState);
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
             const creator = isCreatorIdentity();
+            const eqTitle = getEquippedTitleObj(gameState);
 
             const baseName = (tgUser && tgUser.first_name)
                 ? (tgUser.username ? `${tgUser.first_name} (@${tgUser.username})` : tgUser.first_name)
                 : 'Игрок BELEVETS COIN';
 
             profileNameEl.className = creator ? 'card-name creator-glow-name' : 'card-name';
-            profileNameEl.innerHTML = `${baseName}${creator ? '<span class="dev-tag">⚡ DEV</span>' : ''}`;
+            profileNameEl.textContent = baseName;
+
+            profileDevTagSlotEl.innerHTML = creator ? `<span class="dev-tag">⚡ DEV</span>` : '';
+            profileTitleBadgeSlotEl.innerHTML = eqTitle
+                ? `<span class="equipped-title-badge ${eqTitle.styleClass}">🏅 ${eqTitle.name}</span>`
+                : '';
 
             const p = parseNonNegInt(gameState.prestigeLvl, 0);
             profileLevelInfoEl.textContent = `${info.current.fullName} • ${gameState.xp.toLocaleString('ru-RU')} XP${p > 0 ? ` • Престиж ${p}` : ''}`;
@@ -2976,6 +3489,7 @@
             renderGameHUD();
             renderBoosts();
             renderMissions();
+            renderWallet();
             renderLeaderboard();
             renderProfile();
         }
@@ -3024,36 +3538,28 @@
 
             gameState.score -= actualCoins;
             setPlayerXp(gameState.xp + xpGain);
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         }
 
         function switchTab(tabName) {
             navGameBtn.classList.toggle('active', tabName === 'game');
             navBoostsBtn.classList.toggle('active', tabName === 'boosts');
             navMissionsBtn.classList.toggle('active', tabName === 'missions');
+            navWalletBtn.classList.toggle('active', tabName === 'wallet');
             navLeaderboardBtn.classList.toggle('active', tabName === 'leaderboard');
-            navProfileBtn.classList.toggle('active', tabName === 'profile');
 
             gameScreenEl.classList.toggle('active', tabName === 'game');
             boostsScreenEl.classList.toggle('active', tabName === 'boosts');
             missionsScreenEl.classList.toggle('active', tabName === 'missions');
+            walletScreenEl.classList.toggle('active', tabName === 'wallet');
             leaderboardScreenEl.classList.toggle('active', tabName === 'leaderboard');
             profileScreenEl.classList.toggle('active', tabName === 'profile');
 
-            if (tabName === 'boosts') {
-                renderBoosts();
-            } else if (tabName === 'missions') {
-                renderMissions();
-            } else if (tabName === 'leaderboard') {
-                renderLeaderboard();
-            } else if (tabName === 'profile') {
-                renderProfile();
-            } else {
-                renderGameHUD();
-            }
+            if (tabName === 'boosts') renderBoosts();
+            else if (tabName === 'missions') renderMissions();
+            else if (tabName === 'wallet') renderWallet();
+            else if (tabName === 'leaderboard') renderLeaderboard();
+            else if (tabName === 'profile') renderProfile();
+            else renderGameHUD();
         }
 
         // Скрытый вход в Dev-меню: 3 тапа по «Профиль игрока» + 2 тапа по «Серия входов» за 5 сек
@@ -3096,12 +3602,45 @@
             if (e.target === devModalBackdropEl) closeDevModal();
         });
 
+        profileOpenTitlesBtn.addEventListener('click', openTitlesModal);
+        closeTitlesModalBtn.addEventListener('click', closeTitlesModal);
+        titlesModalBackdropEl.addEventListener('click', (e) => {
+            if (e.target === titlesModalBackdropEl) closeTitlesModal();
+        });
+
         // Обработчики Dev Menu
         devApplyRankBtn.addEventListener('click', () => {
             const tierIdx = parseNonNegInt(devRankTierSelect.value, 0);
             const stepIdx = parseNonNegInt(devRankStepSelect.value, 0);
             const targetStep = RANK_STEPS[tierIdx * 5 + stepIdx] || RANK_STEPS[0];
             setPlayerXp(targetStep.minXp);
+        });
+
+        devAddBonusLvlBtn.addEventListener('click', () => {
+            if (gameState.xp < GRAND_DOMINATOR_5_STEP.minXp) {
+                gameState.xp = GRAND_DOMINATOR_5_STEP.minXp;
+            }
+            gameState.bonusLevelsEarned = parseNonNegInt(gameState.bonusLevelsEarned, 0) + 1;
+            playTone('levelup');
+            persistState(gameState);
+            renderAll();
+        });
+
+        devAddBlvzBtn.addEventListener('click', () => {
+            gameState.blvzCoins = parseNonNegInt(gameState.blvzCoins, 0) + 1;
+            playTone('levelup');
+            persistState(gameState);
+            renderAll();
+        });
+
+        devGrantEquipTitleBtn.addEventListener('click', () => {
+            const tid = devTitleSelect.value;
+            if (!tid) return;
+            gameState.unlockedTitles[tid] = true;
+            gameState.equippedTitle = tid;
+            playTone('levelup');
+            persistState(gameState);
+            renderAll();
         });
 
         devSetCoinsBtn.addEventListener('click', () => {
@@ -3116,14 +3655,14 @@
             persistState(gameState);
             renderAll();
         });
-        devAdd1mBtn.addEventListener('click', () => {
-            gameState.score += 1000000;
+        devAdd300kBtn.addEventListener('click', () => {
+            gameState.score += 300000;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
         });
-        devAdd100mBtn.addEventListener('click', () => {
-            gameState.score += 100000000;
+        devAdd1mBtn.addEventListener('click', () => {
+            gameState.score += 1000000;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
@@ -3138,28 +3677,18 @@
         devSetXpBtn.addEventListener('click', () => {
             setPlayerXp(devXpInput.value);
         });
-        devAddXp1kBtn.addEventListener('click', () => {
-            setPlayerXp(gameState.xp + 1000);
-        });
-        devAddXp50kBtn.addEventListener('click', () => {
-            setPlayerXp(gameState.xp + 50000);
-        });
-        devAddXp500kBtn.addEventListener('click', () => {
-            setPlayerXp(gameState.xp + 500000);
-        });
-        devZeroXpBtn.addEventListener('click', () => {
-            setPlayerXp(0);
-        });
 
-        devAddPrestigeBtn.addEventListener('click', () => {
-            gameState.prestigeLvl = parseNonNegInt(gameState.prestigeLvl, 0) + 1;
-            playTone('levelup');
+        devResetFeverBtn.addEventListener('click', () => {
+            gameState.feverCooldownUntil = 0;
+            feverEndsAt = 0;
+            feverCharge = 0;
+            playTone('upgrade');
             persistState(gameState);
             renderAll();
         });
 
         devSpawnDropBtn.addEventListener('click', () => {
-            spawnDropIfPossible(true);
+            triggerGiftDrop(true);
             closeDevModal();
             switchTab('game');
         });
@@ -3201,16 +3730,35 @@
             renderAll();
         });
 
-        devResetDailyBtn.addEventListener('click', () => {
-            gameState.lastDailyClaimDate = getLocalDateKey(-1);
-            playTone('upgrade');
+        // Кошелёк BLVZ
+        buyBlvz1Btn.addEventListener('click', () => {
+            if (gameState.blvz1Bought || gameState.score < BLVZ_1_COST) return;
+            gameState.score -= BLVZ_1_COST;
+            gameState.blvz1Bought = true;
+            gameState.blvzCoins = parseNonNegInt(gameState.blvzCoins, 0) + 1;
+            playTone('levelup');
             persistState(gameState);
             renderAll();
         });
 
-        devResetMissionsBtn.addEventListener('click', () => {
-            gameState.claimedMissions = {};
-            playTone('upgrade');
+        claimBlvz2Btn.addEventListener('click', () => {
+            if (gameState.blvz2Claimed || gameState.xp < DOMINATOR_3_STEP.minXp) return;
+            gameState.blvz2Claimed = true;
+            gameState.blvzCoins = parseNonNegInt(gameState.blvzCoins, 0) + 1;
+            playTone('levelup');
+            persistState(gameState);
+            renderAll();
+        });
+
+        claimBlvzBonusBtn.addEventListener('click', () => {
+            const earned = parseNonNegInt(gameState.bonusLevelsEarned, 0);
+            const claimed = parseNonNegInt(gameState.blvzBonusClaimed, 0);
+            const avail = Math.max(0, earned - claimed);
+            if (avail <= 0) return;
+
+            gameState.blvzBonusClaimed = earned;
+            gameState.blvzCoins = parseNonNegInt(gameState.blvzCoins, 0) + avail;
+            playTone('levelup');
             persistState(gameState);
             renderAll();
         });
@@ -3300,13 +3848,13 @@
         profileOpenSkinBtn.addEventListener('click', openSkinModal);
         closeSkinModalBtn.addEventListener('click', closeSkinModal);
         skinModalBackdropEl.addEventListener('click', (e) => {
-            if (e.target === skinModalBackdropEl) {
-                closeSkinModal();
-            }
+            if (e.target === skinModalBackdropEl) closeSkinModal();
         });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 if (skinModalBackdropEl.classList.contains('open')) closeSkinModal();
+                if (titlesModalBackdropEl.classList.contains('open')) closeTitlesModal();
                 if (devAuthBackdropEl.classList.contains('open')) closeDevAuthModal();
                 if (devModalBackdropEl.classList.contains('open')) closeDevModal();
             }
@@ -3315,8 +3863,11 @@
         navGameBtn.addEventListener('click', () => switchTab('game'));
         navBoostsBtn.addEventListener('click', () => switchTab('boosts'));
         navMissionsBtn.addEventListener('click', () => switchTab('missions'));
+        navWalletBtn.addEventListener('click', () => switchTab('wallet'));
         navLeaderboardBtn.addEventListener('click', () => switchTab('leaderboard'));
-        navProfileBtn.addEventListener('click', () => switchTab('profile'));
+
+        // Двойной тап по логотипу/заголовку в Топе или Профиле — быстрый переход в Профиль
+        profileNameEl.addEventListener('click', () => switchTab('profile'));
 
         convertPackBtn.addEventListener('click', () => {
             convertCoinsToXp(getBestPackCoins(gameState.score));
@@ -3335,11 +3886,12 @@
                 return;
             }
 
-            if (!isFeverActive()) {
-                feverCharge = Math.min(100, feverCharge + 8);
+            if (!isFeverActive() && !isFeverOnCooldown(gameState)) {
+                feverCharge = Math.min(100, feverCharge + 6);
                 if (feverCharge >= 100) {
                     feverCharge = 0;
-                    feverEndsAt = Date.now() + 10000;
+                    feverEndsAt = Date.now() + FEVER_DURATION_MS;
+                    gameState.feverCooldownUntil = Date.now() + FEVER_COOLDOWN_MS;
                     playTone('levelup');
                 }
             }
@@ -3374,10 +3926,6 @@
             spawnPlus(gainedCoins, e.clientX, e.clientY, isCrit, feverOn);
             persistState(gameState);
             renderGameHUD();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred(isCrit ? 'medium' : 'light'); } catch (err) {}
-            }
         });
 
         claimDailyBtn.addEventListener('click', () => {
@@ -3391,104 +3939,69 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyTapBoostBtn.addEventListener('click', () => {
             const next = TAP_LEVELS[gameState.tapLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             gameState.score -= next.cost;
             gameState.tapLvl += 1;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyCapBoostBtn.addEventListener('click', () => {
             const next = ENERGY_CAP_LEVELS[gameState.capLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             const oldCap = ENERGY_CAP_LEVELS[gameState.capLvl].cap;
             const gainedCap = next.cap - oldCap;
-
             gameState.score -= next.cost;
             gameState.capLvl += 1;
             gameState.energy = Math.min(next.cap, gameState.energy + gainedCap);
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyRegenBoostBtn.addEventListener('click', () => {
             const next = REGEN_LEVELS[gameState.regenLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             gameState.score -= next.cost;
             gameState.regenLvl += 1;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyPassiveBoostBtn.addEventListener('click', () => {
             const next = PASSIVE_LEVELS[gameState.passiveLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             gameState.score -= next.cost;
             gameState.passiveLvl += 1;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyCritBoostBtn.addEventListener('click', () => {
             const next = CRIT_LEVELS[gameState.critLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             gameState.score -= next.cost;
             gameState.critLvl += 1;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         buyXpBoostBtn.addEventListener('click', () => {
             const next = XP_BOOST_LEVELS[gameState.xpBoostLvl + 1];
             if (!next || gameState.score < next.cost) return;
-
             gameState.score -= next.cost;
             gameState.xpBoostLvl += 1;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
-
-            if (tg && tg.HapticFeedback) {
-                try { tg.HapticFeedback.impactOccurred('medium'); } catch (e) {}
-            }
         });
 
         resetProgressBtn.addEventListener('click', () => {
@@ -3521,7 +4034,7 @@
         window.addEventListener('pagehide', flushOnExit);
         window.addEventListener('beforeunload', flushOnExit);
 
-        populateDevRankSelects();
+        populateDevSelects();
         gameState = loadLocalState();
         soundEnabled = gameState.soundEnabled !== false;
         applyOfflineProgress(gameState);
@@ -3560,10 +4073,10 @@
             let changed = false;
 
             if (!isFeverActive() && feverCharge > 0) {
-                feverCharge = Math.max(0, feverCharge - 4);
+                feverCharge = Math.max(0, feverCharge - 2);
             }
 
-            spawnDropIfPossible(false);
+            triggerGiftDrop(false);
             syncDropVisibility();
 
             if (gameState.energy < maxCap) {
@@ -3580,13 +4093,10 @@
             }
 
             renderGameHUD();
-            if (boostsScreenEl.classList.contains('active')) {
-                renderBoosts();
-            } else if (leaderboardScreenEl.classList.contains('active')) {
-                renderLeaderboard();
-            } else if (profileScreenEl.classList.contains('active')) {
-                renderProfile();
-            }
+            if (boostsScreenEl.classList.contains('active')) renderBoosts();
+            else if (walletScreenEl.classList.contains('active')) renderWallet();
+            else if (leaderboardScreenEl.classList.contains('active')) renderLeaderboard();
+            else if (profileScreenEl.classList.contains('active')) renderProfile();
         }, TICK_INTERVAL_MS);
     </script>
 
