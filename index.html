@@ -161,6 +161,22 @@
             cursor: pointer;
         }
 
+        .custom-green-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            color: #bbf7d0;
+            background: rgba(22, 163, 74, 0.22);
+            border: 1.5px solid #22c55e;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+            width: fit-content;
+            margin-top: 2px;
+        }
+
         .screen {
             display: none;
             width: 100%;
@@ -823,6 +839,11 @@
             gap: 7px;
             align-items: center;
         }
+        .dev-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
         .dev-rank-pick-grid {
             display: grid;
             grid-template-columns: 1.35fr 0.75fr auto;
@@ -1142,7 +1163,7 @@
             flex: 1;
         }
         .lb-rank {
-            width: 26px;
+            width: 28px;
             font-size: 14px;
             font-weight: 900;
             color: #ffd700;
@@ -1360,6 +1381,7 @@
                 <img id="tap-tg-avatar" class="tap-tg-avatar" src="https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/first_skin.jpeg?raw=true" alt="Аватар">
                 <div class="tap-user-meta">
                     <div id="tap-user-name" class="tap-user-name">Игрок BELEVETS COIN</div>
+                    <div id="tap-custom-tag-slot"></div>
                     <div id="tap-title-slot"><span class="tap-no-title">Титул не выбран • нажми</span></div>
                 </div>
             </div>
@@ -1548,9 +1570,9 @@
         </div>
     </div>
 
-    <!-- Экран 5: Топ и друзья -->
+    <!-- Экран 5: Топ-50 и друзья -->
     <div id="leaderboard-screen" class="screen list-screen">
-        <div class="section-title">Таблица лидеров и друзья</div>
+        <div class="section-title">Топ-50 лидеров и друзья</div>
 
         <div class="sort-tabs">
             <button id="sort-coins-btn" class="sort-tab-btn active" type="button">🪙 Монеты</button>
@@ -1582,6 +1604,7 @@
             <div class="card-info">
                 <div id="profile-name" class="card-name">Игрок BELEVETS COIN</div>
                 <div id="profile-dev-tag-slot"></div>
+                <div id="profile-custom-tag-slot"></div>
                 <div id="profile-title-badge-slot"></div>
                 <div id="profile-level-info" class="card-desc">Бронза I • 0 XP</div>
                 <div id="profile-passive-info" class="card-meta">Пассивный доход: +0 монет/сек</div>
@@ -1674,6 +1697,25 @@
             <div class="modal-header">
                 <div id="dev-modal-title" class="modal-title">🛠️ Меню разработчика</div>
                 <button id="close-dev-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+
+            <div class="dev-section">
+                <div class="dev-section-title">👤 Игрок по @username (Зелёный тег / Сброс / Правка)</div>
+                <input id="dev-target-username-input" class="dev-input" type="text" placeholder="@username игрока">
+                <input id="dev-target-green-tag-input" class="dev-input" type="text" placeholder="Зелёный кастомный тег (пусто = убрать)">
+                <div class="dev-grid-2">
+                    <input id="dev-target-score-input" class="dev-input" type="number" min="0" placeholder="Монеты (опц.)">
+                    <input id="dev-target-xp-input" class="dev-input" type="number" min="0" placeholder="XP (опц.)">
+                </div>
+                <div class="dev-grid-2">
+                    <input id="dev-target-clicks-input" class="dev-input" type="number" min="0" placeholder="Клики (опц.)">
+                    <input id="dev-target-streak-input" class="dev-input" type="number" min="0" placeholder="Серия дн. (опц.)">
+                </div>
+                <div class="dev-actions-grid">
+                    <button id="dev-target-apply-btn" class="action-btn dev-btn" type="button">Применить</button>
+                    <button id="dev-target-reset-btn" class="action-btn danger" type="button">Обнулить игрока</button>
+                </div>
+                <span id="dev-target-status" class="form-hint">Изменения сразу пишутся в базу и Топ-50</span>
             </div>
 
             <div class="dev-section">
@@ -1777,7 +1819,7 @@
         </button>
         <button id="nav-leaderboard" class="nav-btn" type="button">
             <span class="nav-icon">🏆</span>
-            <span>Топ</span>
+            <span>Топ-50</span>
         </button>
     </nav>
 
@@ -1796,6 +1838,7 @@
 
         const DEV_PASSCODE = 'BELEVETS_DEV';
         const CREATOR_HANDLES = ['malvazevskiy', 'malvazevskiyrabotaet'];
+        const DEFAULT_WEBAPP_API_BASE = 'https://lenwllqlwu.apps.bot-hosting.cloud';
 
         const ENERGY_COST = 2;
         const TICK_INTERVAL_MS = 1000;
@@ -1815,7 +1858,11 @@
         const API_BASE = (() => {
             const params = new URLSearchParams(window.location.search);
             const raw = params.get('api_base') || '';
-            return raw ? raw.replace(/\/$/, '') : '';
+            if (raw) return raw.replace(/\/$/, '');
+            if (window.location.origin && window.location.origin.startsWith('http')) {
+                return window.location.origin.replace(/\/$/, '');
+            }
+            return DEFAULT_WEBAPP_API_BASE;
         })();
 
         const COIN_URLS = {
@@ -2024,6 +2071,7 @@
         const soundToggleBtn = document.getElementById('sound-toggle-btn');
         const tapTgAvatarEl = document.getElementById('tap-tg-avatar');
         const tapUserNameEl = document.getElementById('tap-user-name');
+        const tapCustomTagSlotEl = document.getElementById('tap-custom-tag-slot');
         const tapTitleSlotEl = document.getElementById('tap-title-slot');
         const tapTitlesQuickBtn = document.getElementById('tap-titles-quick-btn');
         const profileTgAvatarEl = document.getElementById('profile-tg-avatar');
@@ -2070,6 +2118,16 @@
 
         const devModalBackdropEl = document.getElementById('dev-modal-backdrop');
         const closeDevModalBtn = document.getElementById('close-dev-modal');
+        const devTargetUsernameInput = document.getElementById('dev-target-username-input');
+        const devTargetGreenTagInput = document.getElementById('dev-target-green-tag-input');
+        const devTargetScoreInput = document.getElementById('dev-target-score-input');
+        const devTargetXpInput = document.getElementById('dev-target-xp-input');
+        const devTargetClicksInput = document.getElementById('dev-target-clicks-input');
+        const devTargetStreakInput = document.getElementById('dev-target-streak-input');
+        const devTargetApplyBtn = document.getElementById('dev-target-apply-btn');
+        const devTargetResetBtn = document.getElementById('dev-target-reset-btn');
+        const devTargetStatusEl = document.getElementById('dev-target-status');
+
         const devRankTierSelect = document.getElementById('dev-rank-tier-select');
         const devRankStepSelect = document.getElementById('dev-rank-step-select');
         const devApplyRankBtn = document.getElementById('dev-apply-rank-btn');
@@ -2169,6 +2227,7 @@
         const profileTitleTriggerEl = document.getElementById('profile-title-trigger');
         const profileNameEl = document.getElementById('profile-name');
         const profileDevTagSlotEl = document.getElementById('profile-dev-tag-slot');
+        const profileCustomTagSlotEl = document.getElementById('profile-custom-tag-slot');
         const profileTitleBadgeSlotEl = document.getElementById('profile-title-badge-slot');
         const profileLevelInfoEl = document.getElementById('profile-level-info');
         const profilePassiveInfoEl = document.getElementById('profile-passive-info');
@@ -2186,8 +2245,17 @@
         let leaderboardSort = 'coins';
         let resolvedTgAvatarUrl = '';
         let serverFriends = [];
+        let serverTop50 = [];
         let personalInviteLink = '';
         let syncInProgress = false;
+
+        function escapeHtml(raw) {
+            return String(raw || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         function resolveTelegramAvatar() {
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
@@ -2283,7 +2351,6 @@
         let activeDropReward = 0;
         let dropExpiresAt = 0;
 
-        // Буфер телеметрии кликов для отличия человека от автокликера
         const clickTelemetry = {
             intervals: [],
             coords: [],
@@ -2577,6 +2644,7 @@
                 bonusLevelsTodayCount: 0,
                 unlockedTitles: {},
                 equippedTitle: '',
+                customTag: '',
                 hypeWindowStart: now,
                 hypeStartStep: 0,
                 hype30mStepGain: 0,
@@ -2724,6 +2792,7 @@
                     bonusLevelsTodayCount: Math.min(DAILY_BONUS_LEVEL_LIMIT, parseNonNegInt(parsed.bonusLevelsTodayCount, 0)),
                     unlockedTitles: parsed.unlockedTitles && typeof parsed.unlockedTitles === 'object' ? parsed.unlockedTitles : {},
                     equippedTitle: typeof parsed.equippedTitle === 'string' ? parsed.equippedTitle : '',
+                    customTag: typeof parsed.customTag === 'string' ? parsed.customTag.slice(0, 28) : '',
                     hypeWindowStart: parseNonNegInt(parsed.hypeWindowStart, now),
                     hypeStartStep: parseNonNegInt(parsed.hypeStartStep, 0),
                     hype30mStepGain: parseNonNegInt(parsed.hype30mStepGain, 0),
@@ -3003,6 +3072,71 @@
             }
         }
 
+        async function sendTargetDevAction(actionType) {
+            const rawUsername = (devTargetUsernameInput.value || '').trim().replace(/^@+/, '');
+            if (!rawUsername) {
+                devTargetStatusEl.textContent = 'Укажи @username игрока';
+                return;
+            }
+            if (!API_BASE) {
+                devTargetStatusEl.textContent = 'Не задан адрес API сервера';
+                return;
+            }
+
+            const payload = {
+                initData: tg && tg.initData ? tg.initData : '',
+                dev_key: DEV_PASSCODE,
+                username: rawUsername,
+                action: actionType,
+                fields: {}
+            };
+
+            if (actionType !== 'reset_all') {
+                payload.fields.custom_tag = (devTargetGreenTagInput.value || '').trim().slice(0, 28);
+                if (devTargetScoreInput.value !== '') payload.fields.score = parseNonNegInt(devTargetScoreInput.value, 0);
+                if (devTargetXpInput.value !== '') payload.fields.xp = parseNonNegInt(devTargetXpInput.value, 0);
+                if (devTargetClicksInput.value !== '') payload.fields.clicks = parseNonNegInt(devTargetClicksInput.value, 0);
+                if (devTargetStreakInput.value !== '') payload.fields.streak = parseNonNegInt(devTargetStreakInput.value, 0);
+            }
+
+            devTargetStatusEl.textContent = 'Отправляем на сервер...';
+            try {
+                const res = await fetch(`${API_BASE}/api/dev/user`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    devTargetStatusEl.textContent = data.error || 'Ошибка выполнения';
+                    return;
+                }
+
+                const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+                if (tgUser && Number(tgUser.id) === Number(data.user.user_id)) {
+                    gameState.customTag = String(data.user.customTag || '');
+                    if (actionType === 'reset_all') {
+                        gameState.score = 0;
+                        gameState.xp = 0;
+                        gameState.totalClicks = 0;
+                        gameState.dailyStreak = 0;
+                        gameState.equippedTitle = '';
+                    }
+                    persistState(gameState);
+                }
+
+                devTargetStatusEl.textContent = actionType === 'reset_all'
+                    ? `Игрок @${rawUsername} полностью обнулён`
+                    : `Обновлено: @${rawUsername}${data.user.customTag ? ` [${data.user.customTag}]` : ''}`;
+
+                playTone('upgrade');
+                await loadTop50FromServer(leaderboardSort);
+                renderAll();
+            } catch (e) {
+                devTargetStatusEl.textContent = 'Ошибка соединения с сервером';
+            }
+        }
+
         function closeAnticheatModal() {
             anticheatModalBackdrop.classList.remove('open');
             anticheatModalBackdrop.setAttribute('aria-hidden', 'true');
@@ -3029,8 +3163,10 @@
             if (isCreatorIdentity() && devUnlockedSession) return;
 
             const savedFriends = Array.isArray(gameState.friends) ? gameState.friends : [];
+            const savedTag = gameState.customTag || '';
             gameState = createDefaultState();
             gameState.friends = savedFriends;
+            gameState.customTag = savedTag;
 
             recentClickTimestamps = [];
             feverCharge = 0;
@@ -3117,6 +3253,20 @@
             return null;
         }
 
+        async function loadTop50FromServer(sortKey = leaderboardSort) {
+            if (!API_BASE) return;
+            try {
+                const res = await fetch(`${API_BASE}/api/leaderboard?sort=${encodeURIComponent(sortKey)}&limit=50`);
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.items)) {
+                    serverTop50 = data.items.slice(0, 50);
+                    if (leaderboardScreenEl.classList.contains('active')) {
+                        renderLeaderboard();
+                    }
+                }
+            } catch (e) {}
+        }
+
         async function syncWithServer() {
             if (!API_BASE || !tg || !tg.initData || syncInProgress) return;
             syncInProgress = true;
@@ -3144,6 +3294,14 @@
                         personalInviteLink = data.invite_link;
                         if (inviteLinkStatus) {
                             inviteLinkStatus.textContent = 'Твоя ссылка готова к отправке';
+                        }
+                    }
+                    if (data.user && typeof data.user.customTag === 'string') {
+                        if (gameState.customTag !== data.user.customTag) {
+                            gameState.customTag = data.user.customTag;
+                            saveLocalState(gameState);
+                            renderGameHUD();
+                            renderProfile();
                         }
                     }
                     if (Array.isArray(data.friends)) {
@@ -3189,7 +3347,7 @@
 
             titlesListContainerEl.innerHTML = '';
             for (const t of TITLES_CONFIG) {
-                const unlocked = !!(gameState.unlockedTitles && gameState.unlockedTitles[t.id]) || t.isUnlocked(gameState, info);
+                const unlocked = !!(gameState.unlockedTitles && gameState.unlockedTitles[t.id]) || t.isUnlocked(stateOrGame(), info);
                 const equipped = gameState.equippedTitle === t.id;
 
                 const card = document.createElement('div');
@@ -3244,6 +3402,10 @@
                 card.appendChild(actionBtn);
                 titlesListContainerEl.appendChild(card);
             }
+        }
+
+        function stateOrGame() {
+            return gameState;
         }
 
         function renderSkinModal() {
@@ -3378,6 +3540,12 @@
             const eqTitle = getEquippedTitleObj(gameState);
             tapUserNameEl.className = creator ? 'tap-user-name creator-glow-name' : 'tap-user-name';
             tapUserNameEl.textContent = getMyDisplayName();
+
+            if (gameState.customTag) {
+                tapCustomTagSlotEl.innerHTML = `<span class="custom-green-tag">🌿 ${escapeHtml(gameState.customTag)}</span>`;
+            } else {
+                tapCustomTagSlotEl.innerHTML = '';
+            }
 
             if (eqTitle) {
                 tapTitleSlotEl.innerHTML = `<span class="equipped-title-badge ${eqTitle.styleClass}">🏅 ${eqTitle.name}</span>`;
@@ -3690,34 +3858,105 @@
             sortXpBtn.classList.toggle('active', leaderboardSort === 'xp');
             sortActivityBtn.classList.toggle('active', leaderboardSort === 'activity');
 
+            const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+            const myUid = tgUser && tgUser.id ? Number(tgUser.id) : null;
             const daily = getDailyStatus(gameState);
             const myInfo = getPlayerRankInfo(gameState.xp);
             const myActivity = getActivityScore(gameState.totalClicks, gameState.xp, daily.effectiveStreak);
             const creator = isCreatorIdentity();
             const myTitle = getEquippedTitleObj(gameState);
 
-            const entries = [
-                {
-                    id: 'me',
-                    name: getMyDisplayName(),
-                    score: gameState.score,
-                    xp: gameState.xp,
-                    clicks: gameState.totalClicks,
-                    streak: daily.effectiveStreak,
-                    activity: myActivity,
-                    rankName: myInfo.current.fullName,
-                    skin: resolvedTgAvatarUrl || myInfo.current.skin,
-                    isMe: true,
-                    isCreator: creator,
-                    titleObj: myTitle
+            const byKey = new Map();
+
+            const myEntry = {
+                id: 'me',
+                uid: myUid,
+                name: getMyDisplayName(),
+                score: gameState.score,
+                xp: gameState.xp,
+                clicks: gameState.totalClicks,
+                streak: daily.effectiveStreak,
+                activity: myActivity,
+                rankName: myInfo.current.fullName,
+                skin: resolvedTgAvatarUrl || myInfo.current.skin,
+                isMe: true,
+                isCreator: creator,
+                titleObj: myTitle,
+                customTag: gameState.customTag || ''
+            };
+            byKey.set(myUid ? `uid_${myUid}` : 'me', myEntry);
+
+            for (const row of serverTop50) {
+                const rUid = Number(row.user_id || 0);
+                if (myUid && rUid === myUid) continue;
+                const rInfo = getPlayerRankInfo(row.xp || 0);
+                const lower = String(row.name || '').toLowerCase();
+                const isRowCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
+                const rTitle = TITLES_CONFIG.find((t) => t.id === row.equippedTitle) || null;
+                const avatarUrl = (API_BASE && rUid)
+                    ? `${API_BASE}/avatar?user_id=${encodeURIComponent(rUid)}`
+                    : rInfo.current.skin;
+
+                byKey.set(`uid_${rUid}`, {
+                    id: `top_${rUid}`,
+                    uid: rUid,
+                    serverFriendId: serverFriends.some((sf) => Number(sf.user_id) === rUid) ? rUid : null,
+                    name: row.name || `Игрок #${rUid}`,
+                    score: parseNonNegInt(row.score, 0),
+                    xp: parseNonNegInt(row.xp, 0),
+                    clicks: parseNonNegInt(row.clicks, 0),
+                    streak: parseNonNegInt(row.streak, 0),
+                    activity: getActivityScore(row.clicks, row.xp, row.streak),
+                    rankName: rInfo.current.fullName,
+                    skin: avatarUrl,
+                    isMe: false,
+                    isCreator: isRowCreator,
+                    titleObj: rTitle,
+                    customTag: String(row.customTag || '')
+                });
+            }
+
+            for (const sf of serverFriends) {
+                const sfUid = Number(sf.user_id || 0);
+                if (!sfUid || (myUid && sfUid === myUid)) continue;
+                const key = `uid_${sfUid}`;
+                if (byKey.has(key)) {
+                    const existing = byKey.get(key);
+                    existing.serverFriendId = sfUid;
+                    continue;
                 }
-            ];
+                const fInfo = getPlayerRankInfo(sf.xp || 0);
+                const lower = String(sf.name || '').toLowerCase();
+                const isFriendCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
+                const fTitle = TITLES_CONFIG.find((t) => t.id === sf.equippedTitle) || null;
+                const avatarUrl = API_BASE
+                    ? `${API_BASE}/avatar?user_id=${encodeURIComponent(sfUid)}`
+                    : fInfo.current.skin;
+
+                byKey.set(key, {
+                    id: `srv_${sfUid}`,
+                    uid: sfUid,
+                    serverFriendId: sfUid,
+                    name: sf.name,
+                    score: parseNonNegInt(sf.score, 0),
+                    xp: parseNonNegInt(sf.xp, 0),
+                    clicks: parseNonNegInt(sf.clicks, 0),
+                    streak: parseNonNegInt(sf.streak, 0),
+                    activity: getActivityScore(sf.clicks, sf.xp, sf.streak),
+                    rankName: fInfo.current.fullName,
+                    skin: avatarUrl,
+                    isMe: false,
+                    isCreator: isFriendCreator,
+                    titleObj: fTitle,
+                    customTag: String(sf.customTag || '')
+                });
+            }
 
             for (const f of gameState.friends) {
                 const fInfo = getPlayerRankInfo(f.xp);
                 const lower = f.name.toLowerCase();
                 const isFriendCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
-                entries.push({
+                byKey.set(`loc_${f.id}`, {
                     id: f.id,
                     name: f.name,
                     score: f.score,
@@ -3729,41 +3968,18 @@
                     skin: fInfo.current.skin,
                     isMe: false,
                     isCreator: isFriendCreator,
-                    titleObj: null
+                    titleObj: null,
+                    customTag: ''
                 });
             }
 
-            for (const sf of serverFriends) {
-                const fInfo = getPlayerRankInfo(sf.xp || 0);
-                const lower = String(sf.name || '').toLowerCase();
-                const isFriendCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
-                const fTitle = TITLES_CONFIG.find((t) => t.id === sf.equippedTitle) || null;
-                const avatarUrl = (API_BASE && sf.user_id)
-                    ? `${API_BASE}/avatar?user_id=${encodeURIComponent(sf.user_id)}`
-                    : fInfo.current.skin;
-
-                entries.push({
-                    id: `srv_${sf.user_id}`,
-                    serverFriendId: sf.user_id,
-                    name: sf.name,
-                    score: sf.score || 0,
-                    xp: sf.xp || 0,
-                    clicks: sf.clicks || 0,
-                    streak: sf.streak || 0,
-                    activity: getActivityScore(sf.clicks, sf.xp, sf.streak),
-                    rankName: fInfo.current.fullName,
-                    skin: avatarUrl,
-                    isMe: false,
-                    isCreator: isFriendCreator,
-                    titleObj: fTitle
-                });
-            }
-
-            entries.sort((a, b) => {
-                if (leaderboardSort === 'xp') return b.xp - a.xp || b.score - a.score;
-                if (leaderboardSort === 'activity') return b.activity - a.activity || b.xp - a.xp;
-                return b.score - a.score || b.xp - a.xp;
-            });
+            const entries = Array.from(byKey.values())
+                .sort((a, b) => {
+                    if (leaderboardSort === 'xp') return b.xp - a.xp || b.score - a.score;
+                    if (leaderboardSort === 'activity') return b.activity - a.activity || b.xp - a.xp;
+                    return b.score - a.score || b.xp - a.xp;
+                })
+                .slice(0, 50);
 
             leaderboardListEl.innerHTML = '';
             entries.forEach((entry, idx) => {
@@ -3777,20 +3993,24 @@
 
                 const nameCls = entry.isCreator ? 'lb-name creator-glow-name' : 'lb-name';
                 const devTagLine = entry.isCreator ? `<div class="dev-tag">⚡ DEV</div>` : '';
+                const customGreenLine = entry.customTag
+                    ? `<span class="custom-green-tag">🌿 ${escapeHtml(entry.customTag)}</span>`
+                    : '';
                 const titleBadgeLine = entry.titleObj
-                    ? `<span class="equipped-title-badge ${entry.titleObj.styleClass}">${entry.titleObj.name}</span>`
+                    ? `<span class="equipped-title-badge ${entry.titleObj.styleClass}">${escapeHtml(entry.titleObj.name)}</span>`
                     : '';
 
                 const left = document.createElement('div');
                 left.className = 'lb-left';
                 left.innerHTML = `
                     <div class="lb-rank">${medal}</div>
-                    <img class="lb-avatar" src="${entry.skin}" alt="${entry.rankName}">
+                    <img class="lb-avatar" src="${escapeHtml(entry.skin)}" alt="${escapeHtml(entry.rankName)}">
                     <div class="lb-meta">
-                        <div class="${nameCls}">${entry.name}${entry.isMe ? ' • Вы' : ''}</div>
+                        <div class="${nameCls}">${escapeHtml(entry.name)}${entry.isMe ? ' • Вы' : ''}</div>
                         ${devTagLine}
+                        ${customGreenLine}
                         ${titleBadgeLine}
-                        <div class="lb-sub">${entry.rankName} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP</div>
+                        <div class="lb-sub">${escapeHtml(entry.rankName)} • ${entry.score.toLocaleString('ru-RU')} 🪙 • ${entry.xp.toLocaleString('ru-RU')} XP</div>
                     </div>
                 `;
 
@@ -3802,25 +4022,20 @@
                 valEl.textContent = mainMetric;
                 right.appendChild(valEl);
 
-                if (!entry.isMe) {
+                if (!entry.isMe && entry.serverFriendId) {
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
                     delBtn.className = 'small-del-btn';
                     delBtn.textContent = '✕';
-                    delBtn.title = 'Удалить друга';
+                    delBtn.title = 'Удалить из друзей';
                     delBtn.addEventListener('click', () => {
-                        if (entry.serverFriendId) {
-                            serverFriends = serverFriends.filter((item) => item.user_id !== entry.serverFriendId);
-                            if (API_BASE && tg && tg.initData) {
-                                fetch(`${API_BASE}/api/friends/remove`, {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({ initData: tg.initData, friend_id: entry.serverFriendId })
-                                }).catch(() => {});
-                            }
-                        } else {
-                            gameState.friends = gameState.friends.filter((item) => item.id !== entry.id);
-                            persistState(gameState);
+                        serverFriends = serverFriends.filter((item) => item.user_id !== entry.serverFriendId);
+                        if (API_BASE && tg && tg.initData) {
+                            fetch(`${API_BASE}/api/friends/remove`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ initData: tg.initData, friend_id: entry.serverFriendId })
+                            }).catch(() => {});
                         }
                         renderAll();
                     });
@@ -3851,6 +4066,9 @@
             profileNameEl.textContent = baseName;
 
             profileDevTagSlotEl.innerHTML = creator ? `<span class="dev-tag">⚡ DEV</span>` : '';
+            profileCustomTagSlotEl.innerHTML = gameState.customTag
+                ? `<span class="custom-green-tag">🌿 ${escapeHtml(gameState.customTag)}</span>`
+                : '';
             profileTitleBadgeSlotEl.innerHTML = eqTitle
                 ? `<span class="equipped-title-badge ${eqTitle.styleClass}">🏅 ${eqTitle.name}</span>`
                 : '';
@@ -3948,6 +4166,7 @@
             else if (tabName === 'leaderboard') {
                 renderLeaderboard();
                 syncWithServer();
+                loadTop50FromServer(leaderboardSort);
             } else if (tabName === 'profile') renderProfile();
             else renderGameHUD();
         }
@@ -3997,6 +4216,9 @@
         devModalBackdropEl.addEventListener('click', (e) => {
             if (e.target === devModalBackdropEl) closeDevModal();
         });
+
+        devTargetApplyBtn.addEventListener('click', () => sendTargetDevAction('set'));
+        devTargetResetBtn.addEventListener('click', () => sendTargetDevAction('reset_all'));
 
         profileOpenTitlesBtn.addEventListener('click', openTitlesModal);
         closeTitlesModalBtn.addEventListener('click', closeTitlesModal);
@@ -4200,14 +4422,17 @@
         sortCoinsBtn.addEventListener('click', () => {
             leaderboardSort = 'coins';
             renderLeaderboard();
+            loadTop50FromServer('coins');
         });
         sortXpBtn.addEventListener('click', () => {
             leaderboardSort = 'xp';
             renderLeaderboard();
+            loadTop50FromServer('xp');
         });
         sortActivityBtn.addEventListener('click', () => {
             leaderboardSort = 'activity';
             renderLeaderboard();
+            loadTop50FromServer('activity');
         });
 
         if (shareInviteBtn) {
@@ -4432,7 +4657,9 @@
         });
 
         resetProgressBtn.addEventListener('click', () => {
+            const savedTag = gameState.customTag || '';
             gameState = createDefaultState();
+            gameState.customTag = savedTag;
             soundEnabled = true;
             recentClickTimestamps = [];
             feverCharge = 0;
@@ -4459,6 +4686,7 @@
                 persistState(gameState, false);
                 renderAll();
                 syncWithServer();
+                loadTop50FromServer(leaderboardSort);
             }
         });
         window.addEventListener('pagehide', flushOnExit);
@@ -4498,6 +4726,7 @@
         }
 
         syncWithServer();
+        loadTop50FromServer(leaderboardSort);
         setInterval(syncWithServer, 10000);
 
         setInterval(() => {
