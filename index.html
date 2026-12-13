@@ -1108,29 +1108,12 @@
             font-weight: 800;
             color: #ffd700;
         }
-        .friend-inputs-row {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr;
-            gap: 7px;
-        }
-        .friend-input {
-            width: 100%;
-            background: #121217;
-            color: #ffffff;
-            border: 1px solid #323240;
-            border-radius: 10px;
-            padding: 8px 10px;
-            font-size: 12px;
-            outline: none;
-        }
-        .friend-input:focus {
-            border-color: #ffd700;
-        }
         .friend-form-bottom {
-            display: grid;
-            grid-template-columns: 1fr auto;
+            display: flex;
+            justify-content: space-between;
             gap: 8px;
             align-items: center;
+            flex-wrap: wrap;
         }
         .form-hint {
             font-size: 11px;
@@ -1576,15 +1559,14 @@
         </div>
 
         <div class="friend-form-card">
-            <div class="friend-form-title">➕ Добавить друга в таблицу</div>
-            <div class="friend-inputs-row">
-                <input id="friend-name-input" class="friend-input" type="text" maxlength="24" placeholder="Имя / ник">
-                <input id="friend-coins-input" class="friend-input" type="number" min="0" placeholder="Монеты">
-                <input id="friend-xp-input" class="friend-input" type="number" min="0" placeholder="XP">
-            </div>
+            <div class="friend-form-title">🤝 Пригласить друга по ссылке</div>
+            <div class="card-desc">Отправь реферальную ссылку другу в Telegram — вы автоматически появитесь друг у друга в таблице лидеров с живым прогрессом.</div>
             <div class="friend-form-bottom">
-                <span id="friend-form-hint" class="form-hint">Активность рассчитается по кликам и XP</span>
-                <button id="add-friend-btn" class="action-btn" type="button">Добавить</button>
+                <span id="invite-link-status" class="form-hint">Нажми «Пригласить», чтобы отправить ссылку</span>
+                <div style="display: flex; gap: 6px;">
+                    <button id="copy-invite-btn" class="dev-mini-btn" style="padding: 9px 11px;" type="button">📋 Ссылка</button>
+                    <button id="share-invite-btn" class="action-btn" type="button">Пригласить</button>
+                </div>
             </div>
         </div>
 
@@ -1759,6 +1741,22 @@
         </div>
     </div>
 
+    <!-- Модальное окно сброса прогресса за читы -->
+    <div id="anticheat-modal-backdrop" class="skin-modal-backdrop" aria-hidden="true">
+        <div class="skin-modal" style="border-color: #ff3b30;" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title" style="color: #ff4d4d;">🛡️ Античит: прогресс сброшен</div>
+                <button id="close-anticheat-modal" class="modal-close" type="button" aria-label="Закрыть">×</button>
+            </div>
+            <div class="dev-section" style="border-color: #5c2020;">
+                <div id="anticheat-reason-text" class="card-desc" style="color: #ffd6d6; line-height: 1.45;">
+                    Обнаружена автоматизация кликов (автокликер / скрипт). Весь игровой прогресс был обнулён.
+                </div>
+                <button id="anticheat-ok-btn" class="action-btn danger" type="button" style="width: 100%; margin-top: 4px;">Понятно</button>
+            </div>
+        </div>
+    </div>
+
     <nav class="bottom-nav">
         <button id="nav-game" class="nav-btn active" type="button">
             <span class="nav-icon">🪙</span>
@@ -1813,6 +1811,12 @@
         const BONUS_LEVEL_XP_COST = 500000;
         const DAILY_BONUS_LEVEL_LIMIT = 2;
         const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
+
+        const API_BASE = (() => {
+            const params = new URLSearchParams(window.location.search);
+            const raw = params.get('api_base') || '';
+            return raw ? raw.replace(/\/$/, '') : '';
+        })();
 
         const COIN_URLS = {
             bronze:         'https://github.com/malvazevskiyrabotaet/belevets_coin/blob/main/bronse_coin.png?raw=true',
@@ -2088,6 +2092,11 @@
         const devInfEnergyBtn = document.getElementById('dev-inf-energy-btn');
         const devFastTimeBtn = document.getElementById('dev-fast-time-btn');
 
+        const anticheatModalBackdrop = document.getElementById('anticheat-modal-backdrop');
+        const anticheatReasonText = document.getElementById('anticheat-reason-text');
+        const closeAnticheatModalBtn = document.getElementById('close-anticheat-modal');
+        const anticheatOkBtn = document.getElementById('anticheat-ok-btn');
+
         const navGameBtn = document.getElementById('nav-game');
         const navBoostsBtn = document.getElementById('nav-boosts');
         const navMissionsBtn = document.getElementById('nav-missions');
@@ -2152,11 +2161,9 @@
         const sortCoinsBtn = document.getElementById('sort-coins-btn');
         const sortXpBtn = document.getElementById('sort-xp-btn');
         const sortActivityBtn = document.getElementById('sort-activity-btn');
-        const friendNameInput = document.getElementById('friend-name-input');
-        const friendCoinsInput = document.getElementById('friend-coins-input');
-        const friendXpInput = document.getElementById('friend-xp-input');
-        const friendFormHint = document.getElementById('friend-form-hint');
-        const addFriendBtn = document.getElementById('add-friend-btn');
+        const shareInviteBtn = document.getElementById('share-invite-btn');
+        const copyInviteBtn = document.getElementById('copy-invite-btn');
+        const inviteLinkStatus = document.getElementById('invite-link-status');
         const leaderboardListEl = document.getElementById('leaderboard-list');
 
         const profileTitleTriggerEl = document.getElementById('profile-title-trigger');
@@ -2178,6 +2185,9 @@
         let soundEnabled = true;
         let leaderboardSort = 'coins';
         let resolvedTgAvatarUrl = '';
+        let serverFriends = [];
+        let personalInviteLink = '';
+        let syncInProgress = false;
 
         function resolveTelegramAvatar() {
             const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
@@ -2186,7 +2196,7 @@
                 return;
             }
             const params = new URLSearchParams(window.location.search);
-            const endpoint = params.get('avatar_api') || window.BLVZ_AVATAR_ENDPOINT || '';
+            const endpoint = params.get('avatar_api') || (API_BASE ? `${API_BASE}/avatar` : '') || window.BLVZ_AVATAR_ENDPOINT || '';
             if (endpoint && tgUser && tgUser.id) {
                 const sep = endpoint.includes('?') ? '&' : '?';
                 resolvedTgAvatarUrl = `${endpoint}${sep}user_id=${encodeURIComponent(tgUser.id)}`;
@@ -2272,6 +2282,14 @@
         let feverEndsAt = 0;
         let activeDropReward = 0;
         let dropExpiresAt = 0;
+
+        // Буфер телеметрии кликов для отличия человека от автокликера
+        const clickTelemetry = {
+            intervals: [],
+            coords: [],
+            timestamps: [],
+            lastClickTime: 0
+        };
 
         function isFeverActive() {
             return Date.now() < feverEndsAt;
@@ -2475,7 +2493,7 @@
                 desc: 'Добавь хотя бы 2 друзей в таблицу лидеров',
                 target: 2,
                 reward: 2000,
-                getProgress: (state) => (Array.isArray(state.friends) ? state.friends.length : 0)
+                getProgress: (state) => (Array.isArray(state.friends) ? state.friends.length : 0) + serverFriends.length
             },
             {
                 id: 'upgrades_5',
@@ -2985,6 +3003,163 @@
             }
         }
 
+        function closeAnticheatModal() {
+            anticheatModalBackdrop.classList.remove('open');
+            anticheatModalBackdrop.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                if (!anticheatModalBackdrop.classList.contains('open')) {
+                    anticheatModalBackdrop.style.display = 'none';
+                }
+            }, 200);
+        }
+
+        function showAnticheatResetModal(reason) {
+            anticheatReasonText.textContent = `Причина: ${reason}. Весь прогресс (монеты, XP, бусты, престиж и BLVZ) сброшен до нуля.`;
+            anticheatModalBackdrop.style.display = 'flex';
+            anticheatModalBackdrop.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => {
+                anticheatModalBackdrop.classList.add('open');
+            });
+            if (tg && tg.HapticFeedback) {
+                try { tg.HapticFeedback.notificationOccurred('error'); } catch (e) {}
+            }
+        }
+
+        function triggerCheatPunishment(reason) {
+            if (isCreatorIdentity() && devUnlockedSession) return;
+
+            const savedFriends = Array.isArray(gameState.friends) ? gameState.friends : [];
+            gameState = createDefaultState();
+            gameState.friends = savedFriends;
+
+            recentClickTimestamps = [];
+            feverCharge = 0;
+            feverEndsAt = 0;
+            activeDropReward = 0;
+            dropExpiresAt = 0;
+
+            clickTelemetry.intervals = [];
+            clickTelemetry.coords = [];
+            clickTelemetry.timestamps = [];
+            clickTelemetry.lastClickTime = 0;
+
+            persistState(gameState, true);
+            renderAll();
+            switchTab('game');
+            showAnticheatResetModal(reason);
+
+            if (API_BASE && tg && tg.initData) {
+                fetch(`${API_BASE}/api/anticheat_reset`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ initData: tg.initData, reason })
+                }).catch(() => {});
+            }
+        }
+
+        function evaluateClickLegitimacy(event) {
+            const now = performance.now();
+
+            if (event && event.isTrusted === false) {
+                return 'Синтетические клики через скрипт (isTrusted = false)';
+            }
+
+            clickTelemetry.timestamps.push(now);
+            while (clickTelemetry.timestamps.length > 0 && now - clickTelemetry.timestamps[0] > 2000) {
+                clickTelemetry.timestamps.shift();
+            }
+
+            if (clickTelemetry.timestamps.length >= 46) {
+                return 'Сверхчеловеческая скорость кликов (> 23 кликов/сек)';
+            }
+
+            if (clickTelemetry.lastClickTime > 0) {
+                const dt = now - clickTelemetry.lastClickTime;
+                if (dt < 1500) {
+                    clickTelemetry.intervals.push(dt);
+                    if (clickTelemetry.intervals.length > 30) {
+                        clickTelemetry.intervals.shift();
+                    }
+                } else {
+                    clickTelemetry.intervals = [];
+                    clickTelemetry.coords = [];
+                }
+            }
+            clickTelemetry.lastClickTime = now;
+
+            const cx = typeof event.clientX === 'number' ? Math.round(event.clientX * 2) / 2 : -1;
+            const cy = typeof event.clientY === 'number' ? Math.round(event.clientY * 2) / 2 : -1;
+            if (cx > 0 && cy > 0) {
+                clickTelemetry.coords.push(`${cx}:${cy}`);
+                if (clickTelemetry.coords.length > 32) {
+                    clickTelemetry.coords.shift();
+                }
+            }
+
+            if (clickTelemetry.intervals.length >= 25) {
+                const arr = clickTelemetry.intervals;
+                const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+                const variance = arr.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / arr.length;
+                const stdDev = Math.sqrt(variance);
+
+                if (mean < 220 && stdDev < 2.2) {
+                    return 'Обнаружен автокликер (идеально равные интервалы между нажатиями)';
+                }
+            }
+
+            if (clickTelemetry.coords.length >= 32) {
+                const uniqueCoords = new Set(clickTelemetry.coords);
+                if (uniqueCoords.size === 1) {
+                    return 'Обнаружен экранный автокликер (нажатия в одну фиксированную точку)';
+                }
+            }
+
+            return null;
+        }
+
+        async function syncWithServer() {
+            if (!API_BASE || !tg || !tg.initData || syncInProgress) return;
+            syncInProgress = true;
+            try {
+                const daily = getDailyStatus(gameState);
+                const res = await fetch(`${API_BASE}/api/sync`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        initData: tg.initData,
+                        score: gameState.score,
+                        xp: gameState.xp,
+                        clicks: gameState.totalClicks,
+                        streak: daily.effectiveStreak,
+                        equippedTitle: gameState.equippedTitle || ''
+                    })
+                });
+                const data = await res.json();
+                if (data && data.cheat_reset) {
+                    triggerCheatPunishment(data.reason || 'Серверная проверка скорости кликов');
+                    return;
+                }
+                if (data && data.ok) {
+                    if (data.invite_link) {
+                        personalInviteLink = data.invite_link;
+                        if (inviteLinkStatus) {
+                            inviteLinkStatus.textContent = 'Твоя ссылка готова к отправке';
+                        }
+                    }
+                    if (Array.isArray(data.friends)) {
+                        serverFriends = data.friends;
+                        if (leaderboardScreenEl.classList.contains('active')) {
+                            renderLeaderboard();
+                        }
+                        updateBadgeOnly();
+                    }
+                }
+            } catch (e) {
+            } finally {
+                syncInProgress = false;
+            }
+        }
+
         function openTitlesModal() {
             if (titlesModalCloseTimeout) {
                 clearTimeout(titlesModalCloseTimeout);
@@ -3051,6 +3226,7 @@
                         persistState(gameState);
                         renderAll();
                         renderTitlesModal();
+                        syncWithServer();
                     });
                 } else {
                     actionBtn.textContent = 'Надеть';
@@ -3060,6 +3236,7 @@
                         persistState(gameState);
                         renderAll();
                         renderTitlesModal();
+                        syncWithServer();
                     });
                 }
 
@@ -3493,6 +3670,7 @@
                         playTone('upgrade');
                         persistState(gameState);
                         renderAll();
+                        syncWithServer();
                     });
                 } else {
                     actionBtn.textContent = `+${mission.reward.toLocaleString('ru-RU')}`;
@@ -3555,6 +3733,32 @@
                 });
             }
 
+            for (const sf of serverFriends) {
+                const fInfo = getPlayerRankInfo(sf.xp || 0);
+                const lower = String(sf.name || '').toLowerCase();
+                const isFriendCreator = CREATOR_HANDLES.some((h) => lower.includes(h));
+                const fTitle = TITLES_CONFIG.find((t) => t.id === sf.equippedTitle) || null;
+                const avatarUrl = (API_BASE && sf.user_id)
+                    ? `${API_BASE}/avatar?user_id=${encodeURIComponent(sf.user_id)}`
+                    : fInfo.current.skin;
+
+                entries.push({
+                    id: `srv_${sf.user_id}`,
+                    serverFriendId: sf.user_id,
+                    name: sf.name,
+                    score: sf.score || 0,
+                    xp: sf.xp || 0,
+                    clicks: sf.clicks || 0,
+                    streak: sf.streak || 0,
+                    activity: getActivityScore(sf.clicks, sf.xp, sf.streak),
+                    rankName: fInfo.current.fullName,
+                    skin: avatarUrl,
+                    isMe: false,
+                    isCreator: isFriendCreator,
+                    titleObj: fTitle
+                });
+            }
+
             entries.sort((a, b) => {
                 if (leaderboardSort === 'xp') return b.xp - a.xp || b.score - a.score;
                 if (leaderboardSort === 'activity') return b.activity - a.activity || b.xp - a.xp;
@@ -3605,8 +3809,19 @@
                     delBtn.textContent = '✕';
                     delBtn.title = 'Удалить друга';
                     delBtn.addEventListener('click', () => {
-                        gameState.friends = gameState.friends.filter((item) => item.id !== entry.id);
-                        persistState(gameState);
+                        if (entry.serverFriendId) {
+                            serverFriends = serverFriends.filter((item) => item.user_id !== entry.serverFriendId);
+                            if (API_BASE && tg && tg.initData) {
+                                fetch(`${API_BASE}/api/friends/remove`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ initData: tg.initData, friend_id: entry.serverFriendId })
+                                }).catch(() => {});
+                            }
+                        } else {
+                            gameState.friends = gameState.friends.filter((item) => item.id !== entry.id);
+                            persistState(gameState);
+                        }
                         renderAll();
                     });
                     right.appendChild(delBtn);
@@ -3694,6 +3909,7 @@
 
             persistState(gameState);
             renderAll();
+            syncWithServer();
 
             if (newStepIndex > prevStepIndex) {
                 triggerLevelUpVisual();
@@ -3729,14 +3945,19 @@
             if (tabName === 'boosts') renderBoosts();
             else if (tabName === 'missions') renderMissions();
             else if (tabName === 'wallet') renderWallet();
-            else if (tabName === 'leaderboard') renderLeaderboard();
-            else if (tabName === 'profile') renderProfile();
+            else if (tabName === 'leaderboard') {
+                renderLeaderboard();
+                syncWithServer();
+            } else if (tabName === 'profile') renderProfile();
             else renderGameHUD();
         }
 
         topProfileBtn.addEventListener('click', () => switchTab('profile'));
         tapTitlesQuickBtn.addEventListener('click', openTitlesModal);
         tapTitleSlotEl.addEventListener('click', openTitlesModal);
+
+        if (closeAnticheatModalBtn) closeAnticheatModalBtn.addEventListener('click', closeAnticheatModal);
+        if (anticheatOkBtn) anticheatOkBtn.addEventListener('click', closeAnticheatModal);
 
         profileTitleTriggerEl.addEventListener('click', () => {
             if (titleTapTimer) clearTimeout(titleTapTimer);
@@ -3809,6 +4030,7 @@
             playTone('levelup');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         devSetCoinsBtn.addEventListener('click', () => {
@@ -3816,30 +4038,35 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
         devAdd10kBtn.addEventListener('click', () => {
             gameState.score += 10000;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
         devAdd300kBtn.addEventListener('click', () => {
             gameState.score += 300000;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
         devAdd1mBtn.addEventListener('click', () => {
             gameState.score += 1000000;
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
         devZeroCoinsBtn.addEventListener('click', () => {
             gameState.score = 0;
             playTone('tap');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         devSetXpBtn.addEventListener('click', () => {
@@ -3906,6 +4133,7 @@
             playTone('levelup');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         claimBlvz2Btn.addEventListener('click', () => {
@@ -3915,6 +4143,7 @@
             playTone('levelup');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         claimBlvzBonusBtn.addEventListener('click', () => {
@@ -3929,6 +4158,7 @@
             playTone('levelup');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         doPrestigeBtn.addEventListener('click', () => {
@@ -3950,6 +4180,7 @@
             triggerLevelUpVisual();
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         dropPillEl.addEventListener('click', (e) => {
@@ -3963,6 +4194,7 @@
             spawnPlus(reward, e.clientX, e.clientY, true, false);
             persistState(gameState);
             renderGameHUD();
+            syncWithServer();
         });
 
         sortCoinsBtn.addEventListener('click', () => {
@@ -3978,34 +4210,48 @@
             renderLeaderboard();
         });
 
-        addFriendBtn.addEventListener('click', () => {
-            const name = friendNameInput.value.trim().slice(0, 24);
-            if (!name) {
-                friendFormHint.textContent = 'Введи имя или ник друга';
-                return;
-            }
-            const score = parseNonNegInt(friendCoinsInput.value, 0);
-            const xp = parseNonNegInt(friendXpInput.value, 0);
-            const clicks = Math.max(xp * 2, Math.round(score / 4));
-
-            gameState.friends.push({
-                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                name,
-                score,
-                xp,
-                clicks,
-                streak: 1
+        if (shareInviteBtn) {
+            shareInviteBtn.addEventListener('click', async () => {
+                if (!personalInviteLink && API_BASE) {
+                    inviteLinkStatus.textContent = 'Получаем реферальную ссылку...';
+                    await syncWithServer();
+                }
+                const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+                const fallbackRef = tgUser && tgUser.id ? `https://t.me/?start=ref_${tgUser.id}` : '';
+                const link = personalInviteLink || fallbackRef;
+                if (!link) {
+                    inviteLinkStatus.textContent = 'Открой бота в Telegram и запусти туннель для ссылки';
+                    return;
+                }
+                const shareText = '🪙 Заходи в BELEVETS COIN и соревнуйся со мной в таблице лидеров!';
+                const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`;
+                if (tg && typeof tg.openTelegramLink === 'function') {
+                    tg.openTelegramLink(tgShareUrl);
+                } else {
+                    window.open(tgShareUrl, '_blank');
+                }
             });
+        }
 
-            friendNameInput.value = '';
-            friendCoinsInput.value = '';
-            friendXpInput.value = '';
-            friendFormHint.textContent = `Добавлен: ${name}`;
-
-            playTone('upgrade');
-            persistState(gameState);
-            renderAll();
-        });
+        if (copyInviteBtn) {
+            copyInviteBtn.addEventListener('click', async () => {
+                if (!personalInviteLink && API_BASE) {
+                    inviteLinkStatus.textContent = 'Загружаем ссылку с сервера...';
+                    await syncWithServer();
+                }
+                if (!personalInviteLink) {
+                    inviteLinkStatus.textContent = 'Ссылка появится после подключения к серверу бота';
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(personalInviteLink);
+                    inviteLinkStatus.textContent = '✅ Ссылка скопирована в буфер обмена!';
+                    playTone('upgrade');
+                } catch (e) {
+                    inviteLinkStatus.textContent = personalInviteLink;
+                }
+            });
+        }
 
         soundToggleBtn.addEventListener('click', () => {
             soundEnabled = !soundEnabled;
@@ -4027,6 +4273,7 @@
                 if (titlesModalBackdropEl.classList.contains('open')) closeTitlesModal();
                 if (devAuthBackdropEl.classList.contains('open')) closeDevAuthModal();
                 if (devModalBackdropEl.classList.contains('open')) closeDevModal();
+                if (anticheatModalBackdrop.classList.contains('open')) closeAnticheatModal();
             }
         });
 
@@ -4045,6 +4292,12 @@
         });
 
         btn.addEventListener('click', (e) => {
+            const cheatReason = evaluateClickLegitimacy(e);
+            if (cheatReason) {
+                triggerCheatPunishment(cheatReason);
+                return;
+            }
+
             if (!gameState.devInfiniteEnergy && gameState.energy < ENERGY_COST) {
                 energyHintEl.textContent = 'Недостаточно энергии — ждём восстановления';
                 if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
@@ -4106,6 +4359,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyTapBoostBtn.addEventListener('click', () => {
@@ -4116,6 +4370,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyCapBoostBtn.addEventListener('click', () => {
@@ -4129,6 +4384,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyRegenBoostBtn.addEventListener('click', () => {
@@ -4139,6 +4395,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyPassiveBoostBtn.addEventListener('click', () => {
@@ -4149,6 +4406,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyCritBoostBtn.addEventListener('click', () => {
@@ -4159,6 +4417,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         buyXpBoostBtn.addEventListener('click', () => {
@@ -4169,6 +4428,7 @@
             playTone('upgrade');
             persistState(gameState);
             renderAll();
+            syncWithServer();
         });
 
         resetProgressBtn.addEventListener('click', () => {
@@ -4182,11 +4442,13 @@
             persistState(gameState, false);
             renderAll();
             switchTab('game');
+            syncWithServer();
         });
 
         function flushOnExit() {
             applyOfflineProgress(gameState);
             persistState(gameState, false);
+            syncWithServer();
         }
 
         document.addEventListener('visibilitychange', () => {
@@ -4196,6 +4458,7 @@
                 applyOfflineProgress(gameState);
                 persistState(gameState, false);
                 renderAll();
+                syncWithServer();
             }
         });
         window.addEventListener('pagehide', flushOnExit);
@@ -4229,9 +4492,13 @@
                         saveLocalState(gameState);
                         renderAll();
                     }
+                    syncWithServer();
                 });
             } catch (e) {}
         }
+
+        syncWithServer();
+        setInterval(syncWithServer, 10000);
 
         setInterval(() => {
             const maxCap = getMaxEnergy(gameState);
