@@ -2395,6 +2395,23 @@
             return { current, next, progressPct };
         }
 
+        function getPrestigeRequirementStep(nextPrestigeLevel) {
+            const targetPrestige = Math.max(1, Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(nextPrestigeLevel, 1)));
+            if (targetPrestige === 1) return RANK_STEPS[4 * 5 + 1]; // Алмаз II
+            if (targetPrestige === 2) return RANK_STEPS[5 * 5 + 3]; // Элита IV
+            if (targetPrestige === 3) return RANK_STEPS[6 * 5 + 2]; // Мастер III
+            if (targetPrestige === 4) return RANK_STEPS[7 * 5 + 4]; // Грандмастер V
+            return RANK_STEPS[9 * 5 + 2]; // Гранд-доминатор III (для 5..10)
+        }
+
+        function canUnlockPrestige(state) {
+            const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(state.prestigeLvl, 0));
+            if (p >= MAX_PRESTIGE_LEVEL) return false;
+            const reqStep = getPrestigeRequirementStep(p + 1);
+            const curStepIdx = getPlayerRankInfo(state.xp).current.index;
+            return curStepIdx >= reqStep.index;
+        }
+
         function getPrestigeMultiplier(state) {
             const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(state.prestigeLvl, 0));
             return 1 + p * (PRESTIGE_BONUS_PER_LEVEL / 100);
@@ -3712,22 +3729,22 @@
         function renderBoosts() {
             const p = Math.min(MAX_PRESTIGE_LEVEL, parseNonNegInt(gameState.prestigeLvl, 0));
             const bonusTotal = p * PRESTIGE_BONUS_PER_LEVEL;
-            const info = getPlayerRankInfo(gameState.xp);
             const isMaxPrestige = p >= MAX_PRESTIGE_LEVEL;
-            const canPrestige = !isMaxPrestige && info.current.tierIndex >= 2;
+            const reqStep = isMaxPrestige ? null : getPrestigeRequirementStep(p + 1);
+            const canPrestige = canUnlockPrestige(gameState);
 
             prestigeTitleEl.textContent = `👑 Возрождение (Престиж ${p} / ${MAX_PRESTIGE_LEVEL})`;
             prestigeDescEl.textContent = isMaxPrestige
                 ? 'Достигнут максимальный уровень престижа (10)'
                 : `Сбросит баланс и бусты, но даст +${PRESTIGE_BONUS_PER_LEVEL}% к доходу навсегда`;
-            prestigeMetaEl.textContent = `Текущий бонус: +${bonusTotal}%${isMaxPrestige ? ' • МАКС' : ' • Требуется: Золото I'}`;
+            prestigeMetaEl.textContent = `Текущий бонус: +${bonusTotal}%${isMaxPrestige ? ' • МАКС' : ` • Требуется: ${reqStep.fullName}`}`;
             doPrestigeBtn.disabled = !canPrestige;
             if (isMaxPrestige) {
                 doPrestigeBtn.textContent = 'МАКС';
             } else if (canPrestige) {
                 doPrestigeBtn.textContent = `Возродиться (+${PRESTIGE_BONUS_PER_LEVEL}%)`;
             } else {
-                doPrestigeBtn.textContent = 'Нужно Золото I';
+                doPrestigeBtn.textContent = `Нужно ${reqStep.fullName}`;
             }
 
             const tapNext = TAP_LEVELS[gameState.tapLvl + 1];
@@ -4431,8 +4448,7 @@
         doPrestigeBtn.addEventListener('click', () => {
             const currentPrestige = parseNonNegInt(gameState.prestigeLvl, 0);
             if (currentPrestige >= MAX_PRESTIGE_LEVEL) return;
-            const info = getPlayerRankInfo(gameState.xp);
-            if (info.current.tierIndex < 2) return;
+            if (!canUnlockPrestige(gameState)) return;
 
             gameState.prestigeLvl = Math.min(MAX_PRESTIGE_LEVEL, currentPrestige + 1);
             gameState.score = 0;
